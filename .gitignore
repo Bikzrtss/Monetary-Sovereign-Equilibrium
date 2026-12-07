@@ -11,3 +11,5 @@ Thumbs.db
 *.docx
 *.doc
 dokumen_lomba/
+__pycache__/
+*.pyc
