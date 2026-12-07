@@ -1,0 +1,32 @@
+{
+  "manifest_version": "V7",
+  "generated_at_utc": "2026-12-07T20:03:44Z",
+  "source_series": {
+    "^JKSE": "Jakarta Composite Index (Yahoo Finance, downloaded 2026-12-07)",
+    "IDR=X": "USD/IDR Composite Spot (Yahoo Finance, downloaded 2026-12-07)",
+    "DX-Y.NYB": "U.S. Dollar Index pre-open US close (Yahoo Finance, downloaded 2026-12-07)",
+    "^VIX": "Cboe Volatility Index pre-open US close (Yahoo Finance, downloaded 2026-12-07)"
+  },
+  "aligned_sample": {
+    "start": "2024-01-04",
+    "cutoff": "2026-12-04",
+    "n_days": 693
+  },
+  "files_sha256": {
+    "aligned_market_data_v3.csv": "7c649fb4d80577448a7cf934300ab59b665d652ff9a267be5ea045e8f97dcb17",
+    "computational_validation.json": "77abeb6cda5327cd728434219c64746d95905ec5e302670d7c5c0d8fdc303cd4",
+    "diagnostic_tests.csv": "8ae441d746b9ad1fdf642d349f9ed5f4dfb0e19c543f22c2cd5e437dc6db69cb",
+    "event_calendar.csv": "ea25bfd0049d39252cf25c0afff079cd138992ce7e9779c4276b05cf2d3f458e",
+    "event_study_results.json": "81e323e2c0572024dc1cc008989aa2697625f6033758e652a370e8f42a8de464",
+    "gambar1_transmisi_v7.png": "8f0b47ca1c8582ed02c208fd04fa58d133b6442e39c9d9b25c927f54536e22d1",
+    "gambar2_event_study_v7.png": "2ca2041d6d45e5ae834d22598254159bfdd1014b83c628e7de853ffc34ce9282",
+    "gambar3_arsitektur_v7.png": "c287a6d4bc3785a324e8e9a2038ab5c1b9c95b9fe7a95af0514ac3aced19fece",
+    "gambar4_sensitivitas_v6.png": "5c4274bc3e79a1b37eb73e0602358380920873e3400c03cf90987c63cd14a100",
+    "gambar4_sensitivitas_v7.png": "352745acf4dce72837cfd358f9175ab39d027372ceb3a338ba0ad9352e612c35",
+    "gambar5_ipl_likuiditas_v7.png": "8f106d09ac7287563a98596f4821f03ef529ce7a46151a2304b75467ef7da369",
+    "README.md": "2c5c76bdffbc4c61619792c08399dc90c531b8e111033b1772d411106e268a79",
+    "regression_coefficients.csv": "4f3cd10f34d7b93d4c035e33ff1dd8c7e93c3418a5cce77d7ef0f5c2b4b7d1db",
+    "requirements.txt": "67baa7b91363a013c525014793663e34e00dbdc6204fa4b874bdc218ad35e5dd",
+    "run_pipeline.py": "d65ba48fdc65100d44f12a9c63268080965be9751e572bc3f28eb715b081586f"
+  }
+}

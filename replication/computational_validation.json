@@ -1,0 +1,271 @@
+{
+  "unit_checks_total": 16,
+  "unit_checks_passed": 16,
+  "checks": [
+    {
+      "id": "C01",
+      "description": "Baseline E=5.60, F=3.92, U=1.68, T=1.96, D=1.96",
+      "passed": true,
+      "detail": "E=5.60, F=3.92, U=1.68, T=1.96, D=1.96"
+    },
+    {
+      "id": "C02",
+      "description": "Zero exposure edge case (r_idx=0 -> all outputs 0)",
+      "passed": true,
+      "detail": "all=0"
+    },
+    {
+      "id": "C03",
+      "description": "Zero conversion edge case (q=0 -> U=E, F=T=D=0)",
+      "passed": true,
+      "detail": "U=5.60"
+    },
+    {
+      "id": "C04",
+      "description": "Full conversion & transfer (q=1, p_tr=1 -> T=F=E, U=D=0)",
+      "passed": true,
+      "detail": "T=5.60"
+    },
+    {
+      "id": "C05",
+      "description": "IPL concentration scaling (5-session IPL = 4x 20-session IPL; 2.94% -> 11.76%)",
+      "passed": true,
+      "detail": "IPL(20)=2.94%, IPL(5)=11.76%"
+    },
+    {
+      "id": "C06",
+      "description": "Diagnosis: Pasar normal when complete & no stress",
+      "passed": true,
+      "detail": "Pasar normal"
+    },
+    {
+      "id": "C07",
+      "description": "Diagnosis: Guncangan indeks on confirmed MSCI + equity P95",
+      "passed": true,
+      "detail": "Guncangan indeks"
+    },
+    {
+      "id": "C08",
+      "description": "Diagnosis: Guncangan global on >=3/5 regional + DXY/VIX stress",
+      "passed": true,
+      "detail": "Guncangan global"
+    },
+    {
+      "id": "C09",
+      "description": "Diagnosis: Guncangan fundamental on domestic surprise + FX residual",
+      "passed": true,
+      "detail": "Guncangan fundamental"
+    },
+    {
+      "id": "C10",
+      "description": "Diagnosis: Guncangan campuran when >=2 channels active",
+      "passed": true,
+      "detail": "Guncangan campuran"
+    },
+    {
+      "id": "C11",
+      "description": "Evidence gate: Abstensi on missing data, conflicting signals, or unexplained liquidity stress",
+      "passed": true,
+      "detail": "all 3 abstained"
+    },
+    {
+      "id": "C12",
+      "description": "Feasibility gate excludes non-mandate option before ranking & weight reversal (Adaptif -> Baseline)",
+      "passed": true,
+      "detail": "A:Bauran Adaptif (0.3475), C:Baseline (Bauran Berjalan) (0.3)"
+    },
+    {
+      "id": "C13",
+      "description": "Normalization enforces strict U_k > L_k and clips to [0, 1]",
+      "passed": true,
+      "detail": "ValueError raised on U_k == L_k"
+    },
+    {
+      "id": "C14",
+      "description": "Synthetic -8.0 log-pt shock recovery within +-1.8 SE",
+      "passed": true,
+      "detail": "Recovered CAR=-7.35%, p=0.000000"
+    },
+    {
+      "id": "C15",
+      "description": "MacKinlay prediction SE strictly exceeds naive sqrt(L)*sigma (accounts for parameter uncertainty)",
+      "passed": true,
+      "detail": "SE=1.215 vs sqrt(2)*s=1.193"
+    },
+    {
+      "id": "C16",
+      "description": "Holm-Bonferroni resolution floor on B=61 disjoint placebos equals 4/62 = 0.064516 (> 0.05)",
+      "passed": true,
+      "detail": "p_Holm_min=0.064516"
+    }
+  ],
+  "parameter_grid_combinations": 1200,
+  "parameter_grid_max_identity_error": 4.440892098500626e-16,
+  "parameter_grid_tolerance": 1e-10,
+  "ipl_assumptions": {
+    "V_spot_agg_usd_bn_per_day": 6.669,
+    "source": "Bank Indonesia PTBI 2026 (US$12.35B/day x (1 - 0.46) derivative share)"
+  },
+  "ipl_sensitivity_table": [
+    {
+      "horizon_sessions": 20,
+      "q_pct": 40,
+      "F_usd_bn": 2.24,
+      "F_per_session_usd_mn": 112.0,
+      "IPL_pct": 1.68
+    },
+    {
+      "horizon_sessions": 20,
+      "q_pct": 70,
+      "F_usd_bn": 3.92,
+      "F_per_session_usd_mn": 196.0,
+      "IPL_pct": 2.94
+    },
+    {
+      "horizon_sessions": 20,
+      "q_pct": 100,
+      "F_usd_bn": 5.6,
+      "F_per_session_usd_mn": 280.0,
+      "IPL_pct": 4.2
+    },
+    {
+      "horizon_sessions": 10,
+      "q_pct": 40,
+      "F_usd_bn": 2.24,
+      "F_per_session_usd_mn": 224.0,
+      "IPL_pct": 3.36
+    },
+    {
+      "horizon_sessions": 10,
+      "q_pct": 70,
+      "F_usd_bn": 3.92,
+      "F_per_session_usd_mn": 392.0,
+      "IPL_pct": 5.88
+    },
+    {
+      "horizon_sessions": 10,
+      "q_pct": 100,
+      "F_usd_bn": 5.6,
+      "F_per_session_usd_mn": 560.0,
+      "IPL_pct": 8.4
+    },
+    {
+      "horizon_sessions": 5,
+      "q_pct": 40,
+      "F_usd_bn": 2.24,
+      "F_per_session_usd_mn": 448.0,
+      "IPL_pct": 6.72
+    },
+    {
+      "horizon_sessions": 5,
+      "q_pct": 70,
+      "F_usd_bn": 3.92,
+      "F_per_session_usd_mn": 784.0,
+      "IPL_pct": 11.76
+    },
+    {
+      "horizon_sessions": 5,
+      "q_pct": 100,
+      "F_usd_bn": 5.6,
+      "F_per_session_usd_mn": 1120.0,
+      "IPL_pct": 16.79
+    },
+    {
+      "horizon_sessions": 1,
+      "q_pct": 40,
+      "F_usd_bn": 2.24,
+      "F_per_session_usd_mn": 2240.0,
+      "IPL_pct": 33.59
+    },
+    {
+      "horizon_sessions": 1,
+      "q_pct": 70,
+      "F_usd_bn": 3.92,
+      "F_per_session_usd_mn": 3920.0,
+      "IPL_pct": 58.78
+    },
+    {
+      "horizon_sessions": 1,
+      "q_pct": 100,
+      "F_usd_bn": 5.6,
+      "F_per_session_usd_mn": 5600.0,
+      "IPL_pct": 83.97
+    }
+  ],
+  "loss_j_calibration": {
+    "normalization_rule": "Z_k(a) = clip((X_k(a) - L_k) / (U_k - L_k), 0, 1) with strict U_k > L_k",
+    "alternatives_Z": {
+      "Baseline (Bauran Berjalan)": {
+        "V": 0.75,
+        "I": 0.3,
+        "G": 0.2,
+        "C": 0.1,
+        "feasible": true
+      },
+      "Respons Suku Bunga Dominan": {
+        "V": 0.45,
+        "I": 0.2,
+        "G": 0.75,
+        "C": 0.35,
+        "feasible": true
+      },
+      "Respons Valas Dominan": {
+        "V": 0.3,
+        "I": 0.3,
+        "G": 0.3,
+        "C": 0.8,
+        "feasible": true
+      },
+      "Bauran Adaptif": {
+        "V": 0.35,
+        "I": 0.25,
+        "G": 0.4,
+        "C": 0.45,
+        "feasible": true
+      },
+      "Kontrol Modal Penuh (Di Luar Mandat)": {
+        "V": 0.1,
+        "I": 0.15,
+        "G": 0.25,
+        "C": 0.05,
+        "feasible": false
+      }
+    },
+    "Profil_A_Stabilitas_Kurs": {
+      "feasible_scores": {
+        "Baseline (Bauran Berjalan)": 0.4575,
+        "Respons Suku Bunga Dominan": 0.4175,
+        "Respons Valas Dominan": 0.375,
+        "Bauran Adaptif": 0.3475
+      },
+      "excluded_infeasible": [
+        "Kontrol Modal Penuh (Di Luar Mandat)"
+      ],
+      "lowest_J": "Bauran Adaptif"
+    },
+    "Profil_B_Seimbang": {
+      "feasible_scores": {
+        "Baseline (Bauran Berjalan)": 0.3975,
+        "Respons Suku Bunga Dominan": 0.4275,
+        "Respons Valas Dominan": 0.4,
+        "Bauran Adaptif": 0.355
+      },
+      "excluded_infeasible": [
+        "Kontrol Modal Penuh (Di Luar Mandat)"
+      ],
+      "lowest_J": "Bauran Adaptif"
+    },
+    "Profil_C_Pertumbuhan_Biaya": {
+      "feasible_scores": {
+        "Baseline (Bauran Berjalan)": 0.3,
+        "Respons Suku Bunga Dominan": 0.46,
+        "Respons Valas Dominan": 0.45,
+        "Bauran Adaptif": 0.375
+      },
+      "excluded_infeasible": [
+        "Kontrol Modal Penuh (Di Luar Mandat)"
+      ],
+      "lowest_J": "Baseline (Bauran Berjalan)"
+    }
+  }
+}

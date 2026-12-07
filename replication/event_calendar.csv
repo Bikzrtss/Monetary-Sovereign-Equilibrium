@@ -1,0 +1,4 @@
+event_id,role,announcement_utc,announcement_wib,t0_jakarta_session,t0_row_index,source
+Jan2026_Freeze,Primary (Freeze),2026-01-27T21:24:00Z,2026-01-28T04:24:00+07:00,2026-01-28,487,"MSCI (2026a, 27 Jan)"
+Jun2026_RetainedEM,Contrast (Retained Emerging Market),2026-06-23T21:00:00Z,2026-06-24T04:00:00+07:00,2026-06-24,577,"OJK (2026a, 24 Jun) & Wigantini (2026)"
+Oct2026_Consultation,Primary (Standalone Consultation),2026-10-15T20:40:00Z,2026-10-16T03:40:00+07:00,2026-10-16,657,"MSCI (2026b, 15 Okt)"
