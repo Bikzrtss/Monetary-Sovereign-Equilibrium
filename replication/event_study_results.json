@@ -1,11 +1,11 @@
 {
-  "pipeline_version": "V8-final-precision-audit",
+  "pipeline_version": "V9-final-quality-control",
   "sample_audit": {
     "start_date": "2024-01-04",
     "cutoff_date": "2026-12-04",
     "aligned_trading_days": 693,
     "dataset_sha256": "7c649fb4d80577448a7cf934300ab59b665d652ff9a267be5ea045e8f97dcb17",
-    "computed_at_utc": "2026-12-08T12:13:12Z",
+    "computed_at_utc": "2026-12-08T13:15:15Z",
     "environment": {
       "python": "3.14.0",
       "numpy": "2.3.4",
@@ -94,6 +94,7 @@
                   -6.605
                 ],
                 "t_stat": -7.48,
+                "t_stat_raw": -7.479594794368618,
                 "p_param": 0.0,
                 "p_param_raw": 1.4997446814037555e-11,
                 "p_hc3_param_sens": 0.0,
@@ -116,6 +117,7 @@
                   -6.103
                 ],
                 "t_stat": -6.077,
+                "t_stat_raw": -6.077395361518255,
                 "p_param": 0.0,
                 "p_param_raw": 1.5691417725532737e-08,
                 "p_hc3_param_sens": 0.0,
@@ -138,6 +140,7 @@
                   -9.711
                 ],
                 "t_stat": -7.68,
+                "t_stat_raw": -7.679757408369007,
                 "p_param": 0.0,
                 "p_param_raw": 5.330856724130696e-12,
                 "p_hc3_param_sens": 0.0,
@@ -160,6 +163,7 @@
                   -6.18
                 ],
                 "t_stat": -4.689,
+                "t_stat_raw": -4.68856436639856,
                 "p_param": 0.0,
                 "p_param_raw": 7.505732624146615e-06,
                 "p_hc3_param_sens": 0.0,
@@ -283,6 +287,7 @@
                   1.599
                 ],
                 "t_stat": 0.067,
+                "t_stat_raw": 0.06678540240285571,
                 "p_param": 0.9469,
                 "p_param_raw": 0.946866535356677,
                 "p_hc3_param_sens": 0.9466,
@@ -305,6 +310,7 @@
                   1.901
                 ],
                 "t_stat": -0.018,
+                "t_stat_raw": -0.018036546866489856,
                 "p_param": 0.9856,
                 "p_param_raw": 0.9856404199252917,
                 "p_hc3_param_sens": 0.9855,
@@ -327,6 +333,7 @@
                   2.145
                 ],
                 "t_stat": -0.044,
+                "t_stat_raw": -0.043709622200421266,
                 "p_param": 0.9652,
                 "p_param_raw": 0.9652103793130271,
                 "p_hc3_param_sens": 0.9652,
@@ -349,6 +356,7 @@
                   2.586
                 ],
                 "t_stat": -0.238,
+                "t_stat_raw": -0.23778919442727342,
                 "p_param": 0.8125,
                 "p_param_raw": 0.8124605169862686,
                 "p_hc3_param_sens": 0.8123,
@@ -455,6 +463,7 @@
                   -6.668
                 ],
                 "t_stat": -7.478,
+                "t_stat_raw": -7.477751279292488,
                 "p_param": 0.0,
                 "p_param_raw": 1.4129895130372492e-11,
                 "p_hc3_param_sens": 0.0,
@@ -477,6 +486,7 @@
                   -6.248
                 ],
                 "t_stat": -6.169,
+                "t_stat_raw": -6.169006819359788,
                 "p_param": 0.0,
                 "p_param_raw": 9.776276189848952e-09,
                 "p_hc3_param_sens": 0.0,
@@ -499,6 +509,7 @@
                   -9.85
                 ],
                 "t_stat": -7.676,
+                "t_stat_raw": -7.675983207232577,
                 "p_param": 0.0,
                 "p_param_raw": 5.044590453517921e-12,
                 "p_hc3_param_sens": 0.0,
@@ -521,6 +532,7 @@
                   -6.406
                 ],
                 "t_stat": -4.747,
+                "t_stat_raw": -4.74717209478142,
                 "p_param": 0.0,
                 "p_param_raw": 5.801300612932083e-06,
                 "p_hc3_param_sens": 0.0,
@@ -610,6 +622,7 @@
                   1.468
                 ],
                 "t_stat": -0.151,
+                "t_stat_raw": -0.1509361284770458,
                 "p_param": 0.8803,
                 "p_param_raw": 0.8802816611115774,
                 "p_hc3_param_sens": 0.8803,
@@ -632,6 +645,7 @@
                   1.592
                 ],
                 "t_stat": -0.368,
+                "t_stat_raw": -0.36787500703666953,
                 "p_param": 0.7136,
                 "p_param_raw": 0.7136199527347113,
                 "p_hc3_param_sens": 0.7136,
@@ -654,6 +668,7 @@
                   2.304
                 ],
                 "t_stat": 0.033,
+                "t_stat_raw": 0.03255164566921737,
                 "p_param": 0.9741,
                 "p_param_raw": 0.9740866654211348,
                 "p_hc3_param_sens": 0.9741,
@@ -676,6 +691,7 @@
                   2.779
                 ],
                 "t_stat": -0.167,
+                "t_stat_raw": -0.16666975679582516,
                 "p_param": 0.8679,
                 "p_param_raw": 0.8679127735164691,
                 "p_hc3_param_sens": 0.8679,
@@ -804,6 +820,7 @@
                   -6.569
                 ],
                 "t_stat": -7.403,
+                "t_stat_raw": -7.403084397206367,
                 "p_param": 0.0,
                 "p_param_raw": 2.3802052099152725e-11,
                 "p_hc3_param_sens": 0.0,
@@ -826,6 +843,7 @@
                   -5.947
                 ],
                 "t_stat": -5.912,
+                "t_stat_raw": -5.912282978927786,
                 "p_param": 0.0,
                 "p_param_raw": 3.529902508603663e-08,
                 "p_hc3_param_sens": 0.0,
@@ -848,6 +866,7 @@
                   -9.768
                 ],
                 "t_stat": -7.59,
+                "t_stat_raw": -7.58989959339518,
                 "p_param": 0.0,
                 "p_param_raw": 9.144198396769337e-12,
                 "p_hc3_param_sens": 0.0,
@@ -870,6 +889,7 @@
                   -6.124
                 ],
                 "t_stat": -4.633,
+                "t_stat_raw": -4.633099010660171,
                 "p_param": 0.0,
                 "p_param_raw": 9.561959606848705e-06,
                 "p_hc3_param_sens": 0.0,
@@ -996,6 +1016,7 @@
                   1.636
                 ],
                 "t_stat": 0.096,
+                "t_stat_raw": 0.09602723303671643,
                 "p_param": 0.9237,
                 "p_param_raw": 0.9236660836246893,
                 "p_hc3_param_sens": 0.9234,
@@ -1018,6 +1039,7 @@
                   1.96
                 ],
                 "t_stat": 0.012,
+                "t_stat_raw": 0.01180990951895335,
                 "p_param": 0.9906,
                 "p_param_raw": 0.990597738147617,
                 "p_hc3_param_sens": 0.9904,
@@ -1040,6 +1062,7 @@
                   2.216
                 ],
                 "t_stat": -0.024,
+                "t_stat_raw": -0.023549934534864467,
                 "p_param": 0.9813,
                 "p_param_raw": 0.981252422033789,
                 "p_hc3_param_sens": 0.9814,
@@ -1062,6 +1085,7 @@
                   2.691
                 ],
                 "t_stat": -0.188,
+                "t_stat_raw": -0.18849921917900725,
                 "p_param": 0.8508,
                 "p_param_raw": 0.8508175662311057,
                 "p_hc3_param_sens": 0.8517,
@@ -1136,6 +1160,7 @@
               -6.355
             ],
             "t_stat": -7.139,
+            "t_stat_raw": -7.138571180349763,
             "p_param": 0.0,
             "p_param_raw": 4.5383399165665956e-10,
             "p_hc3_param_sens": 0.0
@@ -1152,6 +1177,7 @@
               1.878
             ],
             "t_stat": 0.03,
+            "t_stat_raw": 0.029932633902530283,
             "p_param": 0.9762,
             "p_param_raw": 0.9761982275947966,
             "p_hc3_param_sens": 0.976
@@ -1170,6 +1196,7 @@
               -6.605
             ],
             "t_stat": -7.48,
+            "t_stat_raw": -7.479594794368618,
             "p_param": 0.0,
             "p_param_raw": 1.4997446814037555e-11,
             "p_hc3_param_sens": 0.0
@@ -1186,6 +1213,7 @@
               1.599
             ],
             "t_stat": 0.067,
+            "t_stat_raw": 0.06678540240285571,
             "p_param": 0.9469,
             "p_param_raw": 0.946866535356677,
             "p_hc3_param_sens": 0.9466
@@ -1204,6 +1232,7 @@
               -6.592
             ],
             "t_stat": -7.396,
+            "t_stat_raw": -7.395791275866776,
             "p_param": 0.0,
             "p_param_raw": 7.926014514034943e-12,
             "p_hc3_param_sens": 0.0
@@ -1220,6 +1249,7 @@
               2.508
             ],
             "t_stat": 0.144,
+            "t_stat_raw": 0.1441672870105819,
             "p_param": 0.8856,
             "p_param_raw": 0.885553262562311,
             "p_hc3_param_sens": 0.8854
@@ -1323,6 +1353,7 @@
                   3.64
                 ],
                 "t_stat": -0.296,
+                "t_stat_raw": -0.29615862863599157,
                 "p_param": 0.7676,
                 "p_param_raw": 0.7676339723546202,
                 "p_hc3_param_sens": 0.7689,
@@ -1345,6 +1376,7 @@
                   4.912
                 ],
                 "t_stat": -0.134,
+                "t_stat_raw": -0.13442821783841605,
                 "p_param": 0.8933,
                 "p_param_raw": 0.8932949438380855,
                 "p_hc3_param_sens": 0.8938,
@@ -1367,6 +1399,7 @@
                   2.723
                 ],
                 "t_stat": -1.092,
+                "t_stat_raw": -1.0919674856817523,
                 "p_param": 0.2771,
                 "p_param_raw": 0.2770908609765096,
                 "p_hc3_param_sens": 0.2773,
@@ -1389,6 +1422,7 @@
                   2.744
                 ],
                 "t_stat": -1.311,
+                "t_stat_raw": -1.311439001197479,
                 "p_param": 0.1923,
                 "p_param_raw": 0.19227724445745917,
                 "p_hc3_param_sens": 0.1919,
@@ -1512,6 +1546,7 @@
                   1.12
                 ],
                 "t_stat": 1.152,
+                "t_stat_raw": 1.1517646544538542,
                 "p_param": 0.2518,
                 "p_param_raw": 0.25176590178853053,
                 "p_hc3_param_sens": 0.2528,
@@ -1534,6 +1569,7 @@
                   1.567
                 ],
                 "t_stat": 1.577,
+                "t_stat_raw": 1.5771031536799445,
                 "p_param": 0.1175,
                 "p_param_raw": 0.11747183218673646,
                 "p_hc3_param_sens": 0.1184,
@@ -1556,6 +1592,7 @@
                   0.474
                 ],
                 "t_stat": -1.046,
+                "t_stat_raw": -1.0462177732629578,
                 "p_param": 0.2976,
                 "p_param_raw": 0.29761710957978804,
                 "p_hc3_param_sens": 0.2982,
@@ -1578,6 +1615,7 @@
                   1.692
                 ],
                 "t_stat": 0.512,
+                "t_stat_raw": 0.5116056740399567,
                 "p_param": 0.6099,
                 "p_param_raw": 0.6098912391870532,
                 "p_hc3_param_sens": 0.6105,
@@ -1684,6 +1722,7 @@
                   3.22
                 ],
                 "t_stat": -0.545,
+                "t_stat_raw": -0.5450343776728523,
                 "p_param": 0.5867,
                 "p_param_raw": 0.5867499169013202,
                 "p_hc3_param_sens": 0.5868,
@@ -1706,6 +1745,7 @@
                   4.223
                 ],
                 "t_stat": -0.45,
+                "t_stat_raw": -0.4495190240738502,
                 "p_param": 0.6539,
                 "p_param_raw": 0.6538749742951946,
                 "p_hc3_param_sens": 0.6539,
@@ -1728,6 +1768,7 @@
                   2.563
                 ],
                 "t_stat": -1.179,
+                "t_stat_raw": -1.1789073808213315,
                 "p_param": 0.2408,
                 "p_param_raw": 0.24078685343779352,
                 "p_hc3_param_sens": 0.2409,
@@ -1750,6 +1791,7 @@
                   2.977
                 ],
                 "t_stat": -1.285,
+                "t_stat_raw": -1.285043475863594,
                 "p_param": 0.2013,
                 "p_param_raw": 0.2012726330067266,
                 "p_hc3_param_sens": 0.2014,
@@ -1839,6 +1881,7 @@
                   1.369
                 ],
                 "t_stat": 1.539,
+                "t_stat_raw": 1.5387745946762936,
                 "p_param": 0.1265,
                 "p_param_raw": 0.12651418137861326,
                 "p_hc3_param_sens": 0.1265,
@@ -1861,6 +1904,7 @@
                   1.903
                 ],
                 "t_stat": 1.998,
+                "t_stat_raw": 1.9984476766950947,
                 "p_param": 0.0479,
                 "p_param_raw": 0.047947861192284766,
                 "p_hc3_param_sens": 0.048,
@@ -1883,6 +1927,7 @@
                   0.688
                 ],
                 "t_stat": -0.74,
+                "t_stat_raw": -0.7400886634395539,
                 "p_param": 0.4607,
                 "p_param_raw": 0.4607038326815148,
                 "p_hc3_param_sens": 0.4608,
@@ -1905,6 +1950,7 @@
                   1.889
                 ],
                 "t_stat": 0.564,
+                "t_stat_raw": 0.5638113580840735,
                 "p_param": 0.5739,
                 "p_param_raw": 0.5739435135752353,
                 "p_hc3_param_sens": 0.574,
@@ -2033,6 +2079,7 @@
                   3.675
                 ],
                 "t_stat": -0.293,
+                "t_stat_raw": -0.29319547455728784,
                 "p_param": 0.7699,
                 "p_param_raw": 0.7699011623340658,
                 "p_hc3_param_sens": 0.7722,
@@ -2055,6 +2102,7 @@
                   5.018
                 ],
                 "t_stat": -0.111,
+                "t_stat_raw": -0.11133006435582729,
                 "p_param": 0.9115,
                 "p_param_raw": 0.9115486915740713,
                 "p_hc3_param_sens": 0.9118,
@@ -2077,6 +2125,7 @@
                   2.723
                 ],
                 "t_stat": -1.1,
+                "t_stat_raw": -1.1001010526856292,
                 "p_param": 0.2736,
                 "p_param_raw": 0.2735856006831874,
                 "p_hc3_param_sens": 0.2765,
@@ -2099,6 +2148,7 @@
                   2.938
                 ],
                 "t_stat": -1.27,
+                "t_stat_raw": -1.2703307521923928,
                 "p_param": 0.2065,
                 "p_param_raw": 0.20653093912671355,
                 "p_hc3_param_sens": 0.2086,
@@ -2225,6 +2275,7 @@
                   1.137
                 ],
                 "t_stat": 1.199,
+                "t_stat_raw": 1.1989727773017484,
                 "p_param": 0.233,
                 "p_param_raw": 0.23300324999259067,
                 "p_hc3_param_sens": 0.2337,
@@ -2247,6 +2298,7 @@
                   1.551
                 ],
                 "t_stat": 1.539,
+                "t_stat_raw": 1.5394162842830574,
                 "p_param": 0.1264,
                 "p_param_raw": 0.12644979832075193,
                 "p_hc3_param_sens": 0.1282,
@@ -2269,6 +2321,7 @@
                   0.501
                 ],
                 "t_stat": -0.994,
+                "t_stat_raw": -0.9941012614384621,
                 "p_param": 0.3223,
                 "p_param_raw": 0.3222606809942016,
                 "p_hc3_param_sens": 0.322,
@@ -2291,6 +2344,7 @@
                   1.721
                 ],
                 "t_stat": 0.554,
+                "t_stat_raw": 0.5537731297008187,
                 "p_param": 0.5808,
                 "p_param_raw": 0.5808092665434343,
                 "p_hc3_param_sens": 0.5819,
@@ -2365,6 +2419,7 @@
               4.816
             ],
             "t_stat": -0.092,
+            "t_stat_raw": -0.09220575197815012,
             "p_param": 0.9268,
             "p_param_raw": 0.9267740412820997,
             "p_hc3_param_sens": 0.927
@@ -2381,6 +2436,7 @@
               1.148
             ],
             "t_stat": 0.939,
+            "t_stat_raw": 0.9387919773645284,
             "p_param": 0.3508,
             "p_param_raw": 0.3507731224857246,
             "p_hc3_param_sens": 0.3517
@@ -2399,6 +2455,7 @@
               3.64
             ],
             "t_stat": -0.296,
+            "t_stat_raw": -0.29615862863599157,
             "p_param": 0.7676,
             "p_param_raw": 0.7676339723546202,
             "p_hc3_param_sens": 0.7689
@@ -2415,6 +2472,7 @@
               1.12
             ],
             "t_stat": 1.152,
+            "t_stat_raw": 1.1517646544538542,
             "p_param": 0.2518,
             "p_param_raw": 0.25176590178853053,
             "p_hc3_param_sens": 0.2528
@@ -2433,6 +2491,7 @@
               3.05
             ],
             "t_stat": -0.444,
+            "t_stat_raw": -0.4443652263209164,
             "p_param": 0.6574,
             "p_param_raw": 0.6573904683165184,
             "p_hc3_param_sens": 0.6586
@@ -2449,6 +2508,7 @@
               1.77
             ],
             "t_stat": 0.563,
+            "t_stat_raw": 0.5631305210543028,
             "p_param": 0.5741,
             "p_param_raw": 0.5741493431107499,
             "p_hc3_param_sens": 0.5742
@@ -2552,6 +2612,7 @@
                   -10.797
                 ],
                 "t_stat": -6.323,
+                "t_stat_raw": -6.323358377639278,
                 "p_param": 0.0,
                 "p_param_raw": 4.841646958496525e-09,
                 "p_hc3_param_sens": 0.0,
@@ -2574,6 +2635,7 @@
                   -10.208
                 ],
                 "t_stat": -5.351,
+                "t_stat_raw": -5.350954538095874,
                 "p_param": 0.0,
                 "p_param_raw": 4.410788940806511e-07,
                 "p_hc3_param_sens": 0.0,
@@ -2596,6 +2658,7 @@
                   -3.016
                 ],
                 "t_stat": -2.852,
+                "t_stat_raw": -2.852317488547791,
                 "p_param": 0.0051,
                 "p_param_raw": 0.005133026095067644,
                 "p_hc3_param_sens": 0.0052,
@@ -2618,6 +2681,7 @@
                   1.4
                 ],
                 "t_stat": -1.679,
+                "t_stat_raw": -1.6785893368369513,
                 "p_param": 0.0959,
                 "p_param_raw": 0.09590110484134982,
                 "p_hc3_param_sens": 0.0971,
@@ -2741,6 +2805,7 @@
                   2.573
                 ],
                 "t_stat": 2.349,
+                "t_stat_raw": 2.348986433799766,
                 "p_param": 0.0205,
                 "p_param_raw": 0.020501524412546105,
                 "p_hc3_param_sens": 0.0239,
@@ -2763,6 +2828,7 @@
                   2.413
                 ],
                 "t_stat": 1.353,
+                "t_stat_raw": 1.3531107650018508,
                 "p_param": 0.1786,
                 "p_param_raw": 0.17862900332169085,
                 "p_hc3_param_sens": 0.1847,
@@ -2785,6 +2851,7 @@
                   2.639
                 ],
                 "t_stat": 1.211,
+                "t_stat_raw": 1.2105823765744728,
                 "p_param": 0.2285,
                 "p_param_raw": 0.22849535263576704,
                 "p_hc3_param_sens": 0.2355,
@@ -2807,6 +2874,7 @@
                   3.092
                 ],
                 "t_stat": 0.809,
+                "t_stat_raw": 0.8089630077574272,
                 "p_param": 0.4202,
                 "p_param_raw": 0.42017842034490277,
                 "p_hc3_param_sens": 0.4269,
@@ -2913,6 +2981,7 @@
                   -10.806
                 ],
                 "t_stat": -6.276,
+                "t_stat_raw": -6.276439784367694,
                 "p_param": 0.0,
                 "p_param_raw": 5.831802287440012e-09,
                 "p_hc3_param_sens": 0.0,
@@ -2935,6 +3004,7 @@
                   -10.895
                 ],
                 "t_stat": -5.503,
+                "t_stat_raw": -5.502697402768545,
                 "p_param": 0.0,
                 "p_param_raw": 2.1804990111428633e-07,
                 "p_hc3_param_sens": 0.0,
@@ -2957,6 +3027,7 @@
                   -2.04
                 ],
                 "t_stat": -2.549,
+                "t_stat_raw": -2.5489652330443584,
                 "p_param": 0.0121,
                 "p_param_raw": 0.012076175539319306,
                 "p_hc3_param_sens": 0.0121,
@@ -2979,6 +3050,7 @@
                   1.409
                 ],
                 "t_stat": -1.687,
+                "t_stat_raw": -1.686607500103543,
                 "p_param": 0.0943,
                 "p_param_raw": 0.09429878659629877,
                 "p_hc3_param_sens": 0.0944,
@@ -3068,6 +3140,7 @@
                   2.373
                 ],
                 "t_stat": 2.041,
+                "t_stat_raw": 2.0406616417192684,
                 "p_param": 0.0435,
                 "p_param_raw": 0.043496999470082565,
                 "p_hc3_param_sens": 0.0435,
@@ -3090,6 +3163,7 @@
                   2.356
                 ],
                 "t_stat": 1.267,
+                "t_stat_raw": 1.2665884155229665,
                 "p_param": 0.2078,
                 "p_param_raw": 0.20777603504394299,
                 "p_hc3_param_sens": 0.2078,
@@ -3112,6 +3186,7 @@
                   2.388
                 ],
                 "t_stat": 0.858,
+                "t_stat_raw": 0.8581362198637817,
                 "p_param": 0.3925,
                 "p_param_raw": 0.39254235730318615,
                 "p_hc3_param_sens": 0.3926,
@@ -3134,6 +3209,7 @@
                   2.952
                 ],
                 "t_stat": 0.641,
+                "t_stat_raw": 0.6405664113725245,
                 "p_param": 0.523,
                 "p_param_raw": 0.5230360075160497,
                 "p_hc3_param_sens": 0.5231,
@@ -3262,6 +3338,7 @@
                   -10.531
                 ],
                 "t_stat": -6.246,
+                "t_stat_raw": -6.245588624312282,
                 "p_param": 0.0,
                 "p_param_raw": 7.328164776824181e-09,
                 "p_hc3_param_sens": 0.0,
@@ -3284,6 +3361,7 @@
                   -10.33
                 ],
                 "t_stat": -5.391,
+                "t_stat_raw": -5.391464508450273,
                 "p_param": 0.0,
                 "p_param_raw": 3.7766494633761283e-07,
                 "p_hc3_param_sens": 0.0,
@@ -3306,6 +3384,7 @@
                   -3.11
                 ],
                 "t_stat": -2.89,
+                "t_stat_raw": -2.890285277578023,
                 "p_param": 0.0046,
                 "p_param_raw": 0.004602175301057063,
                 "p_hc3_param_sens": 0.0045,
@@ -3328,6 +3407,7 @@
                   1.347
                 ],
                 "t_stat": -1.69,
+                "t_stat_raw": -1.6900146868365813,
                 "p_param": 0.0937,
                 "p_param_raw": 0.09373422494138219,
                 "p_hc3_param_sens": 0.0925,
@@ -3454,6 +3534,7 @@
                   2.599
                 ],
                 "t_stat": 2.351,
+                "t_stat_raw": 2.351442938227977,
                 "p_param": 0.0204,
                 "p_param_raw": 0.02040237306499798,
                 "p_hc3_param_sens": 0.0249,
@@ -3476,6 +3557,7 @@
                   2.386
                 ],
                 "t_stat": 1.262,
+                "t_stat_raw": 1.2624917267760336,
                 "p_param": 0.2093,
                 "p_param_raw": 0.2093260380848949,
                 "p_hc3_param_sens": 0.2241,
@@ -3498,6 +3580,7 @@
                   2.635
                 ],
                 "t_stat": 1.192,
+                "t_stat_raw": 1.1915567028391547,
                 "p_param": 0.2359,
                 "p_param_raw": 0.23588842093278936,
                 "p_hc3_param_sens": 0.2441,
@@ -3520,6 +3603,7 @@
                   3.066
                 ],
                 "t_stat": 0.744,
+                "t_stat_raw": 0.7441424705465307,
                 "p_param": 0.4583,
                 "p_param_raw": 0.4583081084063901,
                 "p_hc3_param_sens": 0.4709,
@@ -3594,6 +3678,7 @@
               -10.078
             ],
             "t_stat": -5.983,
+            "t_stat_raw": -5.9833185623827925,
             "p_param": 0.0,
             "p_param_raw": 6.476602508464649e-08,
             "p_hc3_param_sens": 0.0
@@ -3610,6 +3695,7 @@
               2.833
             ],
             "t_stat": 2.353,
+            "t_stat_raw": 2.352678248964936,
             "p_param": 0.0212,
             "p_param_raw": 0.021193567403373022,
             "p_hc3_param_sens": 0.0271
@@ -3628,6 +3714,7 @@
               -10.797
             ],
             "t_stat": -6.323,
+            "t_stat_raw": -6.323358377639278,
             "p_param": 0.0,
             "p_param_raw": 4.841646958496525e-09,
             "p_hc3_param_sens": 0.0
@@ -3644,6 +3731,7 @@
               2.573
             ],
             "t_stat": 2.349,
+            "t_stat_raw": 2.348986433799766,
             "p_param": 0.0205,
             "p_param_raw": 0.020501524412546105,
             "p_hc3_param_sens": 0.0239
@@ -3662,6 +3750,7 @@
               -9.902
             ],
             "t_stat": -5.951,
+            "t_stat_raw": -5.9508370499377135,
             "p_param": 0.0,
             "p_param_raw": 1.6798944779981656e-08,
             "p_hc3_param_sens": 0.0
@@ -3678,6 +3767,7 @@
               2.379
             ],
             "t_stat": 2.569,
+            "t_stat_raw": 2.568708974570295,
             "p_param": 0.0111,
             "p_param_raw": 0.011139674662798102,
             "p_hc3_param_sens": 0.0113
@@ -3726,42 +3816,51 @@
       "Z_IHSG": -7.48,
       "Z_USDIDR": 0.067,
       "diff_signed_obs": 7.413,
+      "diff_signed_obs_raw": 7.412809391965762,
       "se_diff_norm_approx": 1.476,
       "z_diff_norm_approx": 5.021,
       "p_norm_approx": 0.0,
       "B_paired_rolling": 449,
+      "p_paired_placebo_rolling_raw": 0.006666666666666667,
       "p_paired_placebo_rolling": 0.0067,
       "B_paired_disjoint": 58,
+      "p_paired_placebo_disjoint_raw": 0.03389830508474576,
       "p_paired_placebo_disjoint": 0.0339,
-      "exploratory_note": "Paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast, not proof of single-factor MSCI causality."
+      "exploratory_note": "Full-precision paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast (see holm_bonferroni_paired_m3 for 3-episode sensitivity), not proof of single-factor MSCI causality."
     },
     "Jun2026_RetainedEM": {
       "rho_est_resid": -0.1637,
       "Z_IHSG": -0.296,
       "Z_USDIDR": 1.152,
       "diff_signed_obs": -0.856,
+      "diff_signed_obs_raw": -0.8556060258178626,
       "se_diff_norm_approx": 1.293,
       "z_diff_norm_approx": -0.662,
-      "p_norm_approx": 0.508,
+      "p_norm_approx": 0.5082,
       "B_paired_rolling": 449,
-      "p_paired_placebo_rolling": 0.4156,
+      "p_paired_placebo_rolling_raw": 0.41333333333333333,
+      "p_paired_placebo_rolling": 0.4133,
       "B_paired_disjoint": 58,
+      "p_paired_placebo_disjoint_raw": 0.3728813559322034,
       "p_paired_placebo_disjoint": 0.3729,
-      "exploratory_note": "Paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast, not proof of single-factor MSCI causality."
+      "exploratory_note": "Full-precision paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast (see holm_bonferroni_paired_m3 for 3-episode sensitivity), not proof of single-factor MSCI causality."
     },
     "Oct2026_Consultation": {
       "rho_est_resid": -0.0524,
       "Z_IHSG": -6.323,
       "Z_USDIDR": 2.349,
       "diff_signed_obs": 3.974,
+      "diff_signed_obs_raw": 3.974371943839512,
       "se_diff_norm_approx": 1.377,
       "z_diff_norm_approx": 2.887,
       "p_norm_approx": 0.0039,
       "B_paired_rolling": 449,
+      "p_paired_placebo_rolling_raw": 0.02666666666666667,
       "p_paired_placebo_rolling": 0.0267,
       "B_paired_disjoint": 58,
+      "p_paired_placebo_disjoint_raw": 0.05084745762711865,
       "p_paired_placebo_disjoint": 0.0508,
-      "exploratory_note": "Paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast, not proof of single-factor MSCI causality."
+      "exploratory_note": "Full-precision paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast (see holm_bonferroni_paired_m3 for 3-episode sensitivity), not proof of single-factor MSCI causality."
     }
   },
   "holm_bonferroni_primary_m4": {
@@ -3873,6 +3972,42 @@
         "raw": 0.23728813559322035,
         "round6": 0.237288,
         "round3": 0.237
+      }
+    }
+  },
+  "holm_bonferroni_paired_m3": {
+    "paired_rolling_B449": {
+      "Jan2026_Freeze": {
+        "raw": 0.02,
+        "round6": 0.02,
+        "round3": 0.02
+      },
+      "Jun2026_RetainedEM": {
+        "raw": 0.41333333333333333,
+        "round6": 0.413333,
+        "round3": 0.413
+      },
+      "Oct2026_Consultation": {
+        "raw": 0.05333333333333334,
+        "round6": 0.053333,
+        "round3": 0.053
+      }
+    },
+    "paired_disjoint_B58": {
+      "Jan2026_Freeze": {
+        "raw": 0.1016949152542373,
+        "round6": 0.101695,
+        "round3": 0.102
+      },
+      "Jun2026_RetainedEM": {
+        "raw": 0.3728813559322034,
+        "round6": 0.372881,
+        "round3": 0.373
+      },
+      "Oct2026_Consultation": {
+        "raw": 0.1016949152542373,
+        "round6": 0.101695,
+        "round3": 0.102
       }
     }
   }

@@ -201,6 +201,7 @@ def fit_and_car(df, t0_idx, dep_col, x_cols, est_len=120, gap=20, windows=((0, 1
             "se_hc3_param_sens": round(se_hc3, 3),
             "ci95_t": [round(ci_lo, 3), round(ci_hi, 3)],
             "t_stat": round(float(t_stat), 3),
+            "t_stat_raw": float(t_stat),
             "p_param": round(p_param_raw, 4),
             "p_param_raw": p_param_raw,
             "p_hc3_param_sens": round(p_hc3_raw, 4),
@@ -252,7 +253,7 @@ def oos_placebo(df, dep_col, x_cols, event_indices, est_len=120, gap=20, windows
         res = fit_and_car(df, idx, dep_col, x_cols, est_len=est_len, gap=gap, windows=windows)
         for wkey in cars_all:
             val = res["windows"][wkey]["CAR_log_pct_raw"]
-            ts = res["windows"][wkey]["t_stat"]
+            ts = res["windows"][wkey]["t_stat_raw"]
             cars_all[wkey].append(val)
             tstats_all[wkey].append(ts)
             if idx in disjoint_set:
@@ -283,18 +284,18 @@ def holm_bonferroni_full_precision(raw_p_dict):
 
 
 def standardized_cross_market_diff(res_eq, res_fx, z_eq_pair_roll, z_fx_pair_roll, z_eq_pair_disj, z_fx_pair_disj, wkey="[+0,+1]"):
-    """Exploratory cross-market standardized difference: normal approx + paired-date empirical placebo."""
+    """Exploratory cross-market standardized difference: normal approx + full-precision paired-date empirical placebo."""
     r_eq = res_eq["_resid"]
     r_fx = res_fx["_resid"]
     rho = float(np.corrcoef(r_eq, r_fx)[0, 1])
-    z_eq = float(res_eq["windows"][wkey]["t_stat"])
-    z_fx = float(res_fx["windows"][wkey]["t_stat"])
+    z_eq = float(res_eq["windows"][wkey]["t_stat_raw"])
+    z_fx = float(res_fx["windows"][wkey]["t_stat_raw"])
     diff_obs = (-z_eq) - z_fx
     se_diff = float(np.sqrt(max(1e-9, 2.0 * (1.0 + rho))))
     z_diff = diff_obs / se_diff
     p_norm = float(2.0 * stats.norm.sf(abs(z_diff)))
 
-    # Paired-date empirical placebo distribution on identical dates b: D(b) = (-Z_eq(b)) - Z_fx(b)
+    # Full-precision paired-date empirical placebo on identical dates b: D(b) = (-Z_eq(b)) - Z_fx(b)
     d_roll = (-np.asarray(z_eq_pair_roll, dtype=float)) - np.asarray(z_fx_pair_roll, dtype=float)
     d_disj = (-np.asarray(z_eq_pair_disj, dtype=float)) - np.asarray(z_fx_pair_disj, dtype=float)
     p_pair_roll = float((1 + np.sum(np.abs(d_roll) >= abs(diff_obs))) / (len(d_roll) + 1))
@@ -305,16 +306,19 @@ def standardized_cross_market_diff(res_eq, res_fx, z_eq_pair_roll, z_fx_pair_rol
         "Z_IHSG": round(z_eq, 3),
         "Z_USDIDR": round(z_fx, 3),
         "diff_signed_obs": round(diff_obs, 3),
+        "diff_signed_obs_raw": diff_obs,
         "se_diff_norm_approx": round(se_diff, 3),
         "z_diff_norm_approx": round(z_diff, 3),
         "p_norm_approx": round(p_norm, 4),
         "B_paired_rolling": int(len(d_roll)),
+        "p_paired_placebo_rolling_raw": p_pair_roll,
         "p_paired_placebo_rolling": round(p_pair_roll, 4),
         "B_paired_disjoint": int(len(d_disj)),
+        "p_paired_placebo_disjoint_raw": p_pair_disj,
         "p_paired_placebo_disjoint": round(p_pair_disj, 4),
         "exploratory_note": (
-            "Paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; "
-            "exploratory diagnostic contrast, not proof of single-factor MSCI causality."
+            "Full-precision paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; "
+            "exploratory diagnostic contrast (see holm_bonferroni_paired_m3 for 3-episode sensitivity), not proof of single-factor MSCI causality."
         ),
     }
 
@@ -628,6 +632,27 @@ def run_computational_validation():
     rec("C16", "Holm-Bonferroni resolution floor on B=61 disjoint placebos equals 4/62 = 0.064516 (> 0.05)",
         abs(hb_floor["h1"]["raw"] - 4.0 / 62.0) < 1e-12 and hb_floor["h1"]["raw"] > 0.05,
         f"p_Holm_min={hb_floor['h1']['round6']:.6f}")
+
+    # V9 NEW C23: Explicit 10-case protocol stress-test matrix (Normal, Index, Global, Fund, Mixed, 4 Abstain diagnosis + 1 Abstain calibration)
+    stress_10 = [
+        ("S01_Normal", diagnose_shock(True, False, False, False, False, False, False, False, False)["category"] == "Pasar normal"),
+        ("S02_Index", diagnose_shock(True, False, True, True, False, False, False, False, False)["category"] == "Guncangan indeks"),
+        ("S03_Global", diagnose_shock(True, False, False, False, True, True, False, False, False)["category"] == "Guncangan global"),
+        ("S04_Fundamental", diagnose_shock(True, False, False, False, False, False, True, True, False)["category"] == "Guncangan fundamental"),
+        ("S05_Mixed", diagnose_shock(True, False, True, True, True, True, False, False, False)["category"] == "Guncangan campuran"),
+        ("S06_Unid_Equity_Abstain", diagnose_shock(True, False, False, True, False, False, False, False, False)["abstain"]),
+        ("S07_Missing_Data_Abstain", diagnose_shock(False, False, True, True, False, False, False, False, False)["abstain"]),
+        ("S08_Conflicting_Abstain", diagnose_shock(True, True, True, True, False, False, False, False, False)["abstain"]),
+        ("S09_Unid_Liquidity_Abstain", diagnose_shock(True, False, False, False, False, False, False, False, True)["abstain"]),
+        ("S10_No_Feasible_Mandate_Abstain", empty_j["lowest_J"] is None and "Abstensi" in empty_j["status"]),
+    ]
+    rec("C23", "V9 10-case protocol stress-test suite (5 diagnostic regimes + 4 diagnosis abstain + 1 mandate abstain)",
+        all(ok for _, ok in stress_10), f"{sum(ok for _, ok in stress_10)}/10 stress cases passed")
+
+    hb_m3 = holm_bonferroni_full_precision({"Jan": 3 / 450, "Jun": 186 / 450, "Oct": 12 / 450})
+    rec("C24", "V9 Holm-Bonferroni m=3 sensitivity on 3 paired-placebo episodes (Jan 0.0200, Oct 0.0533, Jun 0.4133)",
+        abs(hb_m3["Jan"]["raw"] - 0.02) < 1e-12 and abs(hb_m3["Oct"]["raw"] - 24 / 450) < 1e-12,
+        f"Jan={hb_m3['Jan']['round4'] if 'round4' in hb_m3['Jan'] else round(hb_m3['Jan']['raw'],4)}, Oct={round(hb_m3['Oct']['raw'],4)}, Jun={round(hb_m3['Jun']['raw'],4)}")
 
     # --- 1,200 Parameter Combinations Identity Grid Audit ---
     A_grid = [0.0, 1050.0, 1400.0, 1750.0]
@@ -1063,7 +1088,7 @@ def main():
     B_disj_excl3 = len(placebo_excl3_s1["r_ihsg"][1]["[+0,+1]"])
 
     results = {
-        "pipeline_version": "V8-final-precision-audit",
+        "pipeline_version": "V9-final-quality-control",
         "sample_audit": {
             "start_date": str(jkt["date"].min().date()),
             "cutoff_date": str(jkt["date"].max().date()),
@@ -1210,6 +1235,17 @@ def main():
         }),
     }
 
+    results["holm_bonferroni_paired_m3"] = {
+        "paired_rolling_B449": holm_bonferroni_full_precision({
+            ev: results["standardized_cross_market_tests"][ev]["p_paired_placebo_rolling_raw"]
+            for ev in ("Jan2026_Freeze", "Jun2026_RetainedEM", "Oct2026_Consultation")
+        }),
+        "paired_disjoint_B58": holm_bonferroni_full_precision({
+            ev: results["standardized_cross_market_tests"][ev]["p_paired_placebo_disjoint_raw"]
+            for ev in ("Jan2026_Freeze", "Jun2026_RetainedEM", "Oct2026_Consultation")
+        }),
+    }
+
     val_out = run_computational_validation()
 
     OUT_JSON.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -1242,19 +1278,15 @@ def main():
     }
     OUT_MAN.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print("=== SIRKUIT RUPIAH V8 FINAL PRECISION PIPELINE COMPLETE ===")
+    print("=== SIRKUIT RUPIAH V9 FINAL QUALITY CONTROL PIPELINE COMPLETE ===")
     print(f"Pool excl_2: B_roll=480, B_disj=61 (Holm floor={4/62:.6f})")
     print(f"Pool excl_3: B_roll={B_roll_excl3}, B_disj={B_disj_excl3} (Holm floor={4/(B_disj_excl3+1):.6f})")
-    print("\n[1] PAIRED-DATE EMPIRICAL PLACEBO & EXCL_3 SENSITIVITY")
+    print("\n[1] FULL-PRECISION PAIRED-DATE PLACEBO & HOLM (m=3) SENSITIVITY")
     for ev in ("Jan2026_Freeze", "Jun2026_RetainedEM", "Oct2026_Consultation"):
         sc = results["standardized_cross_market_tests"][ev]
-        e3e = results["events"][ev]["excl3_placebo_sensitivity"]["IHSG"]
-        e3f = results["events"][ev]["excl3_placebo_sensitivity"]["USDIDR"]
-        pre_e = results["events"][ev]["pre_event_operational_placebo"]["IHSG"]
-        pre_f = results["events"][ev]["pre_event_operational_placebo"]["USDIDR"]
-        print(f"  {ev:22s} | paired_placebo: p_roll={sc['p_paired_placebo_rolling']:.4f}(B={sc['B_paired_rolling']}) p_disj={sc['p_paired_placebo_disjoint']:.4f}(B={sc['B_paired_disjoint']}) | z_norm={sc['z_diff_norm_approx']:+.2f}(p={sc['p_norm_approx']:.4f})")
-        print(f"  {'':22s} | excl3 IHSG: p_roll={e3e['p_rolling_excl3']:.4f} p_disj={e3e['p_disjoint_excl3']:.4f} | excl3 FX: p_roll={e3f['p_rolling_excl3']:.4f} p_disj={e3f['p_disjoint_excl3']:.4f}")
-        print(f"  {'':22s} | pre-event (excl all prior MSCI): IHSG p_pre={pre_e['p_pre_rolling']:.4f}(B={pre_e['B_pre_rolling']}) | FX p_pre={pre_f['p_pre_rolling']:.4f}(B={pre_f['B_pre_rolling']})")
+        hr = results["holm_bonferroni_paired_m3"]["paired_rolling_B449"][ev]["round6"]
+        hd = results["holm_bonferroni_paired_m3"]["paired_disjoint_B58"][ev]["round6"]
+        print(f"  {ev:22s} | roll raw={sc['p_paired_placebo_rolling_raw']:.6f} -> Holm(m=3)={hr:.6f} | disj raw={sc['p_paired_placebo_disjoint_raw']:.6f} -> Holm(m=3)={hd:.6f}")
 
     print("\n[2] HOLM-BONFERRONI (m=4): EXCL_2 vs EXCL_3 SENSITIVITY")
     for k in ("Jan_IHSG", "Jan_USDIDR", "Oct_IHSG", "Oct_USDIDR"):

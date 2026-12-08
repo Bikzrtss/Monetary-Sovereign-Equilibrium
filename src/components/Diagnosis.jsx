@@ -377,8 +377,8 @@ export default function Diagnosis() {
                 <th className="py-2 pr-3 text-right">{isEn ? 'CAR JCI (%) [95% CI]' : 'CAR IHSG (%) [IK 95%]'}</th>
                 <th className="py-2 pr-3 text-right">p_oos / p_disj</th>
                 <th className="py-2 pr-3 text-right">{isEn ? 'CAR FX (%) [95% CI]' : 'CAR Kurs (%) [IK 95%]'}</th>
-                <th className="py-2 pr-3 text-right">p_oos / p_disj FX</th>
-                <th className="py-2 text-right">{isEn ? 'Paired p (roll/disj)' : 'p_paired (roll/disj)'}</th>
+                <th className="py-2 pr-3 text-right">{isEn ? 'FX Placebo p' : 'p_placebo Kurs'}</th>
+                <th className="py-2 text-right">{isEn ? 'Cross-Mkt Paired p (Holm m=3)' : 'Kontras p_paired (Holm m=3)'}</th>
               </tr>
             </thead>
             <tbody>

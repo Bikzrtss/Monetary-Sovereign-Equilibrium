@@ -1,4 +1,4 @@
-# SIRKUIT RUPIAH — Portable Econometric, Diagnostic & Validation Pipeline (V8 Final Precision Audit)
+# SIRKUIT RUPIAH — Portable Econometric, Diagnostic & Validation Pipeline (V9 Final Quality Control)
 
 **Tim PioneerSpiking** (Bimo Satrio & Putra Pangeran Jeremia) — *GENWRITE 2026*
 
@@ -24,8 +24,8 @@ python run_pipeline.py
    - *Placebo* praperistiwa murni (`p_pre`) yang mengecualikan seluruh episode MSCI sebelumnya.
 4. **Diagnostik Residual OLS, Sensitivitas Parameter HC3, & Uji Beda Terstandardisasi Berpasangan:**
    - Breusch–Pagan, White, Durbin–Watson, Ljung–Box `Q(5)/Q(10)`, Jarque–Bera (`diagnostic_tests.csv`), serta pemeriksaan sensitivitas ketidakpastian parameter menggunakan kovarians HC3 (varians peramalan tetap menggunakan $\hat{\sigma}^2 L$).
-   - Uji beda respons terstandardisasi antarpasar menggunakan pendekatan normal bersama **dan** simulasi *placebo* berpasangan pada tanggal yang sama (`D(b) = (-Z_IHSG(b)) - Z_USDIDR(b)` pada `B = 449` bergulir & `B = 58` terpisah).
-5. **Validasi Komputasional (`computational_validation.json`):** `22/22` pemeriksaan unit (`C01–C22`) + audit `1.200` kombinasi parameter model `E/F/U/T/D` (`E = U + T + D`, toleransi $10^{-10}$, galat maksimum $4,44 \times 10^{-16}$), validasi domain ketat (penolakan input negatif, `>1`, `NaN`, `None`, `h=0`, `V_spot<=0`), logika diagnosis yang menahan tekanan tak teridentifikasi sebagai **Abstensi** (bukan `Pasar normal`), rasio `IPL` (`4×` pada 20→5 sesi; `20×` pada 20→1 sesi; rasio dapat `>100%`), serta fungsi kerugian $J(a|s)$ berkendala mandat dengan validasi bobot nonnegatif dan pemeringkatan presisi penuh sebelum pembulatan.
+   - Uji beda respons terstandardisasi antarpasar menggunakan pendekatan normal bersama **dan** simulasi *placebo* berpasangan berpresisi penuh (`t_stat_raw`, sebelum pembulatan) pada tanggal yang sama (`D(b) = (-Z_IHSG(b)) - Z_USDIDR(b)` pada `B = 449` bergulir & `B = 58` terpisah), dilengkapi pemeriksaan sensitivitas **Holm–Bonferroni `m = 3`** lintas ketiga episode (`holm_bonferroni_paired_m3`).
+5. **Validasi Komputasional (`computational_validation.json`):** `24/24` pemeriksaan unit (`C01–C24`, termasuk matriks uji tekanan 10 kasus protokol diagnosis & kalibrasi serta Holm `m = 3`) + audit `1.200` kombinasi parameter model `E/F/U/T/D` (`E = U + T + D`, toleransi $10^{-10}$, galat maksimum $4,44 \times 10^{-16}$), validasi domain ketat (penolakan input negatif, `>1`, `NaN`, `None`, `h=0`, `V_spot<=0`), logika diagnosis yang menahan tekanan tak teridentifikasi sebagai **Abstensi** (bukan `Pasar normal`), rasio `IPL` (`4×` pada 20→5 sesi; `20×` pada 20→1 sesi; rasio dapat `>100%`), serta fungsi kerugian $J(a|s)$ berkendala mandat dengan validasi bobot nonnegatif dan pemeringkatan presisi penuh sebelum pembulatan.
 6. **5 Grafik Publikasi 350 DPI:** Termasuk *Forest Plot* dua panel berskala eksplisit terpisah (`gambar2_event_study_v7.png`, tanpa sumbu ganda) dan kurva `IPL` (`gambar5_ipl_likuiditas_v7.png`).
 
 ## Daftar Berkas

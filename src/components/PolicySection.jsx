@@ -161,13 +161,13 @@ export default function PolicySection() {
 
               <div className="mt-4 border hairline bg-void/50 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="label !text-amber">{isEn ? 'Monetary Diagnostic Brief · Case 16 Oct 2026' : 'Kartu Telaah Kebijakan · Contoh Kasus 16 Okt 2026'}</span>
+                  <span className="label !text-amber">{isEn ? 'Retrospective Monetary Diagnostic Brief · 16 Oct 2026 Event (Window [0,+1] complete 19 Oct)' : 'Kartu Telaah Retrospektif · Peristiwa 16 Okt 2026 (Jendela [0,+1] lengkap 19 Okt)'}</span>
                   <span className="font-mono text-[9.5px] text-emerald">SHK-IDX · E=$5,60M · F=$3,92M · IPL 2,94% (20s) / 11,76% (5s)</span>
                 </div>
                 <p className="mt-1.5 font-mono text-[10.5px] leading-relaxed text-mute">
                   {isEn
-                    ? 'Signal: JCI −15.72% (Holm 0.008) vs FX +1.40% (placebo Holm 0.133, paired p = 0.027); inflation anchored; Q4 aggregate net inflow +$4.8B despite −$0.9B equities. Policy brief: avoid blanket rate hike solely for index shock; coordinate OJK/IDX Rule I-A reforms; deploy IDR liquidity (SRBI: PADG 20/2025 & 34/2026) and FX hedging (DNDF/VASTRA) only upon verified liquidity stress.'
-                    : 'Sinyal: IHSG −15,72% (Holm 0,008) vs kurs +1,40% (placebo Holm 0,133, p_paired = 0,027); inflasi terjaga; arus modal Q4 masuk bersih +US$4,8 M meski saham −US$0,9 M. Telaah: hindari kenaikan BI-Rate semata untuk guncangan indeks; koordinasi reformasi OJK/BEI Peraturan I-A; siapkan SRBI (PADG 20/2025 & 34/2026) serta DNDF/VASTRA bila ada disfungsi likuiditas terverifikasi.'}
+                    ? 'Signal [0,+1] (16–19 Oct): JCI −15.72% (Holm 0.008/0.065); USD/IDR +1.40% (Holm 0.133/0.194); cross-market contrast paired p = 0.027/0.051 (Holm m=3: 0.053 rolling / 0.102 disjoint); Q4 net inflow +$4.8B despite −$0.9B equity outflow. Brief: avoid blanket rate hike solely for index shock; coordinate OJK/IDX Rule I-A reforms; evaluate IDR tools (SRBI: PADG 20/2025 & 34/2026) and FX tools (DNDF/VASTRA) upon verified liquidity stress.'
+                    : 'Sinyal [0,+1] (16–19 Okt): CAR IHSG −15,72% (Holm 0,008/0,065); CAR kurs +1,40% (Holm 0,133/0,194); uji kontras antarpasar p_paired = 0,027/0,051 (Holm m=3: 0,053 bergulir / 0,102 terpisah); arus modal Q4 masuk bersih +US$4,8 M meski arus keluar saham US$0,9 M. Telaah: hindari kenaikan BI-Rate semata untuk guncangan indeks; koordinasi reformasi OJK/BEI Peraturan I-A; evaluasi SRBI (PADG 20/2025 & 34/2026) serta DNDF/VASTRA bila ada disfungsi likuiditas terverifikasi.'}
                 </p>
               </div>
             </motion.div>

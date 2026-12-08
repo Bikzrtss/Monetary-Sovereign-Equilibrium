@@ -109,7 +109,7 @@ export default function Methodology({ anonymousMode, onToggleAnonymous }) {
         <Panel className="mt-6">
           <PanelHead
             code="REP-08"
-            title={isEn ? 'Research Reproducibility & Verification Hub (V8 · 22/22 Unit Checks · 1,200 Grid)' : 'Pusat Reproduksibilitas & Verifikasi Penelitian (V8 · 22/22 Uji Unit · 1.200 Grid)'}
+            title={isEn ? 'Research Reproducibility & Verification Hub (V9 · 24/24 Unit Checks · 1,200 Grid)' : 'Pusat Reproduksibilitas & Verifikasi Penelitian (V9 · 24/24 Uji Unit · 1.200 Grid)'}
             tone="emerald"
             right={<StatusBadge status="REF" />}
           />

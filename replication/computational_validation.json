@@ -1,6 +1,6 @@
 {
-  "unit_checks_total": 22,
-  "unit_checks_passed": 22,
+  "unit_checks_total": 24,
+  "unit_checks_passed": 24,
   "checks": [
     {
       "id": "C01",
@@ -133,6 +133,18 @@
       "description": "Holm-Bonferroni resolution floor on B=61 disjoint placebos equals 4/62 = 0.064516 (> 0.05)",
       "passed": true,
       "detail": "p_Holm_min=0.064516"
+    },
+    {
+      "id": "C23",
+      "description": "V9 10-case protocol stress-test suite (5 diagnostic regimes + 4 diagnosis abstain + 1 mandate abstain)",
+      "passed": true,
+      "detail": "10/10 stress cases passed"
+    },
+    {
+      "id": "C24",
+      "description": "V9 Holm-Bonferroni m=3 sensitivity on 3 paired-placebo episodes (Jan 0.0200, Oct 0.0533, Jun 0.4133)",
+      "passed": true,
+      "detail": "Jan=0.02, Oct=0.0533, Jun=0.4133"
     }
   ],
   "parameter_grid_combinations": 1200,
