@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeader, Panel, PanelHead, StatusBadge, TONE, TeleSlider, Scramble } from './ui.jsx';
 import { EVENT_STUDY_V3 } from '../data/snapshot.js';
+import { diagnoseShock } from '../lib/simulator.js';
 import { setupCanvas, useSize, useVisible, usePrefersReducedMotion, SPRING } from '../lib/hooks.js';
 import { useScenario } from '../lib/store.jsx';
 import { useLang } from '../lib/i18n.jsx';
@@ -237,6 +238,18 @@ export default function Diagnosis() {
   const [amp, setAmp] = useState(PRESETS[0].a);
   const [preset, setPreset] = useState('idx');
   const [on, setOn] = useState({ idx: true, glb: true, fnd: true, sum: true });
+  const [gateInput, setGateInput] = useState({
+    dataComplete: true,
+    msciConfirmed: false,
+    carEqP95: true,
+    regionalGe3: false,
+    globalStress: false,
+    domSurprise: false,
+    fxResidStress: false,
+    liqDisruption: false,
+    conflictingEvidence: false,
+  });
+  const gateResult = useMemo(() => diagnoseShock(gateInput), [gateInput]);
   const share = useMemo(() => attribution(amp), [amp]);
   const top = Object.entries(share).sort((a, b) => b[1] - a[1])[0];
 
@@ -297,8 +310,8 @@ export default function Diagnosis() {
           <Oscilloscope amp={amp} on={on} isEn={isEn} />
           <p className="border-t hairline px-4 py-2.5 font-mono text-[10px] leading-relaxed text-dim">
             {isEn
-              ? `SYNTHETIC SIGNAL DEMO. Audited V4 ex-ante lagged OLS event-study (${EVENT_STUDY_V3.alignedDays} aligned Jakarta days, ${EVENT_STUDY_V3.periodEn}, cutoff ${EVENT_STUDY_V3.cutoff}, MacKinlay SE/95% CI & OOS placebo B=${EVENT_STUDY_V3.bRolling} rolling / B=${EVENT_STUDY_V3.bSpaced} disjoint step=8): t₀=28 Jan JCI CAR [0,+1] −8.98%*** vs USD/IDR +0.05%; t₀=16 Oct WIB JCI −15.72%*** vs USD/IDR +1.40%** (p_param=0.021 vs p_oos=0.067 / p_disj=0.097, fading to +0.90% by [−1,+5]).`
-              : `DEMO SINYAL SINTETIS. Replikasi empiris V4 ex-ante lagged OLS (${EVENT_STUDY_V3.alignedDays} hari bursa selaras, ${EVENT_STUDY_V3.period}, cutoff ${EVENT_STUDY_V3.cutoff}, SE/IK 95% MacKinlay & placebo OOS B=${EVENT_STUDY_V3.bRolling} bergulir / B=${EVENT_STUDY_V3.bSpaced} disjoint jarak 8 hari): t₀=28 Jan CAR IHSG [0,+1] −8,98%*** vs USD/IDR +0,05%; t₀=16 Okt WIB IHSG −15,72%*** vs USD/IDR +1,40%** (p_param=0,021 vs p_oos=0,067 / p_disj=0,097, mereda ke +0,90% pada [−1,+5]).`}
+              ? `SYNTHETIC SIGNAL DEMO. Audited V8 ex-ante lagged OLS event-study across 3 MSCI 2026 episodes (${EVENT_STUDY_V3.alignedDays} aligned Jakarta days, ${EVENT_STUDY_V3.periodEn}, cutoff ${EVENT_STUDY_V3.cutoff}): 28 Jan JCI −8.98% (Holm 0.012) vs FX +0.05%; 24 Jun contrast (EM retained with warning) JCI −0.64% vs FX +0.41% (non-significant); 16 Oct JCI −15.72% (Holm 0.008) vs FX +1.40% (p_param=0.021; Holm placebo 0.133; paired-date placebo p=0.027).`
+              : `DEMO SINYAL SINTETIS. Replikasi empiris V8 ex-ante lagged OLS pada 3 episode MSCI 2026 (${EVENT_STUDY_V3.alignedDays} hari bursa selaras, ${EVENT_STUDY_V3.period}, cutoff ${EVENT_STUDY_V3.cutoff}): 28 Jan IHSG −8,98% (Holm 0,012) vs kurs +0,05%; 24 Jun pembanding (tetap EM dengan peringatan) IHSG −0,64% vs kurs +0,41% (tak signifikan); 16 Okt IHSG −15,72% (Holm 0,008) vs kurs +1,40% (p_param=0,021; Holm placebo 0,133; uji beda berpasangan p=0,027).`}
           </p>
         </Panel>
 
@@ -343,14 +356,14 @@ export default function Diagnosis() {
         </div>
       </div>
 
-      {/* PANEL EMPIRIS V4 TERVERIFIKASI (693 HARI BURSA, EX-ANTE LAGGED, IK 95%, DISJOINT B=61) */}
+      {/* PANEL EMPIRIS V8 TERVERIFIKASI (3 EPISODE MSCI, EXCL_2 vs EXCL_3, PAIRED PLACEBO, & DIAGNOSTIK OLS) */}
       <Panel className="mt-4 overflow-hidden">
         <PanelHead
           code="EMP-03"
           title={
             isEn
-              ? `Audited V4 Event-Study Replication · Ex-Ante Lagged OLS (${EVENT_STUDY_V3.alignedDays} Trading Days · 95% CI · B=480/61 · SHA-256 ${EVENT_STUDY_V3.sha256})`
-              : `Replikasi Empiris Studi Peristiwa V4 · Ex-Ante Lagged OLS (${EVENT_STUDY_V3.alignedDays} Hari Bursa · IK 95% · B=480/61 · SHA-256 ${EVENT_STUDY_V3.sha256})`
+              ? `Audited V8 Event-Study · 3 MSCI 2026 Episodes (${EVENT_STUDY_V3.alignedDays} Days · excl_2 B=480/61 · excl_3 B=449/58 · Paired Placebo)`
+              : `Replikasi Empiris V8 · 3 Episode MSCI 2026 (${EVENT_STUDY_V3.alignedDays} Hari · excl_2 B=480/61 · excl_3 B=449/58 · Placebo Berpasangan)`
           }
           tone="emerald"
           right={<StatusBadge status="REF" />}
@@ -360,12 +373,12 @@ export default function Diagnosis() {
             <thead>
               <tr className="border-b hairline text-dim">
                 <th className="py-2 pr-3">{isEn ? 'Event (t₀ WIB)' : 'Peristiwa (t₀ WIB)'}</th>
-                <th className="py-2 pr-3">{isEn ? 'Window' : 'Jendela'}</th>
+                <th className="py-2 pr-3">{isEn ? 'Win' : 'Jendela'}</th>
                 <th className="py-2 pr-3 text-right">{isEn ? 'CAR JCI (%) [95% CI]' : 'CAR IHSG (%) [IK 95%]'}</th>
                 <th className="py-2 pr-3 text-right">p_oos / p_disj</th>
                 <th className="py-2 pr-3 text-right">{isEn ? 'CAR FX (%) [95% CI]' : 'CAR Kurs (%) [IK 95%]'}</th>
-                <th className="py-2 pr-3 text-right">p_param FX</th>
-                <th className="py-2 text-right">p_oos / p_disj FX</th>
+                <th className="py-2 pr-3 text-right">p_oos / p_disj FX</th>
+                <th className="py-2 text-right">{isEn ? 'Paired p (roll/disj)' : 'p_paired (roll/disj)'}</th>
               </tr>
             </thead>
             <tbody>
@@ -376,18 +389,121 @@ export default function Diagnosis() {
                   <td className="py-1.5 pr-3 text-right text-vermilion">{isEn ? `${r.ihsgEn} ${r.ciIEn}` : `${r.ihsg} ${r.ciI}`}</td>
                   <td className="py-1.5 pr-3 text-right text-emerald">{isEn ? r.pOosIEn : r.pOosI}</td>
                   <td className="py-1.5 pr-3 text-right text-amber">{isEn ? `${r.fxEn} ${r.ciFEn}` : `${r.fx} ${r.ciF}`}</td>
-                  <td className="py-1.5 pr-3 text-right">{isEn ? r.pParFEn : r.pParF}</td>
-                  <td className="py-1.5 text-right">{isEn ? r.pOosFEn : r.pOosF}</td>
+                  <td className="py-1.5 pr-3 text-right">{isEn ? r.pOosFEn : r.pOosF}</td>
+                  <td className="py-1.5 text-right text-cobalt">{r.pairedP}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="border-t hairline bg-void/40 px-4 py-2.5 font-mono text-[10px] leading-relaxed text-dim">
-          {isEn
-            ? 'CAR in log-return % with MacKinlay (1997) 95% CI (*** p < 0.01; ** p < 0.05; * p < 0.10). p_oos = rolling OOS placebo (B = 480, p_min = 0.00208); p_disj = non-overlapping observation-window placebo (step = 8, B = 61, p_min = 0.01613; not fully independent). Full-precision Holm–Bonferroni (m = 4 primary [0,+1]): JCI remains 5% significant on rolling (0.012 / 0.008) yet 10% on disjoint (0.097 / 0.065), whereas Oct FX is 5% parametrically (0.041) yet >10% on both placebos (0.133 / 0.194); longer-window FX significance is inconsistent and custodian flows are unmeasured.'
-            : 'CAR dalam persen log-return dengan IK 95% MacKinlay (1997) (*** p < 0,01; ** p < 0,05; * p < 0,10). p_oos = placebo OOS bergulir (B = 480, p_min = 0,00208); p_disj = placebo jendela pengamatan tidak tumpang tindih (jarak 8 hari, B = 61, p_min = 0,01613; tidak independen penuh). Holm–Bonferroni presisi penuh (m = 4 utama [0,+1]): IHSG tetap 5% pada bergulir (0,012 / 0,008) namun 10% pada tidak tumpang tindih (0,097 / 0,065), sedangkan kurs Okt 5% parametrik (0,041) namun >10% pada kedua placebo (0,133 / 0,194); signifikansi jendela panjang tidak konsisten dan arus kustodian belum terukur.'}
-        </p>
+
+        {/* Diagnostik Residual OLS & Batas HC3 (Audit §5.3 & §5.4) */}
+        <div className="border-t hairline bg-void/30 p-4">
+          <div className="label mb-2 text-amber">
+            {isEn
+              ? 'OLS Residual Diagnostics & HC3 Parameter-Uncertainty Sensitivity (S1, N = 120)'
+              : 'Diagnostik Residual OLS & Sensitivitas Ketidakpastian Parameter HC3 (S1, N = 120)'}
+          </div>
+          <div className="overflow-x-auto scrollbar-thin">
+            <table className="w-full text-left font-mono text-[10.5px] tnum">
+              <thead>
+                <tr className="border-b hairline text-dim">
+                  <th className="py-1 pr-3">{isEn ? 'Series' : 'Seri'}</th>
+                  <th className="py-1 pr-3 text-right">BP p</th>
+                  <th className="py-1 pr-3 text-right">White p</th>
+                  <th className="py-1 pr-3 text-right">Ljung–Box Q(5)</th>
+                  <th className="py-1 pr-3 text-right">Jarque–Bera</th>
+                  <th className="py-1 pr-3 text-right">SE MacKinlay</th>
+                  <th className="py-1 text-right">SE HC3 (param)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {EVENT_STUDY_V3.diagnostics.map((d) => (
+                  <tr key={d.series} className="border-b border-hair/50 text-mute">
+                    <td className="py-1 pr-3 text-ink">{d.series}</td>
+                    <td className="py-1 pr-3 text-right">{d.bp}</td>
+                    <td className={`py-1 pr-3 text-right ${d.flagWhite ? 'font-bold text-vermilion' : ''}`}>{d.white}</td>
+                    <td className={`py-1 pr-3 text-right ${d.flagLb ? 'font-bold text-vermilion' : ''}`}>{d.lb5}</td>
+                    <td className={`py-1 pr-3 text-right ${d.flagJb ? 'font-bold text-amber' : ''}`}>{d.jb}</td>
+                    <td className="py-1 pr-3 text-right">{d.seMac}</td>
+                    <td className="py-1 text-right text-cobalt">{d.seHc3}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 font-mono text-[10px] leading-relaxed text-dim">
+            {isEn
+              ? 'Breusch–Pagan finds no significant heteroskedasticity (p = 0.202–0.895), yet White test indicates heteroskedasticity on Jun JCI (p < 0.001). Ljung–Box flags autocorrelation on Jan & Oct FX (p ≤ 0.004) and Jarque–Bera flags non-normality on several series. HC3 checks parameter-estimation sensitivity only (forecast variance retains σ²·L); paired-date empirical placebo D(b) = (−Z_JCI) − Z_FX evaluates cross-market contrast without assuming bivariate normality.'
+              : 'Uji Breusch–Pagan tidak mendeteksi heteroskedastisitas signifikan (p = 0,202–0,895), namun uji White mengindikasikan heteroskedastisitas pada IHSG Juni (p < 0,001). Ljung–Box mendeteksi autokorelasi pada kurs Jan & Okt (p ≤ 0,004) dan Jarque–Bera mendeteksi penyimpangan normalitas pada beberapa seri. HC3 adalah pemeriksaan sensitivitas ketidakpastian parameter (varians peramalan tetap σ²·L); placebo berpasangan D(b) = (−Z_IHSG) − Z_kurs menguji beda respons antarpasar secara empiris pada tanggal sama (eksploratif, bukan bukti kausal tunggal).'}
+          </p>
+        </div>
+      </Panel>
+
+      {/* PANEL GERBANG DIAGNOSIS OPERASIONAL & ABSTENSI V8 (AUDIT §6.2) */}
+      <Panel className="mt-4 overflow-hidden">
+        <PanelHead
+          code="GRD-03"
+          title={isEn ? 'Operational Diagnosis & Evidence Gate Audit (V8 Rule Engine)' : 'Audit Aturan Diagnosis Operasional & Gerbang Abstensi (Mesin V8)'}
+          tone="amber"
+          right={<StatusBadge status="ILUS" />}
+        />
+        <div className="grid gap-4 p-4 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="mb-2.5 flex flex-wrap gap-1.5">
+              {[
+                { label: isEn ? 'Case: Unidentified JCI Drop → Abstain' : 'Uji V8: IHSG Anjlok Tanpa MSCI → Abstensi', val: { dataComplete: true, msciConfirmed: false, carEqP95: true, regionalGe3: false, globalStress: false, domSurprise: false, fxResidStress: false, liqDisruption: false, conflictingEvidence: false } },
+                { label: isEn ? 'Case: 16 Oct Index Shock' : 'Kasus: 16 Okt (Indeks)', val: { dataComplete: true, msciConfirmed: true, carEqP95: true, regionalGe3: false, globalStress: false, domSurprise: false, fxResidStress: false, liqDisruption: false, conflictingEvidence: false } },
+                { label: isEn ? 'Case: Mixed Shock' : 'Kasus: Campuran', val: { dataComplete: true, msciConfirmed: true, carEqP95: true, regionalGe3: true, globalStress: true, domSurprise: false, fxResidStress: false, liqDisruption: false, conflictingEvidence: false } },
+                { label: isEn ? 'Case: Normal Market' : 'Kasus: Pasar Normal', val: { dataComplete: true, msciConfirmed: false, carEqP95: false, regionalGe3: false, globalStress: false, domSurprise: false, fxResidStress: false, liqDisruption: false, conflictingEvidence: false } },
+              ].map((c) => (
+                <button
+                  key={c.label}
+                  onClick={() => setGateInput(c.val)}
+                  className="border border-hair2 px-2 py-1 font-mono text-[10px] text-mute hover:border-amber hover:text-amber"
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2 font-mono text-[11px]">
+              {[
+                ['dataComplete', isEn ? 'Core market data complete' : 'Data inti lengkap'],
+                ['msciConfirmed', isEn ? 'MSCI announcement confirmed' : 'Rilis MSCI terkonfirmasi'],
+                ['carEqP95', isEn ? 'CAR JCI < 0 and |CAR| > P95' : 'CAR IHSG negatif & |CAR| > P95'],
+                ['regionalGe3', isEn ? '≥3/5 ASEAN peers weaken' : '≥3/5 mata uang ASEAN melemah'],
+                ['globalStress', isEn ? 'Global DXY / VIX > P95' : 'Tekanan DXY / VIX > P95'],
+                ['domSurprise', isEn ? 'Domestic fundamental surprise' : 'Kejutan fundamental domestik'],
+                ['fxResidStress', isEn ? 'FX residual > P95 threshold' : 'Residual kurs > ambang P95'],
+                ['liqDisruption', isEn ? 'FX liquidity disruption' : 'Gangguan likuiditas valas'],
+                ['conflictingEvidence', isEn ? 'Conflicting cross-market signals' : 'Bukti antarsegmen bertentangan'],
+              ].map(([k, lbl]) => (
+                <label key={k} className="flex cursor-pointer items-center gap-2 border hairline bg-void/50 px-2.5 py-1.5 text-ink">
+                  <input
+                    type="checkbox"
+                    checked={gateInput[k]}
+                    onChange={(e) => setGateInput((g) => ({ ...g, [k]: e.target.checked }))}
+                    className="accent-emerald"
+                  />
+                  <span>{lbl}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col justify-between border hairline bg-void/60 p-4 lg:col-span-5">
+            <div>
+              <div className="label" style={{ color: TONE[gateResult.tone] }}>{gateResult.code} · {isEn ? 'V8 Diagnostic Verdict' : 'Keluaran Mesin Diagnosis V8'}</div>
+              <div className="mt-1.5 font-display text-xl font-bold text-ink">{isEn ? gateResult.categoryEn : gateResult.category}</div>
+              <div className="mt-2 h-0.5 w-12" style={{ background: TONE[gateResult.tone] }} />
+              <p className="mt-3 text-[12.5px] leading-relaxed text-mute">{isEn ? gateResult.reasonEn : gateResult.reason}</p>
+            </div>
+            <p className="mt-4 border-t hairline pt-2.5 font-mono text-[9.5px] leading-relaxed text-dim">
+              {isEn
+                ? 'Logical rule demonstration (verified in 22/22 unit tests). Full out-of-sample historical classification accuracy against B0/B1/B2 remains a proposed validation agenda.'
+                : 'Demonstrasi logika aturan operasional (terverifikasi dalam 22/22 uji unit). Akurasi klasifikasi historis di luar sampel terhadap B0/B1/B2 tetap menjadi agenda validasi usulan.'}
+            </p>
+          </div>
+        </div>
       </Panel>
     </section>
   );

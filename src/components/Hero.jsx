@@ -174,7 +174,7 @@ export default function Hero() {
               />
               <div className="grid gap-x-6 gap-y-4 p-4 sm:grid-cols-2">
                 <TeleSlider
-                  label={isEn ? 'r · weight reduction' : 'r · pengurangan bobot'}
+                  label={isEn ? 'r_idx · exposure cut' : 'r_idx · pengurangan eksposur'}
                   sub={isEn ? '0% = unchanged · 100% = standalone' : '0% = tetap · 100% = standalone'}
                   value={params.reductionPct}
                   min={0}
@@ -192,6 +192,27 @@ export default function Hero() {
                   unit="%"
                   tone="vermilion"
                   onChange={(v) => set('conversionPct', v)}
+                />
+                <TeleSlider
+                  label={isEn ? 'p_tr · cross-border transfer' : 'p_tr · proporsi transfer'}
+                  sub={isEn ? 'share of F transferred out' : 'bagian F ditransfer lintas batas'}
+                  value={params.transferPct}
+                  min={0}
+                  max={100}
+                  unit="%"
+                  tone="amber"
+                  onChange={(v) => set('transferPct', v)}
+                />
+                <TeleSlider
+                  label={isEn ? 'h · conversion horizon' : 'h · horizon konversi'}
+                  sub={isEn ? 'sessions (IPL = F / h·V_spot)' : 'sesi bursa (IPL = F / h·V_spot)'}
+                  value={params.horizonSessions}
+                  min={1}
+                  max={20}
+                  step={1}
+                  unit={isEn ? 'd' : ' sesi'}
+                  tone="cobalt"
+                  onChange={(v) => set('horizonSessions', v)}
                 />
                 <TeleSlider
                   label={isEn ? 'w · MSCI EM weight' : 'w · bobot MSCI EM'}
@@ -291,11 +312,13 @@ export default function Hero() {
                 lang={lang}
               />
             </div>
-            <div className="grid grid-cols-2 gap-4 border-t hairline p-4 md:grid-cols-4">
-              <Readout label={isEn ? 'E · gross exposure' : 'E · eksposur'} value={num(out.exposureUsdBn, 2, lang)} unit={isEn ? 'USD B' : 'M USD'} tone="amber" sub="A·w·r" />
-              <Readout label={isEn ? 'F · gross FX conv.' : 'F · konversi bruto'} value={num(out.conversionUsdBn, 2, lang)} unit={isEn ? 'USD B' : 'M USD'} tone="vermilion" sub={`E·q_eff (${num(out.qEffPct, 1, lang)}%)`} />
-              <Readout label={isEn ? 'R = E−F · unconverted' : 'R = E−F · belum dikonversi'} value={num(out.notConvertedUsdBn, 2, lang)} unit={isEn ? 'USD B' : 'M USD'} tone="emerald" sub={isEn ? '20-day horizon · cash/IDR' : 'horizon 20 hr · kas/aset IDR'} />
-              <Readout label={isEn ? 'IDR equivalent F' : 'Ekuivalen F'} value={num(out.equivalentIdrTn, 2, lang)} unit={isEn ? 'IDR T' : 'Rp T'} tone="cobalt" sub={`${isEn ? 'FX' : 'kurs'} ${num(params.fxIdrPerUsd, 0, lang)} · 17/11/26`} />
+            <div className="grid grid-cols-2 gap-4 border-t hairline p-4 sm:grid-cols-3 md:grid-cols-6">
+              <Readout label={isEn ? 'E · exposure' : 'E · eksposur'} value={num(out.exposureUsdBn, 2, lang)} unit={isEn ? 'USD B' : 'M USD'} tone="amber" sub="A·w·r_idx" />
+              <Readout label={isEn ? 'F · gross FX' : 'F · konversi'} value={num(out.conversionUsdBn, 2, lang)} unit={isEn ? 'USD B' : 'M USD'} tone="vermilion" sub={`E·q (${num(out.qEffPct, 0, lang)}%)`} />
+              <Readout label={isEn ? 'U · unconverted' : 'U · blm konversi'} value={num(out.unconvertedUsdBn, 2, lang)} unit={isEn ? 'USD B' : 'M USD'} tone="emerald" sub="E − F (IDR)" />
+              <Readout label={isEn ? 'T · transfer' : 'T · transfer'} value={num(out.transferUsdBn, 2, lang)} unit={isEn ? 'USD B' : 'M USD'} tone="vermilion" sub={`F·p_tr (${num(out.pTrPct, 0, lang)}%)`} />
+              <Readout label={isEn ? 'D · FX held' : 'D · blm transfer'} value={num(out.fxNotTransferredUsdBn, 2, lang)} unit={isEn ? 'USD B' : 'M USD'} tone="amber" sub="F − T (valas)" />
+              <Readout label={isEn ? 'IPL · liquidity' : 'IPL · likuiditas'} value={num(out.iplPct, 2, lang)} unit="%" tone={out.iplExceeds100 ? 'vermilion' : 'cobalt'} sub={`h=${params.horizonSessions}s · V=$6,669M`} />
             </div>
             <div className="border-t hairline bg-void/40 px-4 py-3 text-[13px] leading-relaxed text-mute" aria-live="polite">
               <span className="mr-2 font-mono text-[10px] text-emerald">INSIGHT ›</span>

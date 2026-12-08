@@ -129,9 +129,9 @@ export default function FlowCanvas({ exposure, qEff, mode, liquidity, rateShock,
     const nodes = () => {
       const s = live.current;
       const en = s.lang === 'en';
-      drawNode(P.src, en ? 'INDONESIAN EQUITIES' : 'SAHAM INDONESIA', en ? 'MSCI EM · exposure E' : 'MSCI EM · eksposur E', C.amber, 16);
-      drawNode(P.usd, en ? 'FX CONVERSION' : 'KONVERSI VALAS', 'F = E·q → USD', C.vermilion, 12);
-      drawNode(P.idr, en ? 'UNCONVERTED IDR' : 'BELUM DIKONVERSI', en ? 'E−F · cash / domestic assets' : 'E−F · kas / aset IDR', C.emerald, 12);
+      drawNode(P.src, en ? 'INDONESIAN EQUITIES' : 'SAHAM INDONESIA', en ? 'MSCI EM · exposure E = U+T+D' : 'MSCI EM · eksposur E = U+T+D', C.amber, 16);
+      drawNode(P.usd, en ? 'FX CONVERSION (F = T+D)' : 'KONVERSI VALAS (F = T+D)', 'F = E·q → T (transfer) + D', C.vermilion, 12);
+      drawNode(P.idr, en ? 'UNCONVERTED (U = E−F)' : 'BELUM DIKONVERSI (U = E−F)', en ? 'IDR cash / local placement' : 'kas IDR / penempatan domestik', C.emerald, 12);
       // fork diamond
       const f = P.fork;
       ctx.save();

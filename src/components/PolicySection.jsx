@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { POLICY_MODES, FEEDBACK_STAGES } from '../data/policy.js';
-import { lossJ } from '../lib/simulator.js';
+import { POLICY_MODES, FEEDBACK_STAGES, LOSS_J_ALTERNATIVES, LOSS_J_PROFILES } from '../data/policy.js';
+import { evaluateLossJ } from '../lib/simulator.js';
 import { num } from '../lib/format.js';
 import { SectionHeader, Panel, PanelHead, StatusBadge, TeleSlider, Scramble, TONE } from './ui.jsx';
 import { SPRING } from '../lib/hooks.js';
@@ -63,8 +63,7 @@ export default function PolicySection() {
   const { log } = useScenario();
   const [modeId, setModeId] = useState('indeks');
   const [stageId, setStageId] = useState('diag');
-  const [risks, setRisks] = useState({ V: 0.65, I: 0.25, G: 0.35, C: 0.45 });
-  const [rawW, setRawW] = useState({ w1: 35, w2: 25, w3: 20, w4: 20 });
+  const [rawW, setRawW] = useState({ w1: 45, w2: 25, w3: 15, w4: 15 });
 
   const activeMode = POLICY_MODES.find((m) => m.id === modeId) ?? POLICY_MODES[0];
   const activeStage = FEEDBACK_STAGES.find((s) => s.id === stageId) ?? FEEDBACK_STAGES[0];
@@ -75,7 +74,10 @@ export default function PolicySection() {
     if (sum === 0) return { w1: 0.25, w2: 0.25, w3: 0.25, w4: 0.25 };
     return { w1: rawW.w1 / sum, w2: rawW.w2 / sum, w3: rawW.w3 / sum, w4: rawW.w4 / sum };
   }, [rawW]);
-  const jVal = useMemo(() => (zeroWeights ? null : lossJ(risks, normWeights)), [risks, normWeights, zeroWeights]);
+  const jEval = useMemo(
+    () => (zeroWeights ? null : evaluateLossJ(LOSS_J_ALTERNATIVES, normWeights)),
+    [normWeights, zeroWeights],
+  );
 
   return (
     <section id="kebijakan" aria-labelledby="pol-t" className="mx-auto max-w-frame px-4 py-24 md:px-8">
@@ -156,37 +158,68 @@ export default function PolicySection() {
                   <p className="mt-1 font-mono text-[12px] text-ink">{isEn ? activeMode.authorityEn : activeMode.authority}</p>
                 </div>
               </div>
+
+              <div className="mt-4 border hairline bg-void/50 p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="label !text-amber">{isEn ? 'Monetary Diagnostic Brief · Case 16 Oct 2026' : 'Kartu Telaah Kebijakan · Contoh Kasus 16 Okt 2026'}</span>
+                  <span className="font-mono text-[9.5px] text-emerald">SHK-IDX · E=$5,60M · F=$3,92M · IPL 2,94% (20s) / 11,76% (5s)</span>
+                </div>
+                <p className="mt-1.5 font-mono text-[10.5px] leading-relaxed text-mute">
+                  {isEn
+                    ? 'Signal: JCI −15.72% (Holm 0.008) vs FX +1.40% (placebo Holm 0.133, paired p = 0.027); inflation anchored; Q4 aggregate net inflow +$4.8B despite −$0.9B equities. Policy brief: avoid blanket rate hike solely for index shock; coordinate OJK/IDX Rule I-A reforms; deploy IDR liquidity (SRBI: PADG 20/2025 & 34/2026) and FX hedging (DNDF/VASTRA) only upon verified liquidity stress.'
+                    : 'Sinyal: IHSG −15,72% (Holm 0,008) vs kurs +1,40% (placebo Holm 0,133, p_paired = 0,027); inflasi terjaga; arus modal Q4 masuk bersih +US$4,8 M meski saham −US$0,9 M. Telaah: hindari kenaikan BI-Rate semata untuk guncangan indeks; koordinasi reformasi OJK/BEI Peraturan I-A; siapkan SRBI (PADG 20/2025 & 34/2026) serta DNDF/VASTRA bila ada disfungsi likuiditas terverifikasi.'}
+                </p>
+              </div>
             </motion.div>
           </AnimatePresence>
         </Panel>
 
         <Panel className="lg:col-span-5">
-          <PanelHead code="LSS-07" title={isEn ? 'Conceptual loss function J = Σ wᵢ·Xᵢ' : 'Fungsi kerugian konseptual J = Σ wᵢ·Xᵢ'} tone="cobalt" right={<StatusBadge status="ILUS" />} />
+          <PanelHead code="LSS-07" title={isEn ? 'Mandate-Constrained Loss J(a|s) Ranking' : 'Kalibrasi Fungsi Kerugian J(a|s) Berkendala Mandat'} tone="cobalt" right={<StatusBadge status="ILUS" />} />
           <div className="p-4">
-            <div className="flex items-baseline justify-between border-b hairline pb-3">
-              <div>
-                <div className="label">{isEn ? 'Hypothetical loss index' : 'Nilai indeks kerugian hipotetis'}</div>
-                <div className="mt-1 font-mono text-[11px] text-dim">{isEn ? 'Z_k = clip((X_k−L_k)/(U_k−L_k),0,1) with U_k > L_k · I = |π−2.5%|' : 'Z_k = clip((X_k−L_k)/(U_k−L_k),0,1), syarat U_k > L_k · I = |π−2,5%|'}</div>
-              </div>
-              <div className="text-right">
-                {zeroWeights ? (
-                  <div className="font-mono text-xs font-bold text-vermilion">{isEn ? 'INVALID (Σw = 0)' : 'TIDAK VALID (Σw = 0)'}</div>
-                ) : (
-                  <Scramble text={num(jVal, 3, lang)} className="text-3xl font-extrabold text-ink" />
-                )}
-                <div className="font-mono text-[10px] text-cobalt">{isEn ? 'scale 0.000 – 1.000' : 'skala 0,000 – 1,000'}</div>
-              </div>
+            <div className="flex flex-wrap gap-1.5 pb-3 border-b hairline">
+              {LOSS_J_PROFILES.map((pr) => (
+                <button
+                  key={pr.id}
+                  onClick={() => setRawW(pr.rawW)}
+                  className="border border-hair2 px-2 py-1 font-mono text-[10px] text-mute hover:border-cobalt hover:text-cobalt"
+                >
+                  {isEn ? pr.labelEn : pr.label}
+                </button>
+              ))}
             </div>
 
-            <div className="mt-3 grid gap-x-5 gap-y-3 sm:grid-cols-2">
-              <TeleSlider label={isEn ? 'V · excess FX volatility' : 'V · volatilitas berlebih'} value={risks.V} min={0} max={1} step={0.05} tone="vermilion" format={(v) => num(v, 2, lang)} onChange={(v) => setRisks((r) => ({ ...r, V: v }))} />
-              <TeleSlider label={isEn ? 'I · inflation deviation' : 'I · deviasi inflasi'} value={risks.I} min={0} max={1} step={0.05} tone="amber" format={(v) => num(v, 2, lang)} onChange={(v) => setRisks((r) => ({ ...r, I: v }))} />
-              <TeleSlider label={isEn ? 'G · real output risk' : 'G · risiko output riil'} value={risks.G} min={0} max={1} step={0.05} tone="cobalt" format={(v) => num(v, 2, lang)} onChange={(v) => setRisks((r) => ({ ...r, G: v }))} />
-              <TeleSlider label={isEn ? 'C · FX reserve cost' : 'C · biaya cadangan devisa'} value={risks.C} min={0} max={1} step={0.05} tone="emerald" format={(v) => num(v, 2, lang)} onChange={(v) => setRisks((r) => ({ ...r, C: v }))} />
+            <div className="mt-3">
+              {zeroWeights || !jEval ? (
+                <div className="font-mono text-xs font-bold text-vermilion">{isEn ? 'INVALID WEIGHTS (Σw = 0)' : 'BOBOT TIDAK VALID (Σw = 0)'}</div>
+              ) : (
+                <>
+                  <div className="flex items-baseline justify-between">
+                    <span className="label">{isEn ? 'Lowest feasible J (full-precision rank)' : 'Alternatif layak J terendah (presisi penuh)'}</span>
+                    <span className="font-mono text-xs font-bold text-emerald">
+                      {jEval.winner ? (isEn ? jEval.winner.labelEn : jEval.winner.label) : isEn ? 'TIE / ABSTAIN' : 'SERI / ABSTENSI'}
+                    </span>
+                  </div>
+                  <div className="mt-2.5 space-y-1.5 font-mono text-[11px] tnum">
+                    {jEval.rankedFeasible.map((alt, idx) => (
+                      <div key={alt.id} className={`flex items-center justify-between border px-2.5 py-1.5 ${idx === 0 ? 'border-emerald/70 bg-emerald/10 text-ink' : 'hairline bg-void/40 text-mute'}`}>
+                        <span>{idx === 0 ? '★ ' : `${idx + 1}. `}{isEn ? alt.labelEn : alt.label}</span>
+                        <span className={idx === 0 ? 'font-bold text-emerald' : ''}>{num(alt.scoreRaw, 4, lang)}</span>
+                      </div>
+                    ))}
+                    {jEval.excluded.map((alt) => (
+                      <div key={alt.id} className="flex items-center justify-between border border-vermilion/40 bg-vermilion/5 px-2.5 py-1.5 text-vermilion/85">
+                        <span className="line-through">{isEn ? alt.labelEn : alt.label}</span>
+                        <span className="text-[9.5px] font-bold">{isEn ? 'EXCLUDED (A_feasible)' : 'DIKELUARKAN (A_layak)'}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
 
             <div className="mt-4 border-t hairline pt-3">
-              <div className="label mb-2">{isEn ? 'Normalized priority weights (auto Σw = 1)' : 'Bobot prioritas hipotetis (dinormalisasi otomatis Σw = 1)'}</div>
+              <div className="label mb-2">{isEn ? 'Priority weights (non-negative, auto Σw = 1)' : 'Bobot prioritas nonnegatif (otomatis Σw = 1)'}</div>
               <div className="grid grid-cols-4 gap-2 font-mono text-[10.5px]">
                 {[
                   ['w1', 'w₁(V)', normWeights.w1],
@@ -200,6 +233,11 @@ export default function PolicySection() {
                   </label>
                 ))}
               </div>
+              <p className="mt-2 font-mono text-[9.5px] leading-relaxed text-dim">
+                {isEn
+                  ? 'Illustrative scores per Table L6 (ranked at full float precision before rounding). Does not empirically estimate optimal BI-Rate.'
+                  : 'Skor demonstratif sesuai Tabel L6 (diperingkat pada presisi penuh sebelum pembulatan). Bukan estimasi empiris BI-Rate optimal.'}
+              </p>
             </div>
           </div>
         </Panel>

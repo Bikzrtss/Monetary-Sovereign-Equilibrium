@@ -31,8 +31,8 @@ const STAGES = [
     title: 'Pilihan penempatan dana',
     titleEn: 'Proceeds allocation fork',
     tone: 'ink',
-    body: 'Titik cabang kritis pada horizon skenario (mis. 20 hari). Dana belum dikonversi (R = E−F) dapat bertahan sebagai kas rupiah kustodian, transfer domestik, atau rotasi aset rupiah (SBN/SRBI) sesuai mandat investor — tidak otomatis seluruhnya masuk SBN/SRBI.',
-    bodyEn: 'Critical branching point over a scenario horizon (e.g., 20 trading days). Unconverted proceeds (R = E−F) may remain as custodian IDR cash, domestic transfers, or local asset rotation per investor mandate—not automatically all SBN/SRBI.',
+    body: 'Titik cabang kritis pada horizon skenario h (dasar 20 sesi). Dana belum dikonversi (U = E−F) dapat bertahan sebagai kas rupiah kustodian atau penempatan domestik (tidak otomatis menjadi SBN/SRBI), sementara dana konversi F terpisah lagi menjadi transfer lintas batas (T = F·p_tr) dan dana hasil konversi yang belum ditransfer (D = F−T), memenuhi E = U + T + D.',
+    bodyEn: 'Critical branching point over scenario horizon h (20-session base). Unconverted funds (U = E−F) may remain as IDR cash or local placement (not automatically SBN/SRBI), while converted FX (F) further splits into cross-border transfer (T = F·p_tr) and FX not yet transferred (D = F−T), obeying E = U + T + D.',
   },
   {
     id: 4,
@@ -137,17 +137,19 @@ export default function Transmission() {
               </motion.div>
             </AnimatePresence>
           </div>
-          <div className="grid min-w-0 grid-cols-3 border-t hairline md:col-span-4 md:border-l md:border-t-0">
+          <div className="grid min-w-0 grid-cols-5 border-t hairline md:col-span-4 md:border-l md:border-t-0">
             {[
-              [isEn ? 'Equity (E)' : 'Jual (E)', out.exposureUsdBn, 'amber'],
-              [isEn ? 'FX (F)' : 'Valas (F)', out.conversionUsdBn, 'vermilion'],
-              [isEn ? 'IDR (E−F)' : 'Rupiah (E−F)', out.notConvertedUsdBn, 'emerald'],
+              ['E', out.exposureUsdBn, 'amber'],
+              ['F', out.conversionUsdBn, 'vermilion'],
+              ['U', out.unconvertedUsdBn, 'emerald'],
+              ['T', out.transferUsdBn, 'vermilion'],
+              ['D', out.fxNotTransferredUsdBn, 'cobalt'],
             ].map(([l, v, t]) => (
-              <div key={l} className="border-r hairline p-4 last:border-r-0">
+              <div key={l} className="border-r hairline p-3 last:border-r-0">
                 <div className="label">{l}</div>
-                <Scramble text={num(v, 2, lang)} className="mt-2 block text-xl font-bold" />
-                <div className="mt-1 h-0.5 w-6" style={{ background: TONE[t] }} />
-                <div className="mt-1 font-mono text-[9.5px] text-dim">{isEn ? 'USD B · sim' : 'M USD · simulasi'}</div>
+                <Scramble text={num(v, 2, lang)} className="mt-2 block text-base font-bold" />
+                <div className="mt-1 h-0.5 w-5" style={{ background: TONE[t] }} />
+                <div className="mt-1 font-mono text-[9px] text-dim">$B</div>
               </div>
             ))}
           </div>

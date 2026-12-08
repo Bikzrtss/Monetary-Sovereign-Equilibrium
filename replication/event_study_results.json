@@ -1,11 +1,11 @@
 {
-  "pipeline_version": "V7-integrated-diagnostic-validated",
+  "pipeline_version": "V8-final-precision-audit",
   "sample_audit": {
     "start_date": "2024-01-04",
     "cutoff_date": "2026-12-04",
     "aligned_trading_days": 693,
     "dataset_sha256": "7c649fb4d80577448a7cf934300ab59b665d652ff9a267be5ea045e8f97dcb17",
-    "computed_at_utc": "2026-12-07T20:03:44Z",
+    "computed_at_utc": "2026-12-08T12:13:12Z",
     "environment": {
       "python": "3.14.0",
       "numpy": "2.3.4",
@@ -14,13 +14,21 @@
       "matplotlib": "3.11.2"
     },
     "placebo_resolution": {
-      "B_rolling": 480,
-      "p_min_rolling": 0.002079,
-      "B_disjoint_observation_windows": 61,
-      "p_min_disjoint": 0.016129,
-      "p_Holm_min_disjoint_m4": 0.064516,
-      "B_disjoint_needed_for_5pct_holm_m4": 79,
-      "retrospective_vs_operational_note": "Retrospective full-sample placebo includes post-event trading days as historical reference distribution; pre_event_operational_placebo restricts strictly to trading days before t0 - 15 (zero future information)."
+      "excl_2_primary": {
+        "B_rolling": 480,
+        "p_min_rolling": 0.002079,
+        "B_disjoint": 61,
+        "p_min_disjoint": 0.016129,
+        "p_Holm_min_m4": 0.064516,
+        "B_needed_for_5pct_holm_m4": 79
+      },
+      "excl_3_all_msci_sensitivity": {
+        "B_rolling": 449,
+        "p_min_rolling": 0.002222,
+        "B_disjoint": 58,
+        "p_min_disjoint": 0.016949,
+        "p_Holm_min_m4": 0.067797
+      }
     }
   },
   "events": {
@@ -80,7 +88,7 @@
                 "CAR_log_pct_raw": -8.98324546947381,
                 "CAR_simple_eq_pct": -8.592,
                 "se_mackinlay": 1.201,
-                "se_hc3_param": 1.203,
+                "se_hc3_param_sens": 1.203,
                 "ci95_t": [
                   -11.362,
                   -6.605
@@ -88,7 +96,7 @@
                 "t_stat": -7.48,
                 "p_param": 0.0,
                 "p_param_raw": 1.4997446814037555e-11,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.004158004158004158,
                 "p_placebo_oos": 0.0042,
@@ -102,7 +110,7 @@
                 "CAR_log_pct_raw": -9.053509995070051,
                 "CAR_simple_eq_pct": -8.656,
                 "se_mackinlay": 1.49,
-                "se_hc3_param": 1.495,
+                "se_hc3_param_sens": 1.495,
                 "ci95_t": [
                   -12.004,
                   -6.103
@@ -110,7 +118,7 @@
                 "t_stat": -6.077,
                 "p_param": 0.0,
                 "p_param_raw": 1.5691417725532737e-08,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.006237006237006237,
                 "p_placebo_oos": 0.0062,
@@ -124,7 +132,7 @@
                 "CAR_log_pct_raw": -13.085420190155226,
                 "CAR_simple_eq_pct": -12.265,
                 "se_mackinlay": 1.704,
-                "se_hc3_param": 1.706,
+                "se_hc3_param_sens": 1.706,
                 "ci95_t": [
                   -16.46,
                   -9.711
@@ -132,7 +140,7 @@
                 "t_stat": -7.68,
                 "p_param": 0.0,
                 "p_param_raw": 5.330856724130696e-12,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.002079002079002079,
                 "p_placebo_oos": 0.0021,
@@ -146,7 +154,7 @@
                 "CAR_log_pct_raw": -10.699626182356761,
                 "CAR_simple_eq_pct": -10.147,
                 "se_mackinlay": 2.282,
-                "se_hc3_param": 2.287,
+                "se_hc3_param_sens": 2.287,
                 "ci95_t": [
                   -15.219,
                   -6.18
@@ -154,7 +162,7 @@
                 "t_stat": -4.689,
                 "p_param": 0.0,
                 "p_param_raw": 7.505732624146615e-06,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.018711018711018712,
                 "p_placebo_oos": 0.0187,
@@ -269,7 +277,7 @@
                 "CAR_log_pct_raw": 0.052149039147313475,
                 "CAR_simple_eq_pct": 0.052,
                 "se_mackinlay": 0.781,
-                "se_hc3_param": 0.777,
+                "se_hc3_param_sens": 0.777,
                 "ci95_t": [
                   -1.494,
                   1.599
@@ -277,7 +285,7 @@
                 "t_stat": 0.067,
                 "p_param": 0.9469,
                 "p_param_raw": 0.946866535356677,
-                "p_hc3_param": 0.9466,
+                "p_hc3_param_sens": 0.9466,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.9064449064449065,
                 "p_placebo_oos": 0.9064,
@@ -291,7 +299,7 @@
                 "CAR_log_pct_raw": -0.01746877525365967,
                 "CAR_simple_eq_pct": -0.017,
                 "se_mackinlay": 0.969,
-                "se_hc3_param": 0.957,
+                "se_hc3_param_sens": 0.957,
                 "ci95_t": [
                   -1.936,
                   1.901
@@ -299,7 +307,7 @@
                 "t_stat": -0.018,
                 "p_param": 0.9856,
                 "p_param_raw": 0.9856404199252917,
-                "p_hc3_param": 0.9855,
+                "p_hc3_param_sens": 0.9855,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.972972972972973,
                 "p_placebo_oos": 0.973,
@@ -313,7 +321,7 @@
                 "CAR_log_pct_raw": -0.04842022370656768,
                 "CAR_simple_eq_pct": -0.048,
                 "se_mackinlay": 1.108,
-                "se_hc3_param": 1.107,
+                "se_hc3_param_sens": 1.107,
                 "ci95_t": [
                   -2.242,
                   2.145
@@ -321,7 +329,7 @@
                 "t_stat": -0.044,
                 "p_param": 0.9652,
                 "p_param_raw": 0.9652103793130271,
-                "p_hc3_param": 0.9652,
+                "p_hc3_param_sens": 0.9652,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.9501039501039501,
                 "p_placebo_oos": 0.9501,
@@ -335,7 +343,7 @@
                 "CAR_log_pct_raw": -0.35280148568462383,
                 "CAR_simple_eq_pct": -0.352,
                 "se_mackinlay": 1.484,
-                "se_hc3_param": 1.483,
+                "se_hc3_param_sens": 1.483,
                 "ci95_t": [
                   -3.291,
                   2.586
@@ -343,7 +351,7 @@
                 "t_stat": -0.238,
                 "p_param": 0.8125,
                 "p_param_raw": 0.8124605169862686,
-                "p_hc3_param": 0.8123,
+                "p_hc3_param_sens": 0.8123,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.7401247401247402,
                 "p_placebo_oos": 0.7401,
@@ -441,7 +449,7 @@
                 "CAR_log_pct_raw": -9.069732564487401,
                 "CAR_simple_eq_pct": -8.671,
                 "se_mackinlay": 1.213,
-                "se_hc3_param": 1.213,
+                "se_hc3_param_sens": 1.213,
                 "ci95_t": [
                   -11.471,
                   -6.668
@@ -449,7 +457,7 @@
                 "t_stat": -7.478,
                 "p_param": 0.0,
                 "p_param_raw": 1.4129895130372492e-11,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.004158004158004158,
                 "p_placebo_oos": 0.0042,
@@ -463,7 +471,7 @@
                 "CAR_log_pct_raw": -9.201465154656436,
                 "CAR_simple_eq_pct": -8.791,
                 "se_mackinlay": 1.492,
-                "se_hc3_param": 1.492,
+                "se_hc3_param_sens": 1.492,
                 "ci95_t": [
                   -12.155,
                   -6.248
@@ -471,7 +479,7 @@
                 "t_stat": -6.169,
                 "p_param": 0.0,
                 "p_param_raw": 9.776276189848952e-09,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.008316008316008316,
                 "p_placebo_oos": 0.0083,
@@ -485,7 +493,7 @@
                 "CAR_log_pct_raw": -13.274048698799724,
                 "CAR_simple_eq_pct": -12.431,
                 "se_mackinlay": 1.729,
-                "se_hc3_param": 1.73,
+                "se_hc3_param_sens": 1.73,
                 "ci95_t": [
                   -16.698,
                   -9.85
@@ -493,7 +501,7 @@
                 "t_stat": -7.676,
                 "p_param": 0.0,
                 "p_param_raw": 5.044590453517921e-12,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.004158004158004158,
                 "p_placebo_oos": 0.0042,
@@ -507,7 +515,7 @@
                 "CAR_log_pct_raw": -10.990423027260784,
                 "CAR_simple_eq_pct": -10.408,
                 "se_mackinlay": 2.315,
-                "se_hc3_param": 2.316,
+                "se_hc3_param_sens": 2.316,
                 "ci95_t": [
                   -15.575,
                   -6.406
@@ -515,7 +523,7 @@
                 "t_stat": -4.747,
                 "p_param": 0.0,
                 "p_param_raw": 5.801300612932083e-06,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.016632016632016633,
                 "p_placebo_oos": 0.0166,
@@ -596,7 +604,7 @@
                 "CAR_log_pct_raw": -0.12117157255975308,
                 "CAR_simple_eq_pct": -0.121,
                 "se_mackinlay": 0.803,
-                "se_hc3_param": 0.803,
+                "se_hc3_param_sens": 0.803,
                 "ci95_t": [
                   -1.711,
                   1.468
@@ -604,7 +612,7 @@
                 "t_stat": -0.151,
                 "p_param": 0.8803,
                 "p_param_raw": 0.8802816611115774,
-                "p_hc3_param": 0.8803,
+                "p_hc3_param_sens": 0.8803,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.841995841995842,
                 "p_placebo_oos": 0.842,
@@ -618,7 +626,7 @@
                 "CAR_log_pct_raw": -0.36318348476496265,
                 "CAR_simple_eq_pct": -0.363,
                 "se_mackinlay": 0.987,
-                "se_hc3_param": 0.987,
+                "se_hc3_param_sens": 0.987,
                 "ci95_t": [
                   -2.318,
                   1.592
@@ -626,7 +634,7 @@
                 "t_stat": -0.368,
                 "p_param": 0.7136,
                 "p_param_raw": 0.7136199527347113,
-                "p_hc3_param": 0.7136,
+                "p_hc3_param_sens": 0.7136,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.5592515592515592,
                 "p_placebo_oos": 0.5593,
@@ -640,7 +648,7 @@
                 "CAR_log_pct_raw": 0.037258589746459014,
                 "CAR_simple_eq_pct": 0.037,
                 "se_mackinlay": 1.145,
-                "se_hc3_param": 1.145,
+                "se_hc3_param_sens": 1.145,
                 "ci95_t": [
                   -2.229,
                   2.304
@@ -648,7 +656,7 @@
                 "t_stat": 0.033,
                 "p_param": 0.9741,
                 "p_param_raw": 0.9740866654211348,
-                "p_hc3_param": 0.9741,
+                "p_hc3_param_sens": 0.9741,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.9521829521829522,
                 "p_placebo_oos": 0.9522,
@@ -662,7 +670,7 @@
                 "CAR_log_pct_raw": -0.25539965547714044,
                 "CAR_simple_eq_pct": -0.255,
                 "se_mackinlay": 1.532,
-                "se_hc3_param": 1.533,
+                "se_hc3_param_sens": 1.533,
                 "ci95_t": [
                   -3.29,
                   2.779
@@ -670,7 +678,7 @@
                 "t_stat": -0.167,
                 "p_param": 0.8679,
                 "p_param_raw": 0.8679127735164691,
-                "p_hc3_param": 0.8679,
+                "p_hc3_param_sens": 0.8679,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.8004158004158004,
                 "p_placebo_oos": 0.8004,
@@ -790,7 +798,7 @@
                 "CAR_log_pct_raw": -8.968975180142568,
                 "CAR_simple_eq_pct": -8.579,
                 "se_mackinlay": 1.212,
-                "se_hc3_param": 1.211,
+                "se_hc3_param_sens": 1.211,
                 "ci95_t": [
                   -11.369,
                   -6.569
@@ -798,7 +806,7 @@
                 "t_stat": -7.403,
                 "p_param": 0.0,
                 "p_param_raw": 2.3802052099152725e-11,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.004158004158004158,
                 "p_placebo_oos": 0.0042,
@@ -812,7 +820,7 @@
                 "CAR_log_pct_raw": -8.943094307742866,
                 "CAR_simple_eq_pct": -8.555,
                 "se_mackinlay": 1.513,
-                "se_hc3_param": 1.519,
+                "se_hc3_param_sens": 1.519,
                 "ci95_t": [
                   -11.939,
                   -5.947
@@ -820,7 +828,7 @@
                 "t_stat": -5.912,
                 "p_param": 0.0,
                 "p_param_raw": 3.529902508603663e-08,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.008316008316008316,
                 "p_placebo_oos": 0.0083,
@@ -834,7 +842,7 @@
                 "CAR_log_pct_raw": -13.217729926285843,
                 "CAR_simple_eq_pct": -12.381,
                 "se_mackinlay": 1.741,
-                "se_hc3_param": 1.737,
+                "se_hc3_param_sens": 1.737,
                 "ci95_t": [
                   -16.667,
                   -9.768
@@ -842,7 +850,7 @@
                 "t_stat": -7.59,
                 "p_param": 0.0,
                 "p_param_raw": 9.144198396769337e-12,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.002079002079002079,
                 "p_placebo_oos": 0.0021,
@@ -856,7 +864,7 @@
                 "CAR_log_pct_raw": -10.697754687312424,
                 "CAR_simple_eq_pct": -10.145,
                 "se_mackinlay": 2.309,
-                "se_hc3_param": 2.3,
+                "se_hc3_param_sens": 2.3,
                 "ci95_t": [
                   -15.271,
                   -6.124
@@ -864,7 +872,7 @@
                 "t_stat": -4.633,
                 "p_param": 0.0,
                 "p_param_raw": 9.561959606848705e-06,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.02079002079002079,
                 "p_placebo_oos": 0.0208,
@@ -982,7 +990,7 @@
                 "CAR_log_pct_raw": 0.07564848369756014,
                 "CAR_simple_eq_pct": 0.076,
                 "se_mackinlay": 0.788,
-                "se_hc3_param": 0.785,
+                "se_hc3_param_sens": 0.785,
                 "ci95_t": [
                   -1.485,
                   1.636
@@ -990,7 +998,7 @@
                 "t_stat": 0.096,
                 "p_param": 0.9237,
                 "p_param_raw": 0.9236660836246893,
-                "p_hc3_param": 0.9234,
+                "p_hc3_param_sens": 0.9234,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.8752598752598753,
                 "p_placebo_oos": 0.8753,
@@ -1004,7 +1012,7 @@
                 "CAR_log_pct_raw": 0.011615953343265262,
                 "CAR_simple_eq_pct": 0.012,
                 "se_mackinlay": 0.984,
-                "se_hc3_param": 0.966,
+                "se_hc3_param_sens": 0.966,
                 "ci95_t": [
                   -1.937,
                   1.96
@@ -1012,7 +1020,7 @@
                 "t_stat": 0.012,
                 "p_param": 0.9906,
                 "p_param_raw": 0.990597738147617,
-                "p_hc3_param": 0.9904,
+                "p_hc3_param_sens": 0.9904,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.9854469854469855,
                 "p_placebo_oos": 0.9854,
@@ -1026,7 +1034,7 @@
                 "CAR_log_pct_raw": -0.02666774157656121,
                 "CAR_simple_eq_pct": -0.027,
                 "se_mackinlay": 1.132,
-                "se_hc3_param": 1.143,
+                "se_hc3_param_sens": 1.143,
                 "ci95_t": [
                   -2.27,
                   2.216
@@ -1034,7 +1042,7 @@
                 "t_stat": -0.024,
                 "p_param": 0.9813,
                 "p_param_raw": 0.981252422033789,
-                "p_hc3_param": 0.9814,
+                "p_hc3_param_sens": 0.9814,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.9625779625779626,
                 "p_placebo_oos": 0.9626,
@@ -1048,7 +1056,7 @@
                 "CAR_log_pct_raw": -0.28301294437016355,
                 "CAR_simple_eq_pct": -0.283,
                 "se_mackinlay": 1.501,
-                "se_hc3_param": 1.51,
+                "se_hc3_param_sens": 1.51,
                 "ci95_t": [
                   -3.257,
                   2.691
@@ -1056,7 +1064,7 @@
                 "t_stat": -0.188,
                 "p_param": 0.8508,
                 "p_param_raw": 0.8508175662311057,
-                "p_hc3_param": 0.8517,
+                "p_hc3_param_sens": 0.8517,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.8024948024948025,
                 "p_placebo_oos": 0.8025,
@@ -1122,7 +1130,7 @@
             "CAR_log_pct_raw": -8.812774533585117,
             "CAR_simple_eq_pct": -8.436,
             "se_mackinlay": 1.235,
-            "se_hc3_param": 1.24,
+            "se_hc3_param_sens": 1.24,
             "ci95_t": [
               -11.271,
               -6.355
@@ -1130,7 +1138,7 @@
             "t_stat": -7.139,
             "p_param": 0.0,
             "p_param_raw": 4.5383399165665956e-10,
-            "p_hc3_param": 0.0
+            "p_hc3_param_sens": 0.0
           },
           "USDIDR": {
             "L": 2,
@@ -1138,7 +1146,7 @@
             "CAR_log_pct_raw": 0.027808967251068517,
             "CAR_simple_eq_pct": 0.028,
             "se_mackinlay": 0.929,
-            "se_hc3_param": 0.92,
+            "se_hc3_param_sens": 0.92,
             "ci95_t": [
               -1.822,
               1.878
@@ -1146,7 +1154,7 @@
             "t_stat": 0.03,
             "p_param": 0.9762,
             "p_param_raw": 0.9761982275947966,
-            "p_hc3_param": 0.976
+            "p_hc3_param_sens": 0.976
           }
         },
         "120": {
@@ -1156,7 +1164,7 @@
             "CAR_log_pct_raw": -8.98324546947381,
             "CAR_simple_eq_pct": -8.592,
             "se_mackinlay": 1.201,
-            "se_hc3_param": 1.203,
+            "se_hc3_param_sens": 1.203,
             "ci95_t": [
               -11.362,
               -6.605
@@ -1164,7 +1172,7 @@
             "t_stat": -7.48,
             "p_param": 0.0,
             "p_param_raw": 1.4997446814037555e-11,
-            "p_hc3_param": 0.0
+            "p_hc3_param_sens": 0.0
           },
           "USDIDR": {
             "L": 2,
@@ -1172,7 +1180,7 @@
             "CAR_log_pct_raw": 0.052149039147313475,
             "CAR_simple_eq_pct": 0.052,
             "se_mackinlay": 0.781,
-            "se_hc3_param": 0.777,
+            "se_hc3_param_sens": 0.777,
             "ci95_t": [
               -1.494,
               1.599
@@ -1180,7 +1188,7 @@
             "t_stat": 0.067,
             "p_param": 0.9469,
             "p_param_raw": 0.946866535356677,
-            "p_hc3_param": 0.9466
+            "p_hc3_param_sens": 0.9466
           }
         },
         "160": {
@@ -1190,7 +1198,7 @@
             "CAR_log_pct_raw": -8.993394854238696,
             "CAR_simple_eq_pct": -8.601,
             "se_mackinlay": 1.216,
-            "se_hc3_param": 1.217,
+            "se_hc3_param_sens": 1.217,
             "ci95_t": [
               -11.395,
               -6.592
@@ -1198,7 +1206,7 @@
             "t_stat": -7.396,
             "p_param": 0.0,
             "p_param_raw": 7.926014514034943e-12,
-            "p_hc3_param": 0.0
+            "p_hc3_param_sens": 0.0
           },
           "USDIDR": {
             "L": 2,
@@ -1206,7 +1214,7 @@
             "CAR_log_pct_raw": 0.1705765579820741,
             "CAR_simple_eq_pct": 0.171,
             "se_mackinlay": 1.183,
-            "se_hc3_param": 1.182,
+            "se_hc3_param_sens": 1.182,
             "ci95_t": [
               -2.166,
               2.508
@@ -1214,7 +1222,7 @@
             "t_stat": 0.144,
             "p_param": 0.8856,
             "p_param_raw": 0.885553262562311,
-            "p_hc3_param": 0.8854
+            "p_hc3_param_sens": 0.8854
           }
         }
       },
@@ -1233,15 +1241,33 @@
           "p_pre_disjoint": 0.9048,
           "p95_abs_car_pre": 1.516
         }
+      },
+      "excl3_placebo_sensitivity": {
+        "IHSG": {
+          "B_rolling_excl3": 449,
+          "p_rolling_excl3_raw": 0.0022222222222222222,
+          "p_rolling_excl3": 0.0022,
+          "B_disjoint_excl3": 58,
+          "p_disjoint_excl3_raw": 0.01694915254237288,
+          "p_disjoint_excl3": 0.0169
+        },
+        "USDIDR": {
+          "B_rolling_excl3": 449,
+          "p_rolling_excl3_raw": 0.9044444444444445,
+          "p_rolling_excl3": 0.9044,
+          "B_disjoint_excl3": 58,
+          "p_disjoint_excl3_raw": 0.8813559322033898,
+          "p_disjoint_excl3": 0.8814
+        }
       }
     },
     "Jun2026_RetainedEM": {
       "meta": {
-        "announcement_utc": "2026-06-23T21:00:00Z",
-        "announcement_wib": "2026-06-24T04:00:00+07:00",
+        "announcement_utc": "2026-06-23T20:39:00Z",
+        "announcement_wib": "2026-06-24T03:39:00+07:00",
         "t0_target": "2026-06-24",
-        "role": "Contrast (Retained Emerging Market)",
-        "source": "OJK (2026a, 24 Jun) & Wigantini (2026)",
+        "role": "Contrast (Retained EM with Ongoing Review Risk)",
+        "source": "MSCI (2026b, 23 Jun) & OJK (2026a, 24 Jun)",
         "t0_idx": 577,
         "t0_actual": "2026-06-24"
       },
@@ -1291,7 +1317,7 @@
                 "CAR_log_pct_raw": -0.640066507468728,
                 "CAR_simple_eq_pct": -0.638,
                 "se_mackinlay": 2.161,
-                "se_hc3_param": 2.173,
+                "se_hc3_param_sens": 2.173,
                 "ci95_t": [
                   -4.92,
                   3.64
@@ -1299,7 +1325,7 @@
                 "t_stat": -0.296,
                 "p_param": 0.7676,
                 "p_param_raw": 0.7676339723546202,
-                "p_hc3_param": 0.7689,
+                "p_hc3_param_sens": 0.7689,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.6923076923076923,
                 "p_placebo_oos": 0.6923,
@@ -1313,7 +1339,7 @@
                 "CAR_log_pct_raw": -0.35770118446280774,
                 "CAR_simple_eq_pct": -0.357,
                 "se_mackinlay": 2.661,
-                "se_hc3_param": 2.675,
+                "se_hc3_param_sens": 2.675,
                 "ci95_t": [
                   -5.627,
                   4.912
@@ -1321,7 +1347,7 @@
                 "t_stat": -0.134,
                 "p_param": 0.8933,
                 "p_param_raw": 0.8932949438380855,
-                "p_hc3_param": 0.8938,
+                "p_hc3_param_sens": 0.8938,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.8773388773388774,
                 "p_placebo_oos": 0.8773,
@@ -1335,7 +1361,7 @@
                 "CAR_log_pct_raw": -3.3472435216845486,
                 "CAR_simple_eq_pct": -3.292,
                 "se_mackinlay": 3.065,
-                "se_hc3_param": 3.067,
+                "se_hc3_param_sens": 3.067,
                 "ci95_t": [
                   -9.418,
                   2.723
@@ -1343,7 +1369,7 @@
                 "t_stat": -1.092,
                 "p_param": 0.2771,
                 "p_param_raw": 0.2770908609765096,
-                "p_hc3_param": 0.2773,
+                "p_hc3_param_sens": 0.2773,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.21621621621621623,
                 "p_placebo_oos": 0.2162,
@@ -1357,7 +1383,7 @@
                 "CAR_log_pct_raw": -5.378514628089892,
                 "CAR_simple_eq_pct": -5.236,
                 "se_mackinlay": 4.101,
-                "se_hc3_param": 4.098,
+                "se_hc3_param_sens": 4.098,
                 "ci95_t": [
                   -13.501,
                   2.744
@@ -1365,7 +1391,7 @@
                 "t_stat": -1.311,
                 "p_param": 0.1923,
                 "p_param_raw": 0.19227724445745917,
-                "p_hc3_param": 0.1919,
+                "p_hc3_param_sens": 0.1919,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.1704781704781705,
                 "p_placebo_oos": 0.1705,
@@ -1480,7 +1506,7 @@
                 "CAR_log_pct_raw": 0.41202221209821316,
                 "CAR_simple_eq_pct": 0.413,
                 "se_mackinlay": 0.358,
-                "se_hc3_param": 0.359,
+                "se_hc3_param_sens": 0.359,
                 "ci95_t": [
                   -0.296,
                   1.12
@@ -1488,7 +1514,7 @@
                 "t_stat": 1.152,
                 "p_param": 0.2518,
                 "p_param_raw": 0.25176590178853053,
-                "p_hc3_param": 0.2528,
+                "p_hc3_param_sens": 0.2528,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.45114345114345117,
                 "p_placebo_oos": 0.4511,
@@ -1502,7 +1528,7 @@
                 "CAR_log_pct_raw": 0.6946182793833489,
                 "CAR_simple_eq_pct": 0.697,
                 "se_mackinlay": 0.44,
-                "se_hc3_param": 0.442,
+                "se_hc3_param_sens": 0.442,
                 "ci95_t": [
                   -0.178,
                   1.567
@@ -1510,7 +1536,7 @@
                 "t_stat": 1.577,
                 "p_param": 0.1175,
                 "p_param_raw": 0.11747183218673646,
-                "p_hc3_param": 0.1184,
+                "p_hc3_param_sens": 0.1184,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.2806652806652807,
                 "p_placebo_oos": 0.2807,
@@ -1524,7 +1550,7 @@
                 "CAR_log_pct_raw": -0.530830498247904,
                 "CAR_simple_eq_pct": -0.529,
                 "se_mackinlay": 0.507,
-                "se_hc3_param": 0.508,
+                "se_hc3_param_sens": 0.508,
                 "ci95_t": [
                   -1.536,
                   0.474
@@ -1532,7 +1558,7 @@
                 "t_stat": -1.046,
                 "p_param": 0.2976,
                 "p_param_raw": 0.29761710957978804,
-                "p_hc3_param": 0.2982,
+                "p_hc3_param_sens": 0.2982,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.45114345114345117,
                 "p_placebo_oos": 0.4511,
@@ -1546,7 +1572,7 @@
                 "CAR_log_pct_raw": 0.3473007986503356,
                 "CAR_simple_eq_pct": 0.348,
                 "se_mackinlay": 0.679,
-                "se_hc3_param": 0.68,
+                "se_hc3_param_sens": 0.68,
                 "ci95_t": [
                   -0.997,
                   1.692
@@ -1554,7 +1580,7 @@
                 "t_stat": 0.512,
                 "p_param": 0.6099,
                 "p_param_raw": 0.6098912391870532,
-                "p_hc3_param": 0.6105,
+                "p_hc3_param_sens": 0.6105,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.7442827442827443,
                 "p_placebo_oos": 0.7443,
@@ -1652,7 +1678,7 @@
                 "CAR_log_pct_raw": -1.222887665205318,
                 "CAR_simple_eq_pct": -1.215,
                 "se_mackinlay": 2.244,
-                "se_hc3_param": 2.244,
+                "se_hc3_param_sens": 2.244,
                 "ci95_t": [
                   -5.666,
                   3.22
@@ -1660,7 +1686,7 @@
                 "t_stat": -0.545,
                 "p_param": 0.5867,
                 "p_param_raw": 0.5867499169013202,
-                "p_hc3_param": 0.5868,
+                "p_hc3_param_sens": 0.5868,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.45114345114345117,
                 "p_placebo_oos": 0.4511,
@@ -1674,7 +1700,7 @@
                 "CAR_log_pct_raw": -1.2403064855132246,
                 "CAR_simple_eq_pct": -1.233,
                 "se_mackinlay": 2.759,
-                "se_hc3_param": 2.759,
+                "se_hc3_param_sens": 2.759,
                 "ci95_t": [
                   -6.704,
                   4.223
@@ -1682,7 +1708,7 @@
                 "t_stat": -0.45,
                 "p_param": 0.6539,
                 "p_param_raw": 0.6538749742951946,
-                "p_hc3_param": 0.6539,
+                "p_hc3_param_sens": 0.6539,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.5343035343035343,
                 "p_placebo_oos": 0.5343,
@@ -1696,7 +1722,7 @@
                 "CAR_log_pct_raw": -3.7712756783444776,
                 "CAR_simple_eq_pct": -3.701,
                 "se_mackinlay": 3.199,
-                "se_hc3_param": 3.199,
+                "se_hc3_param_sens": 3.199,
                 "ci95_t": [
                   -10.106,
                   2.563
@@ -1704,7 +1730,7 @@
                 "t_stat": -1.179,
                 "p_param": 0.2408,
                 "p_param_raw": 0.24078685343779352,
-                "p_hc3_param": 0.2409,
+                "p_hc3_param_sens": 0.2409,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.17463617463617465,
                 "p_placebo_oos": 0.1746,
@@ -1718,7 +1744,7 @@
                 "CAR_log_pct_raw": -5.5034681426488525,
                 "CAR_simple_eq_pct": -5.355,
                 "se_mackinlay": 4.283,
-                "se_hc3_param": 4.284,
+                "se_hc3_param_sens": 4.284,
                 "ci95_t": [
                   -13.984,
                   2.977
@@ -1726,7 +1752,7 @@
                 "t_stat": -1.285,
                 "p_param": 0.2013,
                 "p_param_raw": 0.2012726330067266,
-                "p_hc3_param": 0.2014,
+                "p_hc3_param_sens": 0.2014,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.16216216216216217,
                 "p_placebo_oos": 0.1622,
@@ -1807,7 +1833,7 @@
                 "CAR_log_pct_raw": 0.5985001630024754,
                 "CAR_simple_eq_pct": 0.6,
                 "se_mackinlay": 0.389,
-                "se_hc3_param": 0.389,
+                "se_hc3_param_sens": 0.389,
                 "ci95_t": [
                   -0.172,
                   1.369
@@ -1815,7 +1841,7 @@
                 "t_stat": 1.539,
                 "p_param": 0.1265,
                 "p_param_raw": 0.12651418137861326,
-                "p_hc3_param": 0.1265,
+                "p_hc3_param_sens": 0.1265,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.2910602910602911,
                 "p_placebo_oos": 0.2911,
@@ -1829,7 +1855,7 @@
                 "CAR_log_pct_raw": 0.9558732707907638,
                 "CAR_simple_eq_pct": 0.96,
                 "se_mackinlay": 0.478,
-                "se_hc3_param": 0.478,
+                "se_hc3_param_sens": 0.478,
                 "ci95_t": [
                   0.009,
                   1.903
@@ -1837,7 +1863,7 @@
                 "t_stat": 1.998,
                 "p_param": 0.0479,
                 "p_param_raw": 0.047947861192284766,
-                "p_hc3_param": 0.048,
+                "p_hc3_param_sens": 0.048,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.18503118503118504,
                 "p_placebo_oos": 0.185,
@@ -1851,7 +1877,7 @@
                 "CAR_log_pct_raw": -0.4104109528090676,
                 "CAR_simple_eq_pct": -0.41,
                 "se_mackinlay": 0.555,
-                "se_hc3_param": 0.555,
+                "se_hc3_param_sens": 0.555,
                 "ci95_t": [
                   -1.508,
                   0.688
@@ -1859,7 +1885,7 @@
                 "t_stat": -0.74,
                 "p_param": 0.4607,
                 "p_param_raw": 0.4607038326815148,
-                "p_hc3_param": 0.4608,
+                "p_hc3_param_sens": 0.4608,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.5717255717255717,
                 "p_placebo_oos": 0.5717,
@@ -1873,7 +1899,7 @@
                 "CAR_log_pct_raw": 0.41858055882662143,
                 "CAR_simple_eq_pct": 0.419,
                 "se_mackinlay": 0.742,
-                "se_hc3_param": 0.743,
+                "se_hc3_param_sens": 0.743,
                 "ci95_t": [
                   -1.051,
                   1.889
@@ -1881,7 +1907,7 @@
                 "t_stat": 0.564,
                 "p_param": 0.5739,
                 "p_param_raw": 0.5739435135752353,
-                "p_hc3_param": 0.574,
+                "p_hc3_param_sens": 0.574,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.6902286902286903,
                 "p_placebo_oos": 0.6902,
@@ -2001,7 +2027,7 @@
                 "CAR_log_pct_raw": -0.6385003872919213,
                 "CAR_simple_eq_pct": -0.636,
                 "se_mackinlay": 2.178,
-                "se_hc3_param": 2.2,
+                "se_hc3_param_sens": 2.2,
                 "ci95_t": [
                   -4.952,
                   3.675
@@ -2009,7 +2035,7 @@
                 "t_stat": -0.293,
                 "p_param": 0.7699,
                 "p_param_raw": 0.7699011623340658,
-                "p_hc3_param": 0.7722,
+                "p_hc3_param_sens": 0.7722,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.6881496881496881,
                 "p_placebo_oos": 0.6881,
@@ -2023,7 +2049,7 @@
                 "CAR_log_pct_raw": -0.29880990990518086,
                 "CAR_simple_eq_pct": -0.298,
                 "se_mackinlay": 2.684,
-                "se_hc3_param": 2.691,
+                "se_hc3_param_sens": 2.691,
                 "ci95_t": [
                   -5.615,
                   5.018
@@ -2031,7 +2057,7 @@
                 "t_stat": -0.111,
                 "p_param": 0.9115,
                 "p_param_raw": 0.9115486915740713,
-                "p_hc3_param": 0.9118,
+                "p_hc3_param_sens": 0.9118,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.8898128898128899,
                 "p_placebo_oos": 0.8898,
@@ -2045,7 +2071,7 @@
                 "CAR_log_pct_raw": -3.401833641206821,
                 "CAR_simple_eq_pct": -3.345,
                 "se_mackinlay": 3.092,
-                "se_hc3_param": 3.111,
+                "se_hc3_param_sens": 3.111,
                 "ci95_t": [
                   -9.527,
                   2.723
@@ -2053,7 +2079,7 @@
                 "t_stat": -1.1,
                 "p_param": 0.2736,
                 "p_param_raw": 0.2735856006831874,
-                "p_hc3_param": 0.2765,
+                "p_hc3_param_sens": 0.2765,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.21413721413721415,
                 "p_placebo_oos": 0.2141,
@@ -2067,7 +2093,7 @@
                 "CAR_log_pct_raw": -5.253559043293624,
                 "CAR_simple_eq_pct": -5.118,
                 "se_mackinlay": 4.136,
-                "se_hc3_param": 4.155,
+                "se_hc3_param_sens": 4.155,
                 "ci95_t": [
                   -13.445,
                   2.938
@@ -2075,7 +2101,7 @@
                 "t_stat": -1.27,
                 "p_param": 0.2065,
                 "p_param_raw": 0.20653093912671355,
-                "p_hc3_param": 0.2086,
+                "p_hc3_param_sens": 0.2086,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.18087318087318088,
                 "p_placebo_oos": 0.1809,
@@ -2193,7 +2219,7 @@
                 "CAR_log_pct_raw": 0.4286843925709487,
                 "CAR_simple_eq_pct": 0.43,
                 "se_mackinlay": 0.358,
-                "se_hc3_param": 0.358,
+                "se_hc3_param_sens": 0.358,
                 "ci95_t": [
                   -0.28,
                   1.137
@@ -2201,7 +2227,7 @@
                 "t_stat": 1.199,
                 "p_param": 0.233,
                 "p_param_raw": 0.23300324999259067,
-                "p_hc3_param": 0.2337,
+                "p_hc3_param_sens": 0.2337,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.4261954261954262,
                 "p_placebo_oos": 0.4262,
@@ -2215,7 +2241,7 @@
                 "CAR_log_pct_raw": 0.678364418132632,
                 "CAR_simple_eq_pct": 0.681,
                 "se_mackinlay": 0.441,
-                "se_hc3_param": 0.443,
+                "se_hc3_param_sens": 0.443,
                 "ci95_t": [
                   -0.195,
                   1.551
@@ -2223,7 +2249,7 @@
                 "t_stat": 1.539,
                 "p_param": 0.1264,
                 "p_param_raw": 0.12644979832075193,
-                "p_hc3_param": 0.1282,
+                "p_hc3_param_sens": 0.1282,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.31185031185031187,
                 "p_placebo_oos": 0.3119,
@@ -2237,7 +2263,7 @@
                 "CAR_log_pct_raw": -0.5047026249894173,
                 "CAR_simple_eq_pct": -0.503,
                 "se_mackinlay": 0.508,
-                "se_hc3_param": 0.507,
+                "se_hc3_param_sens": 0.507,
                 "ci95_t": [
                   -1.51,
                   0.501
@@ -2245,7 +2271,7 @@
                 "t_stat": -0.994,
                 "p_param": 0.3223,
                 "p_param_raw": 0.3222606809942016,
-                "p_hc3_param": 0.322,
+                "p_hc3_param_sens": 0.322,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.4760914760914761,
                 "p_placebo_oos": 0.4761,
@@ -2259,7 +2285,7 @@
                 "CAR_log_pct_raw": 0.3760045775783162,
                 "CAR_simple_eq_pct": 0.377,
                 "se_mackinlay": 0.679,
-                "se_hc3_param": 0.681,
+                "se_hc3_param_sens": 0.681,
                 "ci95_t": [
                   -0.969,
                   1.721
@@ -2267,7 +2293,7 @@
                 "t_stat": 0.554,
                 "p_param": 0.5808,
                 "p_param_raw": 0.5808092665434343,
-                "p_hc3_param": 0.5819,
+                "p_hc3_param_sens": 0.5819,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.7234927234927235,
                 "p_placebo_oos": 0.7235,
@@ -2333,7 +2359,7 @@
             "CAR_log_pct_raw": -0.23382268482923063,
             "CAR_simple_eq_pct": -0.234,
             "se_mackinlay": 2.536,
-            "se_hc3_param": 2.542,
+            "se_hc3_param_sens": 2.542,
             "ci95_t": [
               -5.283,
               4.816
@@ -2341,7 +2367,7 @@
             "t_stat": -0.092,
             "p_param": 0.9268,
             "p_param_raw": 0.9267740412820997,
-            "p_hc3_param": 0.927
+            "p_hc3_param_sens": 0.927
           },
           "USDIDR": {
             "L": 2,
@@ -2349,7 +2375,7 @@
             "CAR_log_pct_raw": 0.3677803348006998,
             "CAR_simple_eq_pct": 0.368,
             "se_mackinlay": 0.392,
-            "se_hc3_param": 0.392,
+            "se_hc3_param_sens": 0.392,
             "ci95_t": [
               -0.412,
               1.148
@@ -2357,7 +2383,7 @@
             "t_stat": 0.939,
             "p_param": 0.3508,
             "p_param_raw": 0.3507731224857246,
-            "p_hc3_param": 0.3517
+            "p_hc3_param_sens": 0.3517
           }
         },
         "120": {
@@ -2367,7 +2393,7 @@
             "CAR_log_pct_raw": -0.640066507468728,
             "CAR_simple_eq_pct": -0.638,
             "se_mackinlay": 2.161,
-            "se_hc3_param": 2.173,
+            "se_hc3_param_sens": 2.173,
             "ci95_t": [
               -4.92,
               3.64
@@ -2375,7 +2401,7 @@
             "t_stat": -0.296,
             "p_param": 0.7676,
             "p_param_raw": 0.7676339723546202,
-            "p_hc3_param": 0.7689
+            "p_hc3_param_sens": 0.7689
           },
           "USDIDR": {
             "L": 2,
@@ -2383,7 +2409,7 @@
             "CAR_log_pct_raw": 0.41202221209821316,
             "CAR_simple_eq_pct": 0.413,
             "se_mackinlay": 0.358,
-            "se_hc3_param": 0.359,
+            "se_hc3_param_sens": 0.359,
             "ci95_t": [
               -0.296,
               1.12
@@ -2391,7 +2417,7 @@
             "t_stat": 1.152,
             "p_param": 0.2518,
             "p_param_raw": 0.25176590178853053,
-            "p_hc3_param": 0.2528
+            "p_hc3_param_sens": 0.2528
           }
         },
         "160": {
@@ -2401,7 +2427,7 @@
             "CAR_log_pct_raw": -0.8854770484039574,
             "CAR_simple_eq_pct": -0.882,
             "se_mackinlay": 1.993,
-            "se_hc3_param": 2.0,
+            "se_hc3_param_sens": 2.0,
             "ci95_t": [
               -4.821,
               3.05
@@ -2409,7 +2435,7 @@
             "t_stat": -0.444,
             "p_param": 0.6574,
             "p_param_raw": 0.6573904683165184,
-            "p_hc3_param": 0.6586
+            "p_hc3_param_sens": 0.6586
           },
           "USDIDR": {
             "L": 2,
@@ -2417,7 +2443,7 @@
             "CAR_log_pct_raw": 0.39268297926160556,
             "CAR_simple_eq_pct": 0.393,
             "se_mackinlay": 0.697,
-            "se_hc3_param": 0.697,
+            "se_hc3_param_sens": 0.697,
             "ci95_t": [
               -0.985,
               1.77
@@ -2425,7 +2451,7 @@
             "t_stat": 0.563,
             "p_param": 0.5741,
             "p_param_raw": 0.5741493431107499,
-            "p_hc3_param": 0.5742
+            "p_hc3_param_sens": 0.5742
           }
         }
       },
@@ -2444,6 +2470,24 @@
           "p_pre_disjoint": 0.46,
           "p95_abs_car_pre": 1.4
         }
+      },
+      "excl3_placebo_sensitivity": {
+        "IHSG": {
+          "B_rolling_excl3": 449,
+          "p_rolling_excl3_raw": 0.6822222222222222,
+          "p_rolling_excl3": 0.6822,
+          "B_disjoint_excl3": 58,
+          "p_disjoint_excl3_raw": 0.6610169491525424,
+          "p_disjoint_excl3": 0.661
+        },
+        "USDIDR": {
+          "B_rolling_excl3": 449,
+          "p_rolling_excl3_raw": 0.4488888888888889,
+          "p_rolling_excl3": 0.4489,
+          "B_disjoint_excl3": 58,
+          "p_disjoint_excl3_raw": 0.4915254237288136,
+          "p_disjoint_excl3": 0.4915
+        }
       }
     },
     "Oct2026_Consultation": {
@@ -2452,7 +2496,7 @@
         "announcement_wib": "2026-10-16T03:40:00+07:00",
         "t0_target": "2026-10-16",
         "role": "Primary (Standalone Consultation)",
-        "source": "MSCI (2026b, 15 Okt)",
+        "source": "MSCI (2026c, 15 Okt)",
         "t0_idx": 657,
         "t0_actual": "2026-10-16"
       },
@@ -2502,7 +2546,7 @@
                 "CAR_log_pct_raw": -15.720226102857136,
                 "CAR_simple_eq_pct": -14.547,
                 "se_mackinlay": 2.486,
-                "se_hc3_param": 2.505,
+                "se_hc3_param_sens": 2.505,
                 "ci95_t": [
                   -20.644,
                   -10.797
@@ -2510,7 +2554,7 @@
                 "t_stat": -6.323,
                 "p_param": 0.0,
                 "p_param_raw": 4.841646958496525e-09,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.002079002079002079,
                 "p_placebo_oos": 0.0021,
@@ -2524,7 +2568,7 @@
                 "CAR_log_pct_raw": -16.20650298060741,
                 "CAR_simple_eq_pct": -14.961,
                 "se_mackinlay": 3.029,
-                "se_hc3_param": 3.055,
+                "se_hc3_param_sens": 3.055,
                 "ci95_t": [
                   -22.205,
                   -10.208
@@ -2532,7 +2576,7 @@
                 "t_stat": -5.351,
                 "p_param": 0.0,
                 "p_param_raw": 4.410788940806511e-07,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.002079002079002079,
                 "p_placebo_oos": 0.0021,
@@ -2546,7 +2590,7 @@
                 "CAR_log_pct_raw": -9.86716596144217,
                 "CAR_simple_eq_pct": -9.396,
                 "se_mackinlay": 3.459,
-                "se_hc3_param": 3.463,
+                "se_hc3_param_sens": 3.463,
                 "ci95_t": [
                   -16.718,
                   -3.016
@@ -2554,7 +2598,7 @@
                 "t_stat": -2.852,
                 "p_param": 0.0051,
                 "p_param_raw": 0.005133026095067644,
-                "p_hc3_param": 0.0052,
+                "p_hc3_param_sens": 0.0052,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.006237006237006237,
                 "p_placebo_oos": 0.0062,
@@ -2568,7 +2612,7 @@
                 "CAR_log_pct_raw": -7.785050509507682,
                 "CAR_simple_eq_pct": -7.49,
                 "se_mackinlay": 4.638,
-                "se_hc3_param": 4.655,
+                "se_hc3_param_sens": 4.655,
                 "ci95_t": [
                   -16.97,
                   1.4
@@ -2576,7 +2620,7 @@
                 "t_stat": -1.679,
                 "p_param": 0.0959,
                 "p_param_raw": 0.09590110484134982,
-                "p_hc3_param": 0.0971,
+                "p_hc3_param_sens": 0.0971,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.060291060291060294,
                 "p_placebo_oos": 0.0603,
@@ -2691,7 +2735,7 @@
                 "CAR_log_pct_raw": 1.3958702490625554,
                 "CAR_simple_eq_pct": 1.406,
                 "se_mackinlay": 0.594,
-                "se_hc3_param": 0.61,
+                "se_hc3_param_sens": 0.61,
                 "ci95_t": [
                   0.219,
                   2.573
@@ -2699,7 +2743,7 @@
                 "t_stat": 2.349,
                 "p_param": 0.0205,
                 "p_param_raw": 0.020501524412546105,
-                "p_hc3_param": 0.0239,
+                "p_hc3_param_sens": 0.0239,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.06652806652806653,
                 "p_placebo_oos": 0.0665,
@@ -2713,7 +2757,7 @@
                 "CAR_log_pct_raw": 0.9795913733025271,
                 "CAR_simple_eq_pct": 0.984,
                 "se_mackinlay": 0.724,
-                "se_hc3_param": 0.734,
+                "se_hc3_param_sens": 0.734,
                 "ci95_t": [
                   -0.454,
                   2.413
@@ -2721,7 +2765,7 @@
                 "t_stat": 1.353,
                 "p_param": 0.1786,
                 "p_param_raw": 0.17862900332169085,
-                "p_hc3_param": 0.1847,
+                "p_hc3_param_sens": 0.1847,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.15592515592515593,
                 "p_placebo_oos": 0.1559,
@@ -2735,7 +2779,7 @@
                 "CAR_log_pct_raw": 1.0010193345268408,
                 "CAR_simple_eq_pct": 1.006,
                 "se_mackinlay": 0.827,
-                "se_hc3_param": 0.839,
+                "se_hc3_param_sens": 0.839,
                 "ci95_t": [
                   -0.637,
                   2.639
@@ -2743,7 +2787,7 @@
                 "t_stat": 1.211,
                 "p_param": 0.2285,
                 "p_param_raw": 0.22849535263576704,
-                "p_hc3_param": 0.2355,
+                "p_hc3_param_sens": 0.2355,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.2079002079002079,
                 "p_placebo_oos": 0.2079,
@@ -2757,7 +2801,7 @@
                 "CAR_log_pct_raw": 0.896807409558394,
                 "CAR_simple_eq_pct": 0.901,
                 "se_mackinlay": 1.109,
-                "se_hc3_param": 1.125,
+                "se_hc3_param_sens": 1.125,
                 "ci95_t": [
                   -1.299,
                   3.092
@@ -2765,7 +2809,7 @@
                 "t_stat": 0.809,
                 "p_param": 0.4202,
                 "p_param_raw": 0.42017842034490277,
-                "p_hc3_param": 0.4269,
+                "p_hc3_param_sens": 0.4269,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.44490644490644493,
                 "p_placebo_oos": 0.4449,
@@ -2863,7 +2907,7 @@
                 "CAR_log_pct_raw": -15.786258440157566,
                 "CAR_simple_eq_pct": -14.603,
                 "se_mackinlay": 2.515,
-                "se_hc3_param": 2.515,
+                "se_hc3_param_sens": 2.515,
                 "ci95_t": [
                   -20.767,
                   -10.806
@@ -2871,7 +2915,7 @@
                 "t_stat": -6.276,
                 "p_param": 0.0,
                 "p_param_raw": 5.831802287440012e-09,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.002079002079002079,
                 "p_placebo_oos": 0.0021,
@@ -2885,7 +2929,7 @@
                 "CAR_log_pct_raw": -17.020007341286487,
                 "CAR_simple_eq_pct": -15.65,
                 "se_mackinlay": 3.093,
-                "se_hc3_param": 3.093,
+                "se_hc3_param_sens": 3.093,
                 "ci95_t": [
                   -23.145,
                   -10.895
@@ -2893,7 +2937,7 @@
                 "t_stat": -5.503,
                 "p_param": 0.0,
                 "p_param_raw": 2.1804990111428633e-07,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.002079002079002079,
                 "p_placebo_oos": 0.0021,
@@ -2907,7 +2951,7 @@
                 "CAR_log_pct_raw": -9.140620511217554,
                 "CAR_simple_eq_pct": -8.735,
                 "se_mackinlay": 3.586,
-                "se_hc3_param": 3.586,
+                "se_hc3_param_sens": 3.586,
                 "ci95_t": [
                   -16.241,
                   -2.04
@@ -2915,7 +2959,7 @@
                 "t_stat": -2.549,
                 "p_param": 0.0121,
                 "p_param_raw": 0.012076175539319306,
-                "p_hc3_param": 0.0121,
+                "p_hc3_param_sens": 0.0121,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.008316008316008316,
                 "p_placebo_oos": 0.0083,
@@ -2929,7 +2973,7 @@
                 "CAR_log_pct_raw": -8.09721808475103,
                 "CAR_simple_eq_pct": -7.778,
                 "se_mackinlay": 4.801,
-                "se_hc3_param": 4.802,
+                "se_hc3_param_sens": 4.802,
                 "ci95_t": [
                   -17.603,
                   1.409
@@ -2937,7 +2981,7 @@
                 "t_stat": -1.687,
                 "p_param": 0.0943,
                 "p_param_raw": 0.09429878659629877,
-                "p_hc3_param": 0.0944,
+                "p_hc3_param_sens": 0.0944,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.0498960498960499,
                 "p_placebo_oos": 0.0499,
@@ -3018,7 +3062,7 @@
                 "CAR_log_pct_raw": 1.2043876410426546,
                 "CAR_simple_eq_pct": 1.212,
                 "se_mackinlay": 0.59,
-                "se_hc3_param": 0.59,
+                "se_hc3_param_sens": 0.59,
                 "ci95_t": [
                   0.036,
                   2.373
@@ -3026,7 +3070,7 @@
                 "t_stat": 2.041,
                 "p_param": 0.0435,
                 "p_param_raw": 0.043496999470082565,
-                "p_hc3_param": 0.0435,
+                "p_hc3_param_sens": 0.0435,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.0893970893970894,
                 "p_placebo_oos": 0.0894,
@@ -3040,7 +3084,7 @@
                 "CAR_log_pct_raw": 0.9192826649630879,
                 "CAR_simple_eq_pct": 0.924,
                 "se_mackinlay": 0.726,
-                "se_hc3_param": 0.726,
+                "se_hc3_param_sens": 0.726,
                 "ci95_t": [
                   -0.518,
                   2.356
@@ -3048,7 +3092,7 @@
                 "t_stat": 1.267,
                 "p_param": 0.2078,
                 "p_param_raw": 0.20777603504394299,
-                "p_hc3_param": 0.2078,
+                "p_hc3_param_sens": 0.2078,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.1995841995841996,
                 "p_placebo_oos": 0.1996,
@@ -3062,7 +3106,7 @@
                 "CAR_log_pct_raw": 0.7221001698197934,
                 "CAR_simple_eq_pct": 0.725,
                 "se_mackinlay": 0.841,
-                "se_hc3_param": 0.842,
+                "se_hc3_param_sens": 0.842,
                 "ci95_t": [
                   -0.944,
                   2.388
@@ -3070,7 +3114,7 @@
                 "t_stat": 0.858,
                 "p_param": 0.3925,
                 "p_param_raw": 0.39254235730318615,
-                "p_hc3_param": 0.3926,
+                "p_hc3_param_sens": 0.3926,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.35135135135135137,
                 "p_placebo_oos": 0.3514,
@@ -3084,7 +3128,7 @@
                 "CAR_log_pct_raw": 0.7216313944016788,
                 "CAR_simple_eq_pct": 0.724,
                 "se_mackinlay": 1.127,
-                "se_hc3_param": 1.127,
+                "se_hc3_param_sens": 1.127,
                 "ci95_t": [
                   -1.509,
                   2.952
@@ -3092,7 +3136,7 @@
                 "t_stat": 0.641,
                 "p_param": 0.523,
                 "p_param_raw": 0.5230360075160497,
-                "p_hc3_param": 0.5231,
+                "p_hc3_param_sens": 0.5231,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.49272349272349275,
                 "p_placebo_oos": 0.4927,
@@ -3212,7 +3256,7 @@
                 "CAR_log_pct_raw": -15.422377685293824,
                 "CAR_simple_eq_pct": -14.292,
                 "se_mackinlay": 2.469,
-                "se_hc3_param": 2.463,
+                "se_hc3_param_sens": 2.463,
                 "ci95_t": [
                   -20.314,
                   -10.531
@@ -3220,7 +3264,7 @@
                 "t_stat": -6.246,
                 "p_param": 0.0,
                 "p_param_raw": 7.328164776824181e-09,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.002079002079002079,
                 "p_placebo_oos": 0.0021,
@@ -3234,7 +3278,7 @@
                 "CAR_log_pct_raw": -16.32948521253438,
                 "CAR_simple_eq_pct": -15.066,
                 "se_mackinlay": 3.029,
-                "se_hc3_param": 3.016,
+                "se_hc3_param_sens": 3.016,
                 "ci95_t": [
                   -22.329,
                   -10.33
@@ -3242,7 +3286,7 @@
                 "t_stat": -5.391,
                 "p_param": 0.0,
                 "p_param_raw": 3.7766494633761283e-07,
-                "p_hc3_param": 0.0,
+                "p_hc3_param_sens": 0.0,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.002079002079002079,
                 "p_placebo_oos": 0.0021,
@@ -3256,7 +3300,7 @@
                 "CAR_log_pct_raw": -9.883746483560346,
                 "CAR_simple_eq_pct": -9.411,
                 "se_mackinlay": 3.42,
-                "se_hc3_param": 3.411,
+                "se_hc3_param_sens": 3.411,
                 "ci95_t": [
                   -16.657,
                   -3.11
@@ -3264,7 +3308,7 @@
                 "t_stat": -2.89,
                 "p_param": 0.0046,
                 "p_param_raw": 0.004602175301057063,
-                "p_hc3_param": 0.0045,
+                "p_hc3_param_sens": 0.0045,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.006237006237006237,
                 "p_placebo_oos": 0.0062,
@@ -3278,7 +3322,7 @@
                 "CAR_log_pct_raw": -7.828609355161525,
                 "CAR_simple_eq_pct": -7.53,
                 "se_mackinlay": 4.632,
-                "se_hc3_param": 4.615,
+                "se_hc3_param_sens": 4.615,
                 "ci95_t": [
                   -17.004,
                   1.347
@@ -3286,7 +3330,7 @@
                 "t_stat": -1.69,
                 "p_param": 0.0937,
                 "p_param_raw": 0.09373422494138219,
-                "p_hc3_param": 0.0925,
+                "p_hc3_param_sens": 0.0925,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.060291060291060294,
                 "p_placebo_oos": 0.0603,
@@ -3404,7 +3448,7 @@
                 "CAR_log_pct_raw": 1.4104995388140509,
                 "CAR_simple_eq_pct": 1.42,
                 "se_mackinlay": 0.6,
-                "se_hc3_param": 0.621,
+                "se_hc3_param_sens": 0.621,
                 "ci95_t": [
                   0.222,
                   2.599
@@ -3412,7 +3456,7 @@
                 "t_stat": 2.351,
                 "p_param": 0.0204,
                 "p_param_raw": 0.02040237306499798,
-                "p_hc3_param": 0.0249,
+                "p_hc3_param_sens": 0.0249,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.06444906444906445,
                 "p_placebo_oos": 0.0644,
@@ -3426,7 +3470,7 @@
                 "CAR_log_pct_raw": 0.928869769885135,
                 "CAR_simple_eq_pct": 0.933,
                 "se_mackinlay": 0.736,
-                "se_hc3_param": 0.76,
+                "se_hc3_param_sens": 0.76,
                 "ci95_t": [
                   -0.528,
                   2.386
@@ -3434,7 +3478,7 @@
                 "t_stat": 1.262,
                 "p_param": 0.2093,
                 "p_param_raw": 0.2093260380848949,
-                "p_hc3_param": 0.2241,
+                "p_hc3_param_sens": 0.2241,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.18711018711018712,
                 "p_placebo_oos": 0.1871,
@@ -3448,7 +3492,7 @@
                 "CAR_log_pct_raw": 0.9898198194975523,
                 "CAR_simple_eq_pct": 0.995,
                 "se_mackinlay": 0.831,
-                "se_hc3_param": 0.845,
+                "se_hc3_param_sens": 0.845,
                 "ci95_t": [
                   -0.656,
                   2.635
@@ -3456,7 +3500,7 @@
                 "t_stat": 1.192,
                 "p_param": 0.2359,
                 "p_param_raw": 0.23588842093278936,
-                "p_hc3_param": 0.2441,
+                "p_hc3_param_sens": 0.2441,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.21413721413721415,
                 "p_placebo_oos": 0.2141,
@@ -3470,7 +3514,7 @@
                 "CAR_log_pct_raw": 0.8373572414077237,
                 "CAR_simple_eq_pct": 0.841,
                 "se_mackinlay": 1.125,
-                "se_hc3_param": 1.157,
+                "se_hc3_param_sens": 1.157,
                 "ci95_t": [
                   -1.392,
                   3.066
@@ -3478,7 +3522,7 @@
                 "t_stat": 0.744,
                 "p_param": 0.4583,
                 "p_param_raw": 0.4583081084063901,
-                "p_hc3_param": 0.4709,
+                "p_hc3_param_sens": 0.4709,
                 "B_oos_rolling": 480,
                 "p_placebo_oos_raw": 0.48440748440748443,
                 "p_placebo_oos": 0.4844,
@@ -3544,7 +3588,7 @@
             "CAR_log_pct_raw": -15.104396913919778,
             "CAR_simple_eq_pct": -14.019,
             "se_mackinlay": 2.524,
-            "se_hc3_param": 2.545,
+            "se_hc3_param_sens": 2.545,
             "ci95_t": [
               -20.131,
               -10.078
@@ -3552,7 +3596,7 @@
             "t_stat": -5.983,
             "p_param": 0.0,
             "p_param_raw": 6.476602508464649e-08,
-            "p_hc3_param": 0.0
+            "p_hc3_param_sens": 0.0
           },
           "USDIDR": {
             "L": 2,
@@ -3560,7 +3604,7 @@
             "CAR_log_pct_raw": 1.5343774364135028,
             "CAR_simple_eq_pct": 1.546,
             "se_mackinlay": 0.652,
-            "se_hc3_param": 0.681,
+            "se_hc3_param_sens": 0.681,
             "ci95_t": [
               0.236,
               2.833
@@ -3568,7 +3612,7 @@
             "t_stat": 2.353,
             "p_param": 0.0212,
             "p_param_raw": 0.021193567403373022,
-            "p_hc3_param": 0.0271
+            "p_hc3_param_sens": 0.0271
           }
         },
         "120": {
@@ -3578,7 +3622,7 @@
             "CAR_log_pct_raw": -15.720226102857136,
             "CAR_simple_eq_pct": -14.547,
             "se_mackinlay": 2.486,
-            "se_hc3_param": 2.505,
+            "se_hc3_param_sens": 2.505,
             "ci95_t": [
               -20.644,
               -10.797
@@ -3586,7 +3630,7 @@
             "t_stat": -6.323,
             "p_param": 0.0,
             "p_param_raw": 4.841646958496525e-09,
-            "p_hc3_param": 0.0
+            "p_hc3_param_sens": 0.0
           },
           "USDIDR": {
             "L": 2,
@@ -3594,7 +3638,7 @@
             "CAR_log_pct_raw": 1.3958702490625554,
             "CAR_simple_eq_pct": 1.406,
             "se_mackinlay": 0.594,
-            "se_hc3_param": 0.61,
+            "se_hc3_param_sens": 0.61,
             "ci95_t": [
               0.219,
               2.573
@@ -3602,7 +3646,7 @@
             "t_stat": 2.349,
             "p_param": 0.0205,
             "p_param_raw": 0.020501524412546105,
-            "p_hc3_param": 0.0239
+            "p_hc3_param_sens": 0.0239
           }
         },
         "160": {
@@ -3612,7 +3656,7 @@
             "CAR_log_pct_raw": -14.821446192336875,
             "CAR_simple_eq_pct": -13.775,
             "se_mackinlay": 2.491,
-            "se_hc3_param": 2.53,
+            "se_hc3_param_sens": 2.53,
             "ci95_t": [
               -19.741,
               -9.902
@@ -3620,7 +3664,7 @@
             "t_stat": -5.951,
             "p_param": 0.0,
             "p_param_raw": 1.6798944779981656e-08,
-            "p_hc3_param": 0.0
+            "p_hc3_param_sens": 0.0
           },
           "USDIDR": {
             "L": 2,
@@ -3628,7 +3672,7 @@
             "CAR_log_pct_raw": 1.3448269273339222,
             "CAR_simple_eq_pct": 1.354,
             "se_mackinlay": 0.524,
-            "se_hc3_param": 0.525,
+            "se_hc3_param_sens": 0.525,
             "ci95_t": [
               0.311,
               2.379
@@ -3636,24 +3680,42 @@
             "t_stat": 2.569,
             "p_param": 0.0111,
             "p_param_raw": 0.011139674662798102,
-            "p_hc3_param": 0.0113
+            "p_hc3_param_sens": 0.0113
           }
         }
       },
       "pre_event_operational_placebo": {
         "IHSG": {
-          "B_pre_rolling": 466,
-          "p_pre_rolling": 0.0021,
-          "B_pre_disjoint": 59,
-          "p_pre_disjoint": 0.0167,
-          "p95_abs_car_pre": 3.973
+          "B_pre_rolling": 435,
+          "p_pre_rolling": 0.0023,
+          "B_pre_disjoint": 56,
+          "p_pre_disjoint": 0.0175,
+          "p95_abs_car_pre": 3.723
         },
         "USDIDR": {
-          "B_pre_rolling": 466,
-          "p_pre_rolling": 0.0514,
-          "B_pre_disjoint": 59,
-          "p_pre_disjoint": 0.0667,
-          "p95_abs_car_pre": 1.376
+          "B_pre_rolling": 435,
+          "p_pre_rolling": 0.0505,
+          "B_pre_disjoint": 56,
+          "p_pre_disjoint": 0.0877,
+          "p95_abs_car_pre": 1.372
+        }
+      },
+      "excl3_placebo_sensitivity": {
+        "IHSG": {
+          "B_rolling_excl3": 449,
+          "p_rolling_excl3_raw": 0.0022222222222222222,
+          "p_rolling_excl3": 0.0022,
+          "B_disjoint_excl3": 58,
+          "p_disjoint_excl3_raw": 0.01694915254237288,
+          "p_disjoint_excl3": 0.0169
+        },
+        "USDIDR": {
+          "B_rolling_excl3": 449,
+          "p_rolling_excl3_raw": 0.06666666666666667,
+          "p_rolling_excl3": 0.0667,
+          "B_disjoint_excl3": 58,
+          "p_disjoint_excl3_raw": 0.11864406779661017,
+          "p_disjoint_excl3": 0.1186
         }
       }
     }
@@ -3663,28 +3725,43 @@
       "rho_est_resid": 0.0898,
       "Z_IHSG": -7.48,
       "Z_USDIDR": 0.067,
-      "diff_abs_signed": 7.413,
-      "se_diff_corr_adj": 1.476,
-      "z_diff": 5.021,
-      "p_diff_two_sided": 0.0
+      "diff_signed_obs": 7.413,
+      "se_diff_norm_approx": 1.476,
+      "z_diff_norm_approx": 5.021,
+      "p_norm_approx": 0.0,
+      "B_paired_rolling": 449,
+      "p_paired_placebo_rolling": 0.0067,
+      "B_paired_disjoint": 58,
+      "p_paired_placebo_disjoint": 0.0339,
+      "exploratory_note": "Paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast, not proof of single-factor MSCI causality."
     },
     "Jun2026_RetainedEM": {
       "rho_est_resid": -0.1637,
       "Z_IHSG": -0.296,
       "Z_USDIDR": 1.152,
-      "diff_abs_signed": -0.856,
-      "se_diff_corr_adj": 1.293,
-      "z_diff": -0.662,
-      "p_diff_two_sided": 0.508
+      "diff_signed_obs": -0.856,
+      "se_diff_norm_approx": 1.293,
+      "z_diff_norm_approx": -0.662,
+      "p_norm_approx": 0.508,
+      "B_paired_rolling": 449,
+      "p_paired_placebo_rolling": 0.4156,
+      "B_paired_disjoint": 58,
+      "p_paired_placebo_disjoint": 0.3729,
+      "exploratory_note": "Paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast, not proof of single-factor MSCI causality."
     },
     "Oct2026_Consultation": {
       "rho_est_resid": -0.0524,
       "Z_IHSG": -6.323,
       "Z_USDIDR": 2.349,
-      "diff_abs_signed": 3.974,
-      "se_diff_corr_adj": 1.377,
-      "z_diff": 2.887,
-      "p_diff_two_sided": 0.0039
+      "diff_signed_obs": 3.974,
+      "se_diff_norm_approx": 1.377,
+      "z_diff_norm_approx": 2.887,
+      "p_norm_approx": 0.0039,
+      "B_paired_rolling": 449,
+      "p_paired_placebo_rolling": 0.0267,
+      "B_paired_disjoint": 58,
+      "p_paired_placebo_disjoint": 0.0508,
+      "exploratory_note": "Paired-date empirical placebo evaluates D(b)=(-Z_IHSG(b))-Z_USDIDR(b) on identical dates; exploratory diagnostic contrast, not proof of single-factor MSCI causality."
     }
   },
   "holm_bonferroni_primary_m4": {
@@ -3752,6 +3829,50 @@
         "raw": 0.1935483870967742,
         "round6": 0.193548,
         "round3": 0.194
+      }
+    },
+    "sensitivity_excl3_rolling": {
+      "Jan_IHSG": {
+        "raw": 0.008888888888888889,
+        "round6": 0.008889,
+        "round3": 0.009
+      },
+      "Jan_USDIDR": {
+        "raw": 0.9044444444444445,
+        "round6": 0.904444,
+        "round3": 0.904
+      },
+      "Oct_IHSG": {
+        "raw": 0.008888888888888889,
+        "round6": 0.008889,
+        "round3": 0.009
+      },
+      "Oct_USDIDR": {
+        "raw": 0.13333333333333333,
+        "round6": 0.133333,
+        "round3": 0.133
+      }
+    },
+    "sensitivity_excl3_disjoint": {
+      "Jan_IHSG": {
+        "raw": 0.06779661016949153,
+        "round6": 0.067797,
+        "round3": 0.068
+      },
+      "Jan_USDIDR": {
+        "raw": 0.8813559322033898,
+        "round6": 0.881356,
+        "round3": 0.881
+      },
+      "Oct_IHSG": {
+        "raw": 0.06779661016949153,
+        "round6": 0.067797,
+        "round3": 0.068
+      },
+      "Oct_USDIDR": {
+        "raw": 0.23728813559322035,
+        "round6": 0.237288,
+        "round3": 0.237
       }
     }
   }

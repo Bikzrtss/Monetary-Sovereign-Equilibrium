@@ -10,18 +10,18 @@ const VARIABLES = [
   ['A', 'Miliar USD', 'USD B', '1.400', '1,400', 'Dana pelacak indeks acuan yang dimodelkan (hipotetis; diuji sensitivitasnya ±25%).', 'Hypothetical benchmark-tracking fund pool (subject to ±25% sensitivity checks).'],
   ['w', '%', '%', '0,4%', '0.4%', 'Bobot efektif Indonesia pada indeks acuan (ilustratif; rentang uji 0,3%–0,5%).', 'Effective Indonesia index weight (illustrative; tested across 0.3%–0.5%).'],
   ['r_idx', '%', '%', '0–100%', '0–100%', 'Fraksi pengurangan eksposur indeks efektif pada keranjang dana acuan (dibedakan dari imbal hasil r_{i,t}; bukan koreksi IHSG).', 'Effective index exposure reduction fraction for modeled funds (distinct from log-return r_{i,t}; not JCI price drop).'],
-  ['q', '%', '%', '70%', '70%', 'Proporsi dana hasil pelepasan saham yang diasumsikan dikonversi ke USD dalam horizon 20 hari perdagangan (belum diestimasi kausal).', 'Assumed share of proceeds converted to USD over a 20-trading-day horizon (not causally estimated).'],
-  ['E', 'Miliar USD', 'USD B', 'A·w·r_idx', 'A·w·r_idx', 'Pengurangan eksposur saham hipotetis — pembanding sepadan bagi estimasi pasif UBS (~US$4,0 miliar) & Goldman Sachs (US$5,6 miliar).', 'Hypothetical equity exposure reduction—comparable metric for passive UBS (~$4.0B) & Goldman Sachs ($5.6B) estimates.'],
-  ['F', 'Miliar USD', 'USD B', 'E·q', 'E·q', 'Potensi konversi valas bruto (∂F/∂q = Awr = US$5,60 miliar/unit atau +US$56 juta per 1 pp q; elastisitas ε_(F,q) = 1; horizon ilustratif 20 hari).', 'Gross FX conversion potential (∂F/∂q = Awr = $5.60B/unit or +$56M per 1 pp q; point elasticity ε_(F,q) = 1; illustrative 20-day horizon).'],
-  ['R', 'Miliar USD', 'USD B', 'E−F', 'E−F', 'Dana belum dikonversi dalam horizon 20 hari: kas rupiah kustodian, transfer domestik, atau rotasi aset sesuai mandat.', 'Unconverted balance over 20 days: custodian IDR cash, local transfer, or asset rotation per mandate.'],
-  ['kurs', 'Rp/USD', 'IDR/USD', '18.245', '18,245', 'Kurs laporan TKM BI 17 Nov 2026 — semata penyetaraan satuan ke Rp triliun, bukan prakiraan kurs.', 'BI Nov MPR 17 Nov 2026 reported rate—strictly IDR unit conversion, not an FX forecast.'],
+  ['q / p_tr', '%', '%', '70% / 50%', '70% / 50%', 'Proporsi konversi valas (q) dan proporsi transfer lintas batas setelah konversi (p_tr) — asumsi skenario bersyarat.', 'FX conversion share (q) and post-conversion cross-border transfer share (p_tr)—conditional scenario assumptions.'],
+  ['E', 'Miliar USD', 'USD B', 'A·w·r_idx', 'A·w·r_idx', 'Pengurangan eksposur saham hipotetis (= U + T + D; dasar US$5,60 miliar; pembanding UBS ~US$4,0 M & Goldman Sachs US$5,6 M).', 'Hypothetical equity exposure reduction (= U + T + D; base $5.60B; benchmarked vs UBS ~$4.0B & Goldman Sachs $5.6B).'],
+  ['F', 'Miliar USD', 'USD B', 'E·q', 'E·q', 'Potensi konversi valas bruto (∂F/∂q = Awr_idx = US$5,60 miliar/unit fraksi; +US$56 juta per 1 poin persentase q).', 'Gross FX conversion potential (∂F/∂q = Awr_idx = $5.60B/unit fraction; +$56M per 1 pp q).'],
+  ['U / T / D', 'Miliar USD', 'USD B', '1,68 / 1,96 / 1,96', '1.68 / 1.96 / 1.96', 'U = E−F (belum dikonversi IDR), T = F·p_tr (transfer lintas batas bersyarat), D = F−T (dana hasil konversi yang belum ditransfer).', 'U = E−F (unconverted IDR), T = F·p_tr (conditional transfer), D = F−T (converted FX not yet transferred).'],
+  ['IPL', '% volume', '% volume', '2,94% (20s)', '2.94% (20s)', 'Indikator Paparan Likuiditas = F / (h × V_spot) × 100% (V_spot = US$6,669 M/hari, BI PTBI 2026); rasio volume (dapat >100%), bukan probabilitas krisis.', 'Liquidity Exposure Indicator = F / (h × V_spot) × 100% (V_spot = $6.669B/day, BI PTBI 2026); volume ratio (may exceed 100%), not crisis probability.'],
 ];
 
 const DATA_STATUS = [
-  ['TERRUJUK (Resmi)', 'REFERENCED (Official)', 'BI-Rate 6,00%, kurs Rp18.245 (17 Nov), arus saham −US$0,9 miliar vs Q4 +US$4,8 miliar (16 Nov), regulasi aktif PBI 4/2024, PBI 6/2024, PADG 11/2024, 15/2026, 21/2025, 28/2026, 20 & 38/2026 (VASTRA), jadwal CCR ≤ Mar 2027, cadangan US$147,9 miliar (5,2 bln impor), MSCI & OJK 21 Okt (SP 196).', 'BI-Rate 6.00%, FX IDR 18,245 (17 Nov), equity −$0.9B vs Q4 net +$4.8B (16 Nov), active PBI 4/2024, PBI 6/2024, PADG 11/2024, 15/2026, 21/2025, 28/2026, 20 & 38/2026 (VASTRA), CCR ≤ Mar 2027, reserves $147.9B (5.2 mo imports), MSCI & OJK 21 Oct (SP 196).', 'REF'],
-  ['STUDI PERISTIWA V6', 'V6 EMPIRICAL EVENT STUDY', 'Pengolahan ulang tunggal portabel (replication/run_pipeline.py) pada 693 hari bursa (4 Jan 2024–4 Des 2026, SHA-256 7c649fb4d8057744), IK 95% MacKinlay, Holm–Bonferroni presisi penuh (IHSG 0,012 / 0,008 rolling & 0,097 / 0,065 disjoint), serta placebo B=480 & B=61.', 'Single portable pipeline (replication/run_pipeline.py) across 693 trading days (4 Jan 2024–4 Dec 2026, SHA-256 7c649fb4d8057744), MacKinlay 95% CI, full-precision Holm–Bonferroni (JCI 0.012 / 0.008 rolling & 0.097 / 0.065 disjoint), & placebo B=480 / B=61.', 'REF'],
-  ['SIMULASI / ILUSTRATIF', 'ILLUSTRATIVE SIMULATION', 'Identitas skenario E/F/R (horizon 20 hari), pembanding UBS/Goldman Sachs, sinyal sintetis osiloskop, permukaan bilinear 3D, ruang fase, serta bobot fungsi kerugian J.', 'Hypothetical E/F/R scenario identities (20-day horizon), UBS/GS benchmarks, synthetic oscilloscope waveforms, 3D bilinear surface, phase space, and illustrative Loss J weights.', 'ILUS'],
-  ['BELUM TERSEDIA PUBLIK', 'UNAVAILABLE PUBLICLY', 'Konversi valas mikro per investor kustodian, posisi lindung nilai korporasi real-time, bid–ask spread antarbank, serta elastisitas kausal q terhadap instrumen BI.', 'Custodian-level FX conversions, real-time corporate hedge books, interbank bid–ask depth, and causal elasticity of q to BI instruments.', 'SIM'],
+  ['TERRUJUK (Resmi)', 'REFERENCED (Official)', 'BI-Rate 6,00%, kurs Rp18.245 (17 Nov), arus saham −US$0,9 M vs Q4 +US$4,8 M (16 Nov), regulasi aktif dipisah tegas: SRBI (PADG 20/2025 & 34/2026), SVBI/SUVBI (PADG 21/2025 & 28/2026), DNDF (PADG 11/2024 & 15/2026; JISDOR baru berlaku 1 Apr 2026), VASTRA (PADG 20 & 38/2026), Peraturan BEI I-A (masa transisi free float 15%), jadwal CCR ≤ Mar 2027, cadangan US$147,9 M (5,2 bln impor), & rilis primer MSCI Jan/Jun/Okt.', 'BI-Rate 6.00%, FX IDR 18,245 (17 Nov), equity −$0.9B vs Q4 +$4.8B (16 Nov), active regs strictly separated: SRBI (PADG 20/2025 & 34/2026), SVBI/SUVBI (PADG 21/2025 & 28/2026), DNDF (PADG 11/2024 & 15/2026; new JISDOR eff. 1 Apr 2026), VASTRA (PADG 20 & 38/2026), IDX Rule I-A (phased 15% free float), CCR ≤ Mar 2027, reserves $147.9B (5.2 mo imports), & primary MSCI Jan/Jun/Oct releases.', 'REF'],
+  ['STUDI PERISTIWA V8', 'V8 EMPIRICAL EVENT STUDY', 'Pengolahan tunggal portabel (replication/run_pipeline.py) pada 693 hari bursa (SHA-256 7c649fb4d8057744), 3 episode MSCI (28 Jan, 24 Jun [20:39 GMT], 16 Okt), excl_2 (B=480/61) vs excl_3 (B=449/58), placebo berpasangan, diagnostik OLS (White Jun IHSG <0,001), & 22/22 uji unit + 1.200 grid.', 'Portable V8 pipeline (replication/run_pipeline.py) on 693 trading days (SHA-256 7c649fb4d8057744), 3 MSCI episodes (28 Jan, 24 Jun [20:39 GMT], 16 Oct), excl_2 (B=480/61) vs excl_3 (B=449/58), paired placebo, OLS diagnostics (White Jun JCI <0.001), & 22/22 unit checks + 1,200 grid.', 'REF'],
+  ['SIMULASI / ILUSTRATIF', 'ILLUSTRATIVE SIMULATION', 'Identitas skenario E/F/U/T/D, rasio IPL (1–20 sesi), pembanding UBS/Goldman Sachs, sinyal sintetis osiloskop, permukaan 3D, serta skor demonstratif fungsi kerugian J.', 'Hypothetical E/F/U/T/D identities, IPL ratios (1–20 sessions), UBS/GS benchmarks, synthetic oscilloscope, 3D manifold, and illustrative Loss J scores.', 'ILUS'],
+  ['AGENDA VALIDASI', 'PROPOSED VALIDATION', 'Konversi valas mikro per investor kustodian, autentikasi setiap observasi terhadap data mentah bursa/JISDOR, serta validasi klasifikasi historis terhadap pembanding B0/B1/B2.', 'Custodian-level FX conversions, raw exchange/JISDOR tick verification, and out-of-sample historical classification benchmarking against B0/B1/B2.', 'SIM'],
 ];
 
 export default function Methodology({ anonymousMode, onToggleAnonymous }) {
@@ -35,8 +35,8 @@ export default function Methodology({ anonymousMode, onToggleAnonymous }) {
           index="08"
           kicker={
             isEn
-              ? `Methodology · Spec v${MODEL_VERSION} · V6 Precision Audit 8 Dec 2026 (Market Cutoff 4 Dec)`
-              : `Metodologi · spesifikasi v${MODEL_VERSION} · Audit Presisi V6 per 8 Desember 2026 (Batas Data Pasar 4 Des)`
+              ? `Methodology · Spec v${MODEL_VERSION} · V8 Final Precision Audit 8 Dec 2026 (Market Cutoff 4 Dec)`
+              : `Metodologi · spesifikasi v${MODEL_VERSION} · Audit Presisi Final V8 per 8 Desember 2026 (Batas Data Pasar 4 Des)`
           }
           title={
             isEn ? (
@@ -109,7 +109,7 @@ export default function Methodology({ anonymousMode, onToggleAnonymous }) {
         <Panel className="mt-6">
           <PanelHead
             code="REP-08"
-            title={isEn ? 'Research Reproducibility & Verification Hub (V6 · Portable)' : 'Pusat Reproduksibilitas & Verifikasi Penelitian (V6 · Portabel)'}
+            title={isEn ? 'Research Reproducibility & Verification Hub (V8 · 22/22 Unit Checks · 1,200 Grid)' : 'Pusat Reproduksibilitas & Verifikasi Penelitian (V8 · 22/22 Uji Unit · 1.200 Grid)'}
             tone="emerald"
             right={<StatusBadge status="REF" />}
           />
@@ -238,7 +238,7 @@ export default function Methodology({ anonymousMode, onToggleAnonymous }) {
         </Panel>
 
         <Panel className="mt-6">
-          <PanelHead code="REF-08" title={isEn ? 'Primary References (31 Active APA 7th Entries)' : 'Daftar pustaka utama (31 Entri Aktif APA 7th)'} tone="emerald" />
+          <PanelHead code="REF-08" title={isEn ? `Primary References (${REFERENCES.length} Active APA 7th Entries)` : `Daftar pustaka utama (${REFERENCES.length} Entri Aktif APA 7th)`} tone="emerald" />
           <ol className="grid gap-3 p-5 text-[13px] leading-relaxed text-mute md:grid-cols-2">
             {REFERENCES.map((r) => (
               <li key={r.key} className="border-l hairline pl-3">

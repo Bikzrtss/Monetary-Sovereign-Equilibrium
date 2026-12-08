@@ -1,12 +1,22 @@
 import { createContext, useCallback, useContext, useMemo, useReducer } from 'react';
-import { DEFAULT_SCENARIO, RANGES, LABELS, simulate, validate, effectiveConversion } from './simulator.js';
+import { DEFAULT_SCENARIO, RANGES, LABELS, MODEL_VERSION, simulate, validate, effectiveConversion } from './simulator.js';
 import { clock, num } from './format.js';
 
 const Ctx = createContext(null);
 
 const UNIT = {
-  assetsUsdBn: ' M USD', weightPct: '%', reductionPct: '%', conversionPct: '%',
-  fxIdrPerUsd: ' Rp/USD', rateShockBps: ' bps', liquidityIndex: '', kappaRate: ' pp', kappaLiq: ' pp',
+  assetsUsdBn: ' M USD',
+  weightPct: '%',
+  reductionPct: '%',
+  conversionPct: '%',
+  transferPct: '%',
+  horizonSessions: ' sesi',
+  spotVolumeUsdBn: ' M USD/hr',
+  fxIdrPerUsd: ' Rp/USD',
+  rateShockBps: ' bps',
+  liquidityIndex: '',
+  kappaRate: ' pp',
+  kappaLiq: ' pp',
 };
 
 function entry(level, text) {
@@ -18,7 +28,7 @@ function reducer(state, action) {
     case 'set': {
       const { key, value } = action;
       const [lo, hi] = RANGES[key] ?? [-Infinity, Infinity];
-      if (!Number.isFinite(value) || value < lo || value > hi) return state;
+      if (typeof value !== 'number' || !Number.isFinite(value) || value < lo || value > hi) return state;
       if (state.params[key] === value) return state;
       const params = { ...state.params, [key]: value };
       return { ...state, params, log: pushLog(state.log, logFor(params, key, value), action.quiet) };
@@ -26,20 +36,35 @@ function reducer(state, action) {
     case 'patch': {
       const params = { ...state.params, ...action.patch };
       if (Object.keys(validate(params)).length) return state;
-      return { ...state, params, log: pushLog(state.log, entry('cmd', action.label ?? 'scenario := patch'), false, params) };
+      return { ...state, params, log: pushLog(state.log, entry('cmd', action.label ?? 'scenario := patch'), false) };
     }
     case 'mode': {
       const params = { ...state.params, mode: action.mode };
       return {
         ...state,
         params,
-        log: pushLog(state.log, entry('sys', action.mode === 'eksplorasi'
-          ? 'MODE := EKSPLORASI · elastisitas ilustratif aktif (κi, κL)'
-          : 'MODE := ESAI · rumus naskah E=A·w·r, F=E·q'), false, params),
+        log: pushLog(
+          state.log,
+          entry(
+            'sys',
+            action.mode === 'eksplorasi'
+              ? 'MODE := EKSPLORASI · elastisitas ilustratif aktif (κi, κL)'
+              : 'MODE := ESAI V8 · identitas E=U+T+D & rasio IPL',
+          ),
+          false,
+        ),
       };
     }
     case 'reset':
-      return { ...state, params: { ...DEFAULT_SCENARIO }, log: pushLog(state.log, entry('sys', 'RESET → baseline esai (A=1.400; w=0,4; r=100; q=70)'), false, DEFAULT_SCENARIO) };
+      return {
+        ...state,
+        params: { ...DEFAULT_SCENARIO },
+        log: pushLog(
+          state.log,
+          entry('sys', 'RESET → baseline esai V8 (A=1.400; w=0,4; r_idx=100; q=70; p_tr=50; h=20)'),
+          false,
+        ),
+      };
     case 'log':
       return { ...state, log: [entry(action.level ?? 'info', action.text), ...state.log].slice(0, 60) };
     default:
@@ -50,27 +75,28 @@ function reducer(state, action) {
 function logFor(params, key, value) {
   const out = simulate(params);
   const q = params.mode === 'eksplorasi' ? ` q_eff=${num(out.qEffPct, 1)}%` : '';
-  return entry('cmd', `${LABELS[key].split(' · ')[0]} := ${num(value, key === 'weightPct' ? 2 : 0)}${UNIT[key]}  →  E=${num(out.exposureUsdBn)} F=${num(out.conversionUsdBn)}${q}`);
+  return entry(
+    'cmd',
+    `${LABELS[key].split(' · ')[0]} := ${num(value, key === 'weightPct' ? 2 : 0)}${UNIT[key]}  →  E=${num(out.exposureUsdBn)} F=${num(out.conversionUsdBn)} U=${num(out.unconvertedUsdBn)} T=${num(out.transferUsdBn)} D=${num(out.fxNotTransferredUsdBn)} IPL=${num(out.iplPct)}%${q}`,
+  );
 }
 
 let lastQuiet = 0;
-function pushLog(log, e, quiet, params) {
-  // rate-limit log saat slider diseret agar terminal tetap terbaca
+function pushLog(log, e, quiet) {
   const now = performance.now();
   if (quiet && now - lastQuiet < 140) {
     return [e, ...log.slice(1)];
   }
   lastQuiet = now;
-  const extra = params ? [] : [];
-  return [e, ...extra, ...log].slice(0, 60);
+  return [e, ...log].slice(0, 60);
 }
 
 const initial = {
   params: { ...DEFAULT_SCENARIO },
   log: [
-    entry('sys', 'SIRKUIT RUPIAH v1.1 · mesin simulasi lokal (tanpa server, tanpa data pasar langsung)'),
-    entry('sys', 'Snapshot faktual bertanggal 07-12-2026 · sumber: Bank Indonesia, MSCI, BEI, Reuters, FT'),
-    entry('warn', 'Semua keluaran = SIMULASI HIPOTETIS. Bukan prediksi kurs / nilai intervensi.'),
+    entry('sys', `SIRKUIT RUPIAH v${MODEL_VERSION} (V8 Final Precision Audit) · mesin lokal E/F/U/T/D + IPL`),
+    entry('sys', 'Snapshot faktual bertanggal 07-12-2026 · sumber: Bank Indonesia, MSCI (Jan/Jun/Okt), BEI, OJK, IMF'),
+    entry('warn', 'Semua keluaran = SIMULASI HIPOTETIS. IPL adalah rasio volume spot, bukan probabilitas krisis.'),
   ],
 };
 

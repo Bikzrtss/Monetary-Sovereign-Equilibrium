@@ -1,12 +1,12 @@
 {
-  "unit_checks_total": 16,
-  "unit_checks_passed": 16,
+  "unit_checks_total": 22,
+  "unit_checks_passed": 22,
   "checks": [
     {
       "id": "C01",
-      "description": "Baseline E=5.60, F=3.92, U=1.68, T=1.96, D=1.96",
+      "description": "Baseline E=5.60, F=3.92, U=1.68, T=1.96, D=1.96 & dF/dq=5.60 (US$56M/1pp)",
       "passed": true,
-      "detail": "E=5.60, F=3.92, U=1.68, T=1.96, D=1.96"
+      "detail": "E=5.60, F=3.92, U=1.68, T=1.96, D=1.96, dF/dq=5.60"
     },
     {
       "id": "C02",
@@ -28,49 +28,61 @@
     },
     {
       "id": "C05",
-      "description": "IPL concentration scaling (5-session IPL = 4x 20-session IPL; 2.94% -> 11.76%)",
+      "description": "IPL concentration scaling: 20->5 = 4x (2.94%->11.76%), 20->1 = 20x (58.78%)",
       "passed": true,
-      "detail": "IPL(20)=2.94%, IPL(5)=11.76%"
+      "detail": "IPL(20)=2.94%, IPL(5)=11.76%, IPL(1)=58.78%"
     },
     {
       "id": "C06",
-      "description": "Diagnosis: Pasar normal when complete & no stress",
+      "description": "Diagnosis: Pasar normal strictly when complete & zero material stress",
       "passed": true,
       "detail": "Pasar normal"
     },
     {
       "id": "C07",
-      "description": "Diagnosis: Guncangan indeks on confirmed MSCI + equity P95",
+      "description": "Diagnosis: Guncangan indeks on confirmed MSCI + equity |CAR| > P95",
       "passed": true,
       "detail": "Guncangan indeks"
     },
     {
       "id": "C08",
-      "description": "Diagnosis: Guncangan global on >=3/5 regional + DXY/VIX stress",
+      "description": "Diagnosis: Guncangan global on >=3/5 regional + DXY/VIX > P95",
       "passed": true,
       "detail": "Guncangan global"
     },
     {
       "id": "C09",
-      "description": "Diagnosis: Guncangan fundamental on domestic surprise + FX residual",
+      "description": "Diagnosis: Guncangan fundamental on domestic surprise + FX residual > P95",
       "passed": true,
       "detail": "Guncangan fundamental"
     },
     {
       "id": "C10",
-      "description": "Diagnosis: Guncangan campuran when >=2 channels active",
+      "description": "Diagnosis: Guncangan campuran when >=2 cause channels confirmed",
       "passed": true,
       "detail": "Guncangan campuran"
     },
     {
       "id": "C11",
-      "description": "Evidence gate: Abstensi on missing data, conflicting signals, or unexplained liquidity stress",
+      "description": "Evidence gate: Abstensi on missing data, conflicting evidence, or unexplained liquidity stress",
       "passed": true,
       "detail": "all 3 abstained"
     },
     {
+      "id": "C17",
+      "description": "V8 Fix: Abnormal equity drop WITHOUT confirmed MSCI -> Abstensi (never Pasar normal)",
+      "passed": true,
+      "detail": "Belum pasti (Abstensi — sumber tekanan belum teridentifikasi)"
+    },
+    {
+      "id": "C18",
+      "description": "V8 Fix: Unidentified FX residual or partial regional stress -> Abstensi",
+      "passed": true,
+      "detail": "both abstained"
+    },
+    {
       "id": "C12",
-      "description": "Feasibility gate excludes non-mandate option before ranking & weight reversal (Adaptif -> Baseline)",
+      "description": "Feasibility gate excludes non-mandate option & weight reversal (Adaptif -> Baseline)",
       "passed": true,
       "detail": "A:Bauran Adaptif (0.3475), C:Baseline (Bauran Berjalan) (0.3)"
     },
@@ -79,6 +91,30 @@
       "description": "Normalization enforces strict U_k > L_k and clips to [0, 1]",
       "passed": true,
       "detail": "ValueError raised on U_k == L_k"
+    },
+    {
+      "id": "C19",
+      "description": "V8 Domain guard: calc_capital_flow rejects negative, >1, h=0, v_spot<=0, NaN, and None",
+      "passed": true,
+      "detail": "rejected 6/6 invalid cases"
+    },
+    {
+      "id": "C20",
+      "description": "V8 Loss-J guard: rejects negative weights and non-unit weight sums",
+      "passed": true,
+      "detail": "2/2 rejected"
+    },
+    {
+      "id": "C21",
+      "description": "V8 Loss-J edge cases: empty feasible set -> Abstensi; exact tie reported explicitly",
+      "passed": true,
+      "detail": "empty=Abstensi (tidak ada alternatif yang memenuhi kendala mandat); tie=SERI: Opt1 | Opt2"
+    },
+    {
+      "id": "C22",
+      "description": "V8 IPL > 100% scale check (F=US$8.0B in 1 session -> IPL=119.96% > 100%, ratio not probability)",
+      "passed": true,
+      "detail": "IPL=119.96%"
     },
     {
       "id": "C14",
@@ -232,31 +268,76 @@
       }
     },
     "Profil_A_Stabilitas_Kurs": {
-      "feasible_scores": {
+      "status": "Dievaluasi (peringkat berbasis presisi penuh sebelum pembulatan)",
+      "feasible_scores_raw": {
+        "Baseline (Bauran Berjalan)": 0.4575,
+        "Respons Suku Bunga Dominan": 0.4175,
+        "Respons Valas Dominan": 0.375,
+        "Bauran Adaptif": 0.34750000000000003
+      },
+      "feasible_scores_round4": {
         "Baseline (Bauran Berjalan)": 0.4575,
         "Respons Suku Bunga Dominan": 0.4175,
         "Respons Valas Dominan": 0.375,
         "Bauran Adaptif": 0.3475
       },
+      "feasible_scores_round3": {
+        "Baseline (Bauran Berjalan)": 0.458,
+        "Respons Suku Bunga Dominan": 0.417,
+        "Respons Valas Dominan": 0.375,
+        "Bauran Adaptif": 0.348
+      },
       "excluded_infeasible": [
         "Kontrol Modal Penuh (Di Luar Mandat)"
       ],
-      "lowest_J": "Bauran Adaptif"
+      "lowest_J": "Bauran Adaptif",
+      "tied_alternatives": [
+        "Bauran Adaptif"
+      ]
     },
     "Profil_B_Seimbang": {
-      "feasible_scores": {
+      "status": "Dievaluasi (peringkat berbasis presisi penuh sebelum pembulatan)",
+      "feasible_scores_raw": {
+        "Baseline (Bauran Berjalan)": 0.39749999999999996,
+        "Respons Suku Bunga Dominan": 0.4275,
+        "Respons Valas Dominan": 0.4,
+        "Bauran Adaptif": 0.355
+      },
+      "feasible_scores_round4": {
         "Baseline (Bauran Berjalan)": 0.3975,
         "Respons Suku Bunga Dominan": 0.4275,
+        "Respons Valas Dominan": 0.4,
+        "Bauran Adaptif": 0.355
+      },
+      "feasible_scores_round3": {
+        "Baseline (Bauran Berjalan)": 0.397,
+        "Respons Suku Bunga Dominan": 0.427,
         "Respons Valas Dominan": 0.4,
         "Bauran Adaptif": 0.355
       },
       "excluded_infeasible": [
         "Kontrol Modal Penuh (Di Luar Mandat)"
       ],
-      "lowest_J": "Bauran Adaptif"
+      "lowest_J": "Bauran Adaptif",
+      "tied_alternatives": [
+        "Bauran Adaptif"
+      ]
     },
     "Profil_C_Pertumbuhan_Biaya": {
-      "feasible_scores": {
+      "status": "Dievaluasi (peringkat berbasis presisi penuh sebelum pembulatan)",
+      "feasible_scores_raw": {
+        "Baseline (Bauran Berjalan)": 0.30000000000000004,
+        "Respons Suku Bunga Dominan": 0.45999999999999996,
+        "Respons Valas Dominan": 0.44999999999999996,
+        "Bauran Adaptif": 0.375
+      },
+      "feasible_scores_round4": {
+        "Baseline (Bauran Berjalan)": 0.3,
+        "Respons Suku Bunga Dominan": 0.46,
+        "Respons Valas Dominan": 0.45,
+        "Bauran Adaptif": 0.375
+      },
+      "feasible_scores_round3": {
         "Baseline (Bauran Berjalan)": 0.3,
         "Respons Suku Bunga Dominan": 0.46,
         "Respons Valas Dominan": 0.45,
@@ -265,7 +346,10 @@
       "excluded_infeasible": [
         "Kontrol Modal Penuh (Di Luar Mandat)"
       ],
-      "lowest_J": "Baseline (Bauran Berjalan)"
+      "lowest_J": "Baseline (Bauran Berjalan)",
+      "tied_alternatives": [
+        "Baseline (Bauran Berjalan)"
+      ]
     }
   }
 }

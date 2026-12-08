@@ -1,12 +1,12 @@
 /**
- * Data faktual bertanggal & hasil studi peristiwa terverifikasi V6 (Bilingual ID / EN).
- * Selaras penuh dengan Naskah Esai Final V6 (cutoff data pasar 4 Des 2026; konteks BI per 7 Des 2026).
+ * Data faktual bertanggal & hasil studi peristiwa terverifikasi V8 (Bilingual ID / EN).
+ * Selaras 100% dengan Naskah Esai Final V8 & replication/run_pipeline.py (cutoff data pasar 4 Des 2026; konteks BI 7 Des 2026).
  */
 export const SNAPSHOT = {
   asOf: '2026-12-07',
   mode: 'historical_snapshot',
-  source: 'Bank Indonesia (RDG 17–18 Nov, TKM Nov, & Cadev 7 Des 2026) · MSCI · BEI',
-  sourceEn: 'Bank Indonesia (17–18 Nov BoG, Nov MPR, & 7 Dec 2026 Reserves) · MSCI · IDX',
+  source: 'Bank Indonesia (RDG 17–18 Nov, TKM Nov, PTBI 2026, & Cadev 7 Des 2026) · MSCI (Jan/Jun/Okt) · BEI · OJK',
+  sourceEn: 'Bank Indonesia (17–18 Nov BoG, Nov MPR, 2026 PTBI, & 7 Dec Reserves) · MSCI (Jan/Jun/Oct) · IDX · OJK',
   sourceUrl: 'https://www.bi.go.id/id/publikasi/ruang-media/news-release/Pages/sp_2826426.aspx',
   metrics: [
     {
@@ -36,8 +36,8 @@ export const SNAPSHOT = {
       dateEn: '17 Nov 2026',
       tone: 'vermilion',
       status: 'REF',
-      note: 'Basis tabel · JISDOR 7 Des Rp18.404',
-      noteEn: 'Table basis · 7 Dec JISDOR 18,404',
+      note: 'Basis tabel · JISDOR baru berlaku 1 Apr 2026',
+      noteEn: 'Table basis · new JISDOR window eff. 1 Apr 2026',
     },
     {
       id: 'reserves',
@@ -53,6 +53,21 @@ export const SNAPSHOT = {
       status: 'REF',
       note: '5,1 bln impor+utang (>acuan 3 bln)',
       noteEn: '5.1 mo imp+debt (>3 mo benchmark)',
+    },
+    {
+      id: 'spot_vol',
+      label: 'Perkiraan Spot/Hr',
+      labelEn: 'Est. Daily Spot Vol.',
+      value: 'US$6,669 M',
+      valueEn: 'USD 6.669B',
+      delta: '54% dari $12,35 M',
+      deltaEn: '54% of $12.35B',
+      date: 'BI PTBI 2026',
+      dateEn: 'BI PTBI 2026',
+      tone: 'cobalt',
+      status: 'REF',
+      note: 'Acuan rasio IPL (derivatif 46%)',
+      noteEn: 'IPL denominator (46% derivatives)',
     },
     {
       id: 'df',
@@ -129,56 +144,68 @@ export const TIMELINE = [
     dateEn: '27–28 Jan 2026',
     title: 'MSCI membekukan kenaikan indeks Indonesia',
     titleEn: 'MSCI interim freeze on Indonesian securities',
-    body: 'Rilis 27 Jan 21.24 GMT (= 28 Jan 04.24 WIB) membekukan kenaikan FIF, saham tercatat, & konstituen baru. Sesi t₀ = 28 Jan mencatat CAR IHSG [0,+1] −8,98%*** (p_oos = 0,004), sementara CAR USD/IDR +0,05% (p_oos = 0,906).',
-    bodyEn: 'Released 27 Jan 21:24 GMT (= 28 Jan 04:24 WIB), freezing FIF increases and new additions. Session t₀ = 28 Jan recorded JCI CAR [0,+1] −8.98%*** (p_oos = 0.004) vs USD/IDR +0.05% (p_oos = 0.906).',
+    body: 'Rilis 27 Jan 21.24 GMT (= 28 Jan 04.24 WIB) membekukan kenaikan FIF, saham tercatat, & konstituen baru. Sesi t₀ = 28 Jan mencatat CAR IHSG [0,+1] −8,98% (nilai-p terkoreksi Holm 0,012), sementara CAR USD/IDR +0,05% (0,906); uji beda berpasangan p_paired = 0,007.',
+    bodyEn: 'Released 27 Jan 21:24 GMT (= 28 Jan 04:24 WIB), freezing FIF increases and new additions. Session t₀ = 28 Jan recorded JCI CAR [0,+1] −8.98% (Holm p = 0.012) vs USD/IDR +0.05% (0.906); paired placebo p = 0.007.',
     tone: 'vermilion',
     status: 'REF',
-    tag: 'PRESEDEN EMPIRIS V3',
-    tagEn: 'V3 EMPIRICAL PRECEDENT',
+    tag: 'EPISODE 1 · PEMBEKUAN',
+    tagEn: 'EPISODE 1 · FREEZE',
   },
   {
-    date: '21 Okt 2026',
-    dateEn: '21 Oct 2026',
-    title: 'Komitmen reformasi pasar modal OJK/BEI/KSEI',
-    titleEn: 'OJK/IDX/KSEI capital market reform roadmap',
-    body: 'OJK (SP 196/DKPU/OJK/X/2026), BEI, dan KSEI menegaskan peta jalan menuju free float 15%, keterbukaan kepemilikan >1%, dan transparansi High Shareholding Concentration (HSC) — membedakan aturan berlaku dari peta jalan bertahap.',
-    bodyEn: 'OJK (SP 196/DKPU/OJK/X/2026), IDX, and KSEI reaffirm reforms toward 15% free float, >1% ownership disclosure, and High Shareholding Concentration (HSC) reporting—distinguishing enacted rules from phased milestones.',
+    date: '31 Mar – 1 Apr 2026',
+    dateEn: '31 Mar – 1 Apr 2026',
+    title: 'Peraturan BEI I-A (transisi free float) & jendela JISDOR baru',
+    titleEn: 'IDX Rule I-A (phased free float) & new JISDOR window',
+    body: 'Peraturan BEI Nomor I-A (Kep-00045/BEI/03-2026) mulai berlaku 31 Maret 2026 dengan masa transisi bertahap pemenuhan minimum saham beredar publik 15% menurut kapitalisasi pasar (hingga 2028/2029). Mulai 1 April 2026, jendela pencatatan JISDOR BI berlaku 09.00–15.00 WIB (publikasi 15.15 WIB).',
+    bodyEn: 'IDX Rule I-A (Kep-00045/BEI/03-2026) took effect 31 Mar 2026 with phased transition periods toward 15% minimum free float by market cap (through 2028/2029). Effective 1 Apr 2026, BI JISDOR transaction window runs 09:00–15:00 WIB (published 15:15 WIB).',
+    tone: 'cobalt',
+    status: 'REF',
+    tag: 'REGULASI PASAR',
+    tagEn: 'MARKET RULES',
+  },
+  {
+    date: '23–24 Jun 2026',
+    dateEn: '23–24 Jun 2026',
+    title: 'MSCI Annual Review: tetap EM dengan peringatan risiko lanjutan',
+    titleEn: 'MSCI Annual Review: EM retained with reclassification warning',
+    body: 'Rilis primer MSCI 23 Jun 20.39 GMT (= 24 Jun 03.39 WIB) mempertahankan Indonesia pada status pasar berkembang (EM) sambil tetap menandai risiko evaluasi reklasifikasi lanjutan bila reformasi tidak memadai. Pengujian t₀ = 24 Jun tidak menemukan respons abnormal signifikan: CAR IHSG −0,64% (p_oos = 0,692) dan USD/IDR +0,41% (0,451).',
+    bodyEn: 'MSCI primary release 23 Jun 20:39 GMT (= 24 Jun 03:39 WIB) retained Indonesia in EM while warning of future reclassification risk if reforms lag. Session t₀ = 24 Jun showed no significant abnormal response: JCI −0.64% (p_oos = 0.692) and USD/IDR +0.41% (0.451).',
     tone: 'emerald',
     status: 'REF',
-    tag: 'REFORMASI STRUKTURAL',
-    tagEn: 'STRUCTURAL REFORM',
+    tag: 'EPISODE 2 · PEMBANDING',
+    tagEn: 'EPISODE 2 · CONTRAST',
   },
   {
     date: '15–16 Okt 2026',
     dateEn: '15–16 Oct 2026',
     title: 'Konsultasi reklasifikasi EM → Standalone',
     titleEn: 'EM → Standalone reclassification review',
-    body: 'Rilis 15 Okt 20.40 GMT (= 16 Okt 03.40 WIB). Pada sesi t₀ = 16 Okt, BEI menerapkan trading halt (−8% intrahari); CAR IHSG [0,+1] −15,72%*** (p_oos = 0,002) dan CAR USD/IDR +1,40%** (p_oos = 0,067), mereda di [−1,+5] menjadi +0,90%.',
-    bodyEn: 'Released 15 Oct 20:40 GMT (= 16 Oct 03:40 WIB). On t₀ = 16 Oct, IDX triggered an −8% intraday trading halt; JCI CAR [0,+1] −15.72%*** (p_oos = 0.002) and USD/IDR +1.40%** (p_oos = 0.067), fading to +0.90% by [−1,+5].',
+    body: 'Rilis 15 Okt 20.40 GMT (= 16 Okt 03.40 WIB). Pada t₀ = 16 Okt, BEI menerapkan penghentian sementara (−8% intrahari); CAR IHSG [0,+1] −15,72% (Holm 0,008) dan USD/IDR +1,40% (p_param 0,021; Holm placebo 0,133; uji beda berpasangan p_paired = 0,027), mereda di [−1,+5] menjadi +0,90%.',
+    bodyEn: 'Released 15 Oct 20:40 GMT (= 16 Oct 03:40 WIB). On t₀ = 16 Oct, IDX triggered an −8% trading halt; JCI CAR [0,+1] −15.72% (Holm 0.008) and USD/IDR +1.40% (p_param 0.021; placebo Holm 0.133; paired placebo p = 0.027), fading to +0.90% by [−1,+5].',
     tone: 'amber',
     status: 'REF',
-    tag: 'PEMICU KONSULTASI',
-    tagEn: 'CONSULTATION TRIGGER',
+    tag: 'EPISODE 3 · KONSULTASI',
+    tagEn: 'EPISODE 3 · CONSULTATION',
   },
   {
     date: '21 Okt 2026',
     dateEn: '21 Oct 2026',
-    title: 'BI-Rate tetap 5,75%',
-    titleEn: 'BI-Rate held at 5.75%',
-    body: 'Rapat Dewan Gubernur Oktober mempertahankan BI-Rate 5,75% sembari memantau stabilitas eksternal dan likuiditas pasar domestik.',
-    bodyEn: 'October Board of Governors held policy rate steady at 5.75% while monitoring external conditions and market liquidity.',
+    title: 'BI-Rate tetap 5,75% & komitmen reformasi OJK/BEI/KSEI',
+    titleEn: 'BI-Rate held at 5.75% & OJK/IDX/KSEI reform commitment',
+    body: 'RDG BI menahan BI-Rate 5,75%, sementara OJK (SP 196/DKPU/OJK/X/2026), BEI, dan KSEI menegaskan komitmen penguatan keterbukaan kepemilikan >1%, transparansi konsentrasi kepemilikan (HSC), serta pemenuhan bertahap free float sesuai masa transisi BEI.',
+    bodyEn: 'BI BoG held BI-Rate at 5.75%, while OJK (SP 196/DKPU/OJK/X/2026), IDX, and KSEI reaffirmed >1% ownership disclosure, HSC transparency, and phased free-float compliance under IDX transition rules.',
     tone: 'cobalt',
     status: 'REF',
-    tag: 'KEBIJAKAN MONETER',
-    tagEn: 'MONETARY POLICY',
+    tag: 'KOORDINASI OTORITAS',
+    tagEn: 'AGENCY COORDINATION',
   },
   {
     date: '17–18 Nov 2026',
     dateEn: '17–18 Nov 2026',
-    title: 'BI-Rate naik +25 bps → 6,00%',
-    titleEn: 'BI-Rate raised +25 bps → 6.00%',
-    body: 'Kurs tercatat Rp18.245/USD (TKM BI 17 Nov, −0,66% ptp); DF 5,25%, LF 6,75%. Hingga 16 Nov, BI mencatat arus keluar saham US$0,9 miliar namun arus modal agregat triwulan IV masih masuk bersih US$4,8 miliar (sukuk global & SBN), disertai NDF luar negeri, VASTRA, KLM, serta pengumuman pengembangan CCR (berlaku ≤ Maret 2027).',
-    bodyEn: 'Rupiah at IDR 18,245/USD (BI MPR 17 Nov, −0.66% ptp); DF 5.25%, LF 6.75%. Through 16 Nov, BI noted USD 0.9B equity outflows yet USD 4.8B aggregate Q4 net inflows (global sukuk & SBN), alongside offshore NDF, VASTRA, KLM, and announced CCR rollout (effective ≤ March 2027).',
+    title: 'BI-Rate naik +25 bps → 6,00% & bauran instrumen aktif',
+    titleEn: 'BI-Rate raised +25 bps → 6.00% & active policy mix',
+    body: 'Kurs Rp18.245/USD (TKM BI 17 Nov, −0,66% ptp); DF 5,25%, LF 6,75%. Hingga 16 Nov, arus keluar saham US$0,9 miliar namun arus modal agregat triwulan IV masih masuk bersih US$4,8 miliar (sukuk global & SBN), didukung operasi moneter rupiah (SRBI: PADG 20/2025 & 34/2026), valas (SVBI/SUVBI: PADG 21/2025 & 28/2026), VASTRA, NDF, KLM, serta CCR (≤ Maret 2027).',
+    bodyEn: 'FX at IDR 18,245/USD (BI MPR 17 Nov); DF 5.25%, LF 6.75%. Through 16 Nov, equity outflows ($0.9B) coexisted with +$4.8B Q4 net portfolio inflows (global sukuk & SBN), backed by IDR operations (SRBI: PADG 20/2025 & 34/2026), FX operations (SVBI/SUVBI: PADG 21/2025 & 28/2026), VASTRA, NDF, KLM, & CCR (≤ Mar 2027).',
     tone: 'vermilion',
     status: 'REF',
     tag: 'BAURAN KEBIJAKAN',
@@ -210,7 +237,6 @@ export const TIMELINE = [
   },
 ];
 
-// Pembanding pihak ketiga bernama & bertanggal (menggantikan "pita konsensus" tak bersumber)
 export const EXTERNAL_BENCHMARKS = [
   {
     id: 'ubs',
@@ -232,7 +258,6 @@ export const EXTERNAL_BENCHMARKS = [
   },
 ];
 
-// Backward-compatible export kept for external consumers
 export const ANALYST_RANGE = {
   lo: 4.0,
   hi: 5.6,
@@ -241,7 +266,7 @@ export const ANALYST_RANGE = {
   noteEn: 'Two named third-party estimates: UBS ~$4.0B (Reuters, Oct 2026) & Goldman Sachs $5.6B (FT, 4 Dec 2026)—not an official consensus.',
 };
 
-// Hasil replikasi studi peristiwa V4 terverifikasi (S1_ex_ante_lagged, 693 hari bursa, cutoff 4 Des 2026, disjoint step=8 B=61)
+// Hasil replikasi studi peristiwa V8 terverifikasi (3 episode MSCI: Jan, Jun, Okt; excl_2 B=480/61 & excl_3 B=449/58; paired placebo)
 export const EVENT_STUDY_V3 = {
   cutoff: '2026-12-04',
   period: '4 Jan 2024 – 4 Des 2026',
@@ -251,15 +276,24 @@ export const EVENT_STUDY_V3 = {
   nEst: 120,
   bRolling: 480,
   bSpaced: 61,
+  bRollingExcl3: 449,
+  bSpacedExcl3: 58,
   rows: [
-    { event: '28 Jan 2026 (Interim)', eventEn: '28 Jan 2026 (Freeze)', win: '[0, +1]', ihsg: '−8,98***', ihsgEn: '−8.98***', ciI: '[−11,36; −6,61]', ciIEn: '[−11.36; −6.61]', pOosI: '0,004 / 0,032', pOosIEn: '0.004 / 0.032', fx: '+0,05', fxEn: '+0.05', ciF: '[−1,49; +1,60]', ciFEn: '[−1.49; +1.60]', pParF: '0,947', pParFEn: '0.947', pOosF: '0,906 / 0,887', pOosFEn: '0.906 / 0.887', primary: true },
-    { event: '28 Jan 2026 (Interim)', eventEn: '28 Jan 2026 (Freeze)', win: '[−1, +1]', ihsg: '−9,05***', ihsgEn: '−9.05***', ciI: '[−12,00; −6,10]', ciIEn: '[−12.00; −6.10]', pOosI: '0,006 / 0,016', pOosIEn: '0.006 / 0.016', fx: '−0,02', fxEn: '−0.02', ciF: '[−1,94; +1,90]', ciFEn: '[−1.94; +1.90]', pParF: '0,986', pParFEn: '0.986', pOosF: '0,973 / 0,968', pOosFEn: '0.973 / 0.968', primary: false },
-    { event: '28 Jan 2026 (Interim)', eventEn: '28 Jan 2026 (Freeze)', win: '[0, +3]', ihsg: '−13,09***', ihsgEn: '−13.09***', ciI: '[−16,46; −9,71]', ciIEn: '[−16.46; −9.71]', pOosI: '0,002 / 0,016', pOosIEn: '0.002 / 0.016', fx: '−0,05', fxEn: '−0.05', ciF: '[−2,24; +2,15]', ciFEn: '[−2.24; +2.15]', pParF: '0,965', pParFEn: '0.965', pOosF: '0,952 / 0,936', pOosFEn: '0.952 / 0.936', primary: false },
-    { event: '28 Jan 2026 (Interim)', eventEn: '28 Jan 2026 (Freeze)', win: '[−1, +5]', ihsg: '−10,70***', ihsgEn: '−10.70***', ciI: '[−15,22; −6,18]', ciIEn: '[−15.22; −6.18]', pOosI: '0,019 / 0,048', pOosIEn: '0.019 / 0.048', fx: '−0,35', fxEn: '−0.35', ciF: '[−3,29; +2,59]', ciFEn: '[−3.29; +2.59]', pParF: '0,813', pParFEn: '0.813', pOosF: '0,740 / 0,774', pOosFEn: '0.740 / 0.774', primary: false },
-    { event: '16 Okt 2026 (Konsultasi)', eventEn: '16 Oct 2026 (Review)', win: '[0, +1]', ihsg: '−15,72***', ihsgEn: '−15.72***', ciI: '[−20,64; −10,80]', ciIEn: '[−20.64; −10.80]', pOosI: '0,002 / 0,016', pOosIEn: '0.002 / 0.016', fx: '+1,40**', fxEn: '+1.40**', ciF: '[+0,22; +2,57]', ciFEn: '[+0.22; +2.57]', pParF: '0,021', pParFEn: '0.021', pOosF: '0,067 / 0,097', pOosFEn: '0.067 / 0.097', primary: true },
-    { event: '16 Okt 2026 (Konsultasi)', eventEn: '16 Oct 2026 (Review)', win: '[−1, +1]', ihsg: '−16,21***', ihsgEn: '−16.21***', ciI: '[−22,21; −10,21]', ciIEn: '[−22.21; −10.21]', pOosI: '0,002 / 0,016', pOosIEn: '0.002 / 0.016', fx: '+0,98', fxEn: '+0.98', ciF: '[−0,45; +2,41]', ciFEn: '[−0.45; +2.41]', pParF: '0,179', pParFEn: '0.179', pOosF: '0,156 / 0,210', pOosFEn: '0.156 / 0.210', primary: false },
-    { event: '16 Okt 2026 (Konsultasi)', eventEn: '16 Oct 2026 (Review)', win: '[0, +3]', ihsg: '−9,87***', ihsgEn: '−9.87***', ciI: '[−16,72; −3,02]', ciIEn: '[−16.72; −3.02]', pOosI: '0,006 / 0,032', pOosIEn: '0.006 / 0.032', fx: '+1,00', fxEn: '+1.00', ciF: '[−0,64; +2,64]', ciFEn: '[−0.64; +2.64]', pParF: '0,229', pParFEn: '0.229', pOosF: '0,208 / 0,177', pOosFEn: '0.208 / 0.177', primary: false },
-    { event: '16 Okt 2026 (Konsultasi)', eventEn: '16 Oct 2026 (Review)', win: '[−1, +5]', ihsg: '−7,79*', ihsgEn: '−7.79*', ciI: '[−16,97; +1,40]', ciIEn: '[−16.97; +1.40]', pOosI: '0,060 / 0,097', pOosIEn: '0.060 / 0.097', fx: '+0,90', fxEn: '+0.90', ciF: '[−1,30; +3,09]', ciFEn: '[−1.30; +3.09]', pParF: '0,420', pParFEn: '0.420', pOosF: '0,445 / 0,516', pOosFEn: '0.445 / 0.516', primary: false },
+    { event: '28 Jan 2026 (Pembekuan)', eventEn: '28 Jan 2026 (Freeze)', win: '[0, +1]', ihsg: '−8,98', ihsgEn: '−8.98', ciI: '[−11,36; −6,61]', ciIEn: '[−11.36; −6.61]', pOosI: '0,004 / 0,032 (Holm 0,012)', pOosIEn: '0.004 / 0.032 (Holm 0.012)', fx: '+0,05', fxEn: '+0.05', ciF: '[−1,49; +1,60]', ciFEn: '[−1.49; +1.60]', pParF: '0,947', pParFEn: '0.947', pOosF: '0,906 / 0,887', pOosFEn: '0.906 / 0.887', pairedP: '0,007 / 0,034', primary: true },
+    { event: '28 Jan 2026 (Pembekuan)', eventEn: '28 Jan 2026 (Freeze)', win: '[−1, +5]', ihsg: '−10,70', ihsgEn: '−10.70', ciI: '[−15,22; −6,18]', ciIEn: '[−15.22; −6.18]', pOosI: '0,019 / 0,048', pOosIEn: '0.019 / 0.048', fx: '−0,35', fxEn: '−0.35', ciF: '[−3,29; +2,59]', ciFEn: '[−3.29; +2.59]', pParF: '0,813', pParFEn: '0.813', pOosF: '0,740 / 0,774', pOosFEn: '0.740 / 0.774', pairedP: '—', primary: false },
+    { event: '24 Jun 2026 (Pembanding EM)', eventEn: '24 Jun 2026 (Retained EM)', win: '[0, +1]', ihsg: '−0,64', ihsgEn: '−0.64', ciI: '[−4,92; +3,64]', ciIEn: '[−4.92; +3.64]', pOosI: '0,692 / 0,661 (excl3 0,682)', pOosIEn: '0.692 / 0.661 (excl3 0.682)', fx: '+0,41', fxEn: '+0.41', ciF: '[−0,30; +1,12]', ciFEn: '[−0.30; +1.12]', pParF: '0,252', pParFEn: '0.252', pOosF: '0,451 / 0,492', pOosFEn: '0.451 / 0.492', pairedP: '0,416 / 0,373', primary: true },
+    { event: '24 Jun 2026 (Pembanding EM)', eventEn: '24 Jun 2026 (Retained EM)', win: '[−1, +5]', ihsg: '+3,73', ihsgEn: '+3.73', ciI: '[−4,27; +11,72]', ciIEn: '[−4.27; +11.72]', pOosI: '0,277 / 0,339', pOosIEn: '0.277 / 0.339', fx: '+0,31', fxEn: '+0.31', ciF: '[−1,01; +1,64]', ciFEn: '[−1.01; +1.64]', pParF: '0,640', pParFEn: '0.640', pOosF: '0,647 / 0,726', pOosFEn: '0.647 / 0.726', pairedP: '—', primary: false },
+    { event: '16 Okt 2026 (Konsultasi)', eventEn: '16 Oct 2026 (Review)', win: '[0, +1]', ihsg: '−15,72', ihsgEn: '−15.72', ciI: '[−20,64; −10,80]', ciIEn: '[−20.64; −10.80]', pOosI: '0,002 / 0,016 (Holm 0,008)', pOosIEn: '0.002 / 0.016 (Holm 0.008)', fx: '+1,40', fxEn: '+1.40', ciF: '[+0,22; +2,57]', ciFEn: '[+0.22; +2.57]', pParF: '0,021', pParFEn: '0.021', pOosF: '0,067 / 0,097 (Holm 0,133)', pOosFEn: '0.067 / 0.097 (Holm 0.133)', pairedP: '0,027 / 0,051', primary: true },
+    { event: '16 Okt 2026 (Konsultasi)', eventEn: '16 Oct 2026 (Review)', win: '[0, +3]', ihsg: '−9,87', ihsgEn: '−9.87', ciI: '[−16,72; −3,02]', ciIEn: '[−16.72; −3.02]', pOosI: '0,006 / 0,032', pOosIEn: '0.006 / 0.032', fx: '+1,00', fxEn: '+1.00', ciF: '[−0,64; +2,64]', ciFEn: '[−0.64; +2.64]', pParF: '0,229', pParFEn: '0.229', pOosF: '0,208 / 0,177', pOosFEn: '0.208 / 0.177', pairedP: '—', primary: false },
+    { event: '16 Okt 2026 (Konsultasi)', eventEn: '16 Oct 2026 (Review)', win: '[−1, +5]', ihsg: '−7,79', ihsgEn: '−7.79', ciI: '[−16,97; +1,40]', ciIEn: '[−16.97; +1.40]', pOosI: '0,060 / 0,097', pOosIEn: '0.060 / 0.097', fx: '+0,90', fxEn: '+0.90', ciF: '[−1,30; +3,09]', ciFEn: '[−1.30; +3.09]', pParF: '0,420', pParFEn: '0.420', pOosF: '0,445 / 0,516', pOosFEn: '0.445 / 0.516', pairedP: '—', primary: false },
+  ],
+  diagnostics: [
+    { series: '28 Jan · IHSG', bp: '0,697', white: '0,178', lb5: '0,602', jb: '0,077', seMac: '1,201', seHc3: '1,203', flagWhite: false, flagLb: false, flagJb: false },
+    { series: '28 Jan · USD/IDR', bp: '0,895', white: '0,930', lb5: '<0,001', jb: '<0,001', seMac: '0,781', seHc3: '0,777', flagWhite: false, flagLb: true, flagJb: true },
+    { series: '24 Jun · IHSG', bp: '0,244', white: '<0,001', lb5: '0,519', jb: '<0,001', seMac: '2,161', seHc3: '2,173', flagWhite: true, flagLb: false, flagJb: true },
+    { series: '24 Jun · USD/IDR', bp: '0,701', white: '0,925', lb5: '0,519', jb: '0,010', seMac: '0,358', seHc3: '0,359', flagWhite: false, flagLb: false, flagJb: true },
+    { series: '16 Okt · IHSG', bp: '0,721', white: '0,431', lb5: '0,918', jb: '<0,001', seMac: '2,486', seHc3: '2,505', flagWhite: false, flagLb: false, flagJb: true },
+    { series: '16 Okt · USD/IDR', bp: '0,202', white: '0,176', lb5: '0,004', jb: '0,213', seMac: '0,594', seHc3: '0,610', flagWhite: false, flagLb: true, flagJb: false },
   ],
 };
 
@@ -268,41 +302,44 @@ export const BI_RATE_POINTS = [
   { label: 'Nov 2026', labelEn: 'Nov 2026', value: 6.0 },
 ];
 
-// Data Pusat Reproduksibilitas Penelitian V6 (REP-08 — murni kode & data, tanpa berkas teks esai)
+// Data Pusat Reproduksibilitas Penelitian V8 (REP-08 — murni kode & data, tanpa berkas teks esai)
 export const REPRODUCIBILITY_V5 = {
   repoUrl: 'https://github.com/Bikzrtss/Monetary-Sovereign-Equilibrium/tree/main/replication',
   scripts: [
-    { name: 'run_pipeline.py', role: 'Alur tunggal portabel (Path relatif): OLS S1–S3, IK 95%, placebo B=480/61, Holm presisi penuh, fungsi J, & Gambar 4', roleEn: 'Single portable script (relative paths): OLS S1–S3, 95% CI, placebo B=480/61, full-precision Holm, Loss J, & Figure 4' },
-    { name: 'aligned_market_data_v3.csv', role: 'Dataset selaras 693 hari bursa (SHA-256: 7c649fb4d8057744…)', roleEn: '693 aligned Jakarta trading days (SHA-256: 7c649fb4d8057744…)' },
-    { name: 'regression_coefficients.csv', role: 'Koefisien regresi lengkap α, β₁, β₂, SE, t, p seluruh spesifikasi', roleEn: 'Full OLS coefficients α, β₁, β₂, SE, t, p across all specs' },
-    { name: 'requirements.txt & README.md', role: 'Versi pustaka teruji (Python 3.14, NumPy 2.3.4, Pandas 2.3.3, SciPy 1.18.1) & panduan jalankan ulang', roleEn: 'Pinned library versions (Python 3.14, NumPy 2.3.4, Pandas 2.3.3, SciPy 1.18.1) & replication guide' },
+    { name: 'run_pipeline.py', role: 'Alur tunggal portabel V8: OLS S1–S3 (3 episode MSCI), excl_2 vs excl_3, uji beda berpasangan, diagnostik OLS, 22 uji unit, 1.200 grid E/F/U/T/D, IPL, & 5 grafik 350 DPI', roleEn: 'Single portable V8 pipeline: S1–S3 OLS (3 MSCI episodes), excl_2 vs excl_3, paired placebo, OLS diagnostics, 22 unit checks, 1,200 E/F/U/T/D grid, IPL, & 5 350-DPI figures' },
+    { name: 'aligned_market_data_v3.csv', role: 'Dataset selaras 693 hari bursa (SHA-256: 7c649fb4d8057744…; memverifikasi identitas berkas)', roleEn: '693 aligned Jakarta trading days (SHA-256: 7c649fb4d8057744…; verifies file identity)' },
+    { name: 'diagnostic_tests.csv & regression_coefficients.csv', role: 'Koefisien OLS lengkap, Breusch–Pagan, White, Ljung–Box, Jarque–Bera, & sensitivitas parameter HC3', roleEn: 'Full OLS coefficients, Breusch–Pagan, White, Ljung–Box, Jarque–Bera, & HC3 parameter sensitivity' },
+    { name: 'computational_validation.json & event_calendar.csv', role: '22/22 uji unit lulus, 1.200/1.200 kombinasi grid (galat ≤ 4,44×10⁻¹⁶), & kalender waktu primer MSCI (GMT/WIB)', roleEn: '22/22 unit checks pass, 1,200/1,200 grid combos (err ≤ 4.44e-16), & primary MSCI timestamps (GMT/WIB)' },
   ],
   eventCalendar: [
-    { id: 'EV-01', name: 'MSCI Interim Freeze', gmt: '27 Jan 2026 · 21:24 GMT', wib: '28 Jan 2026 · 04:24 WIB', t0: '28 Jan 2026' },
-    { id: 'EV-02', name: 'MSCI Standalone Consultation', gmt: '15 Okt 2026 · 20:40 GMT', wib: '16 Okt 2026 · 03:40 WIB', t0: '16 Okt 2026' },
+    { id: 'EV-01', name: 'MSCI Pembekuan Sementara', gmt: '27 Jan 2026 · 21:24 GMT', wib: '28 Jan 2026 · 04:24 WIB', t0: '28 Jan 2026' },
+    { id: 'EV-02', name: 'MSCI Annual Review (Pembanding EM)', gmt: '23 Jun 2026 · 20:39 GMT', wib: '24 Jun 2026 · 03:39 WIB', t0: '24 Jun 2026' },
+    { id: 'EV-03', name: 'MSCI Konsultasi Standalone', gmt: '15 Okt 2026 · 20:40 GMT', wib: '16 Okt 2026 · 03:40 WIB', t0: '16 Okt 2026' },
   ],
   olsCoefsS1: [
-    { label: '28 Jan · IHSG', sigmaR2: '0,837 / 0,048', alpha: '+0,183** (0,019)', bDxy: '+0,087 (0,675)', bVix: '−0,132** (0,020)' },
-    { label: '28 Jan · USD/IDR', sigmaR2: '0,544 / 0,081', alpha: '+0,025 (0,623)', bDxy: '+0,304** (0,025)', bVix: '+0,087** (0,019)' },
-    { label: '16 Okt · IHSG', sigmaR2: '1,682 / 0,106', alpha: '−0,099 (0,523)', bDxy: '−0,994* (0,068)', bVix: '−0,249** (0,033)' },
-    { label: '16 Okt · USD/IDR', sigmaR2: '0,402 / 0,073', alpha: '+0,038 (0,305)', bDxy: '+0,319** (0,015)', bVix: '+0,014 (0,604)' },
+    { label: '28 Jan · IHSG', sigmaR2: '0,837 / 0,048', alpha: '+0,183 (0,019)', bDxy: '+0,087 (0,675)', bVix: '−0,132 (0,020)' },
+    { label: '28 Jan · USD/IDR', sigmaR2: '0,544 / 0,081', alpha: '+0,025 (0,623)', bDxy: '+0,304 (0,025)', bVix: '+0,087 (0,019)' },
+    { label: '24 Jun · IHSG', sigmaR2: '1,488 / 0,031', alpha: '+0,031 (0,822)', bDxy: '−0,141 (0,664)', bVix: '−0,094 (0,127)' },
+    { label: '24 Jun · USD/IDR', sigmaR2: '0,247 / 0,095', alpha: '+0,016 (0,490)', bDxy: '+0,164 (0,004)', bVix: '+0,011 (0,257)' },
+    { label: '16 Okt · IHSG', sigmaR2: '1,682 / 0,106', alpha: '−0,099 (0,523)', bDxy: '−0,994 (0,068)', bVix: '−0,249 (0,033)' },
+    { label: '16 Okt · USD/IDR', sigmaR2: '0,402 / 0,073', alpha: '+0,038 (0,305)', bDxy: '+0,319 (0,015)', bVix: '+0,014 (0,604)' },
   ],
   holmPrimary: [
-    { hyp: '28 Jan · IHSG [0,+1]', pPar: '<0,001 → <0,001', pOos: '0,004 → 0,012', pDisj: '0,032 → 0,097' },
-    { hyp: '28 Jan · USD/IDR [0,+1]', pPar: '0,947 → 0,947', pOos: '0,906 → 0,906', pDisj: '0,887 → 0,887' },
-    { hyp: '16 Okt · IHSG [0,+1]', pPar: '<0,001 → <0,001', pOos: '0,002 → 0,008', pDisj: '0,016 → 0,065' },
-    { hyp: '16 Okt · USD/IDR [0,+1]', pPar: '0,021 → 0,041', pOos: '0,067 → 0,133', pDisj: '0,097 → 0,194' },
+    { hyp: '28 Jan · IHSG [0,+1]', pPar: '<0,001', pOos: '0,012 (excl3: 0,009)', pDisj: '0,097 (excl3: 0,068)' },
+    { hyp: '28 Jan · USD/IDR [0,+1]', pPar: '0,947', pOos: '0,906 (excl3: 0,904)', pDisj: '0,887 (excl3: 0,881)' },
+    { hyp: '16 Okt · IHSG [0,+1]', pPar: '<0,001', pOos: '0,008 (excl3: 0,009)', pDisj: '0,065 (excl3: 0,068)' },
+    { hyp: '16 Okt · USD/IDR [0,+1]', pPar: '0,041', pOos: '0,133 (excl3: 0,133)', pDisj: '0,194 (excl3: 0,237)' },
   ],
   lossJWorked: [
-    { alt: 'Baseline (Tanpa Aksi)', altEn: 'Baseline (No New Action)', z: '0,75 / 0,30 / 0,20 / 0,10', profA: '0,458', profB: '0,397', profC: '0,300 ★' },
-    { alt: 'Suku Bunga Dominan', altEn: 'Rate-Dominant', z: '0,45 / 0,20 / 0,75 / 0,35', profA: '0,417', profB: '0,427', profC: '0,460' },
-    { alt: 'Valas Dominan', altEn: 'FX-Dominant', z: '0,30 / 0,30 / 0,30 / 0,80', profA: '0,375', profB: '0,400', profC: '0,450' },
-    { alt: 'Bauran Adaptif', altEn: 'Adaptive Mix', z: '0,35 / 0,25 / 0,40 / 0,45', profA: '0,348 ★', profB: '0,355 ★', profC: '0,375' },
+    { alt: 'Baseline (Bauran Berjalan)', altEn: 'Baseline (Existing Mix)', z: '0,75 / 0,30 / 0,20 / 0,10', profA: '0,4575', profB: '0,3975', profC: '0,3000 ★' },
+    { alt: 'Suku Bunga Dominan', altEn: 'Rate-Dominant', z: '0,45 / 0,20 / 0,75 / 0,35', profA: '0,4175', profB: '0,4275', profC: '0,4600' },
+    { alt: 'Valas Dominan', altEn: 'FX-Dominant', z: '0,30 / 0,30 / 0,30 / 0,80', profA: '0,3750', profB: '0,4000', profC: '0,4500' },
+    { alt: 'Bauran Adaptif', altEn: 'Adaptive Mix', z: '0,35 / 0,25 / 0,40 / 0,45', profA: '0,3475 ★', profB: '0,3550 ★', profC: '0,3750' },
+    { alt: 'Kontrol Modal Penuh (Tidak Layak)', altEn: 'Full Capital Control (Infeasible)', z: 'Di luar mandat A_layak', profA: 'DIKELUARKAN', profB: 'DIKELUARKAN', profC: 'DIKELUARKAN' },
   ],
   versions: [
-    { ver: 'V3', note: 'Koreksi t₀ = 16 Okt WIB, model ex-ante lagged 693 hari, R = E−F, Cadev $147,9 miliar, UBS/GS.', noteEn: 'Corrected t₀ = 16 Oct WIB, 693-day ex-ante lagged OLS, R = E−F, $147.9B reserves, UBS/GS.' },
-    { ver: 'V4', note: 'IK 95%, placebo B=61 (step=8), arus BI −$0,9 vs +$4,8 miliar, Kartu Diagnosis, ∂F/∂q.', noteEn: '95% CI, placebo B=61 (step=8), BI flows −$0.9B vs +$4.8B, Diagnostic Card, ∂F/∂q.' },
-    { ver: 'V5', note: 'Regulasi BI aktif (PBI 6/2024, PADG 2024–2026), jadwal CCR ≤ Mar 2027, pisah Campuran vs Abstain.', noteEn: 'Active BI regs (PBI 6/2024, PADG 2024–2026), CCR ≤ Mar 2027, Mixed vs Abstain split.' },
-    { ver: 'V6', note: 'Holm presisi penuh (0,012 / 0,065), alur portabel replication/run_pipeline.py, notasi r_idx, URL BI langsung.', noteEn: 'Full-precision Holm (0.012 / 0.065), portable replication/run_pipeline.py, r_idx notation, direct BI URLs.' },
+    { ver: 'V5–V6', note: 'Regulasi BI aktif (PBI 6/2024, PADG 2024–2026), Holm presisi penuh, & alur kode murni replication/run_pipeline.py.', noteEn: 'Active BI regulations, full-precision Holm, & pure-code replication/run_pipeline.py.' },
+    { ver: 'V7', note: 'Integrasi E/F/U/T/D, IPL, episode MSCI Juni, diagnostik OLS, arsitektur 5 tahap, & 1.200 kombinasi grid.', noteEn: 'Integrated E/F/U/T/D, IPL, June MSCI episode, OLS diagnostics, 5-stage architecture, & 1,200 grid.' },
+    { ver: 'V8', note: 'Audit presisi final: waktu MSCI Jun 20:39 GMT, White test & batas HC3, excl_3 + placebo berpasangan, SRBI PADG 20/2025 & 34/2026, 22 uji unit, & sinkronisasi penuh website.', noteEn: 'Final precision audit: Jun MSCI 20:39 GMT, White test & HC3 bounds, excl_3 + paired placebo, SRBI PADG 20/2025 & 34/2026, 22 unit checks, & full website sync.' },
   ],
 };

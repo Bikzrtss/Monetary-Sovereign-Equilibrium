@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { useScenario } from '../lib/store.jsx';
-import { sensitivity, simulate, PRESETS } from '../lib/simulator.js';
+import { sensitivity, simulate, iplHorizonTable, PRESETS } from '../lib/simulator.js';
 import { downloadCsv } from '../lib/csv.js';
 import { num } from '../lib/format.js';
 import { EXTERNAL_BENCHMARKS } from '../data/snapshot.js';
@@ -202,7 +202,10 @@ export default function BentoHud() {
     () => PRESETS.map((p) => ({ ...p, res: simulate({ ...params, reductionPct: p.reductionPct }) })),
     [params],
   );
-  const fShare = out.exposureUsdBn > 0 ? (out.conversionUsdBn / out.exposureUsdBn) * 100 : 0;
+  const iplRows = useMemo(() => iplHorizonTable(params), [params]);
+  const tShare = out.exposureUsdBn > 0 ? (out.transferUsdBn / out.exposureUsdBn) * 100 : 0;
+  const dShare = out.exposureUsdBn > 0 ? (out.fxNotTransferredUsdBn / out.exposureUsdBn) * 100 : 0;
+  const uShare = Math.max(0, 100 - tShare - dShare);
 
   return (
     <section id="telemetri" aria-labelledby="hud-t" className="mx-auto max-w-frame px-4 py-24 md:px-8">
@@ -257,20 +260,24 @@ export default function BentoHud() {
           />
           <div className="p-4">
             <div className="flex items-baseline justify-between font-mono text-xs">
-              <span className="text-mute">{isEn ? 'Total exposure' : 'Eksposur total'} E = ${num(out.exposureUsdBn, 2, lang)}B</span>
-              <span className="text-ink tnum">q_eff = {num(out.qEffPct, 1, lang)}%</span>
+              <span className="text-mute">{isEn ? 'Identity' : 'Identitas'} E = U + T + D = ${num(out.exposureUsdBn, 2, lang)}B</span>
+              <span className="text-ink tnum">q={num(out.qEffPct, 0, lang)}% · p_tr={num(out.pTrPct, 0, lang)}%</span>
             </div>
             <div className="mt-2.5 flex h-7 w-full overflow-hidden border hairline bg-void">
-              <div className="flex items-center justify-center bg-vermilion/85 font-mono text-[10px] font-bold text-void transition-all duration-500 ease-spring" style={{ width: `${fShare}%` }}>
-                {fShare >= 18 ? `F ${num(out.conversionUsdBn, 2, lang)}B` : ''}
+              <div className="flex items-center justify-center bg-vermilion/85 font-mono text-[10px] font-bold text-void transition-all duration-500 ease-spring" style={{ width: `${tShare}%` }}>
+                {tShare >= 14 ? `T ${num(out.transferUsdBn, 2, lang)}` : ''}
               </div>
-              <div className="flex items-center justify-center bg-emerald/80 font-mono text-[10px] font-bold text-void transition-all duration-500 ease-spring" style={{ width: `${100 - fShare}%` }}>
-                {100 - fShare >= 22 ? `E−F ${num(out.notConvertedUsdBn, 2, lang)}B` : ''}
+              <div className="flex items-center justify-center bg-amber/85 font-mono text-[10px] font-bold text-void transition-all duration-500 ease-spring" style={{ width: `${dShare}%` }}>
+                {dShare >= 14 ? `D ${num(out.fxNotTransferredUsdBn, 2, lang)}` : ''}
+              </div>
+              <div className="flex items-center justify-center bg-emerald/80 font-mono text-[10px] font-bold text-void transition-all duration-500 ease-spring" style={{ width: `${uShare}%` }}>
+                {uShare >= 14 ? `U ${num(out.unconvertedUsdBn, 2, lang)}` : ''}
               </div>
             </div>
             <div className="mt-2 flex flex-wrap justify-between gap-2 font-mono text-[10px]">
-              <span className="text-vermilion">■ {isEn ? 'Gross FX F' : 'Konversi valas bruto F'} (${num(out.conversionUsdBn, 2, lang)}B)</span>
-              <span className="text-emerald">■ {isEn ? 'Unconverted R = E−F' : 'Belum dikonversi R = E−F'} (${num(out.notConvertedUsdBn, 2, lang)}B)</span>
+              <span className="text-vermilion">■ T ({num(out.transferUsdBn, 2, lang)}B)</span>
+              <span className="text-amber">■ D ({num(out.fxNotTransferredUsdBn, 2, lang)}B)</span>
+              <span className="text-emerald">■ U ({num(out.unconvertedUsdBn, 2, lang)}B)</span>
             </div>
 
             {compareAll ? (
@@ -327,41 +334,70 @@ export default function BentoHud() {
         </Panel>
 
         <Panel className="lg:col-span-4">
-          <PanelHead code="HUD-C" title={isEn ? 'BI-Rate policy observations' : 'Observasi kebijakan BI-Rate'} tone="vermilion" right={<StatusBadge status="REF" />} />
+          <PanelHead code="HUD-IPL" title={isEn ? 'Liquidity Exposure Lab (IPL = F / h·V_spot)' : 'Lab Paparan Likuiditas (IPL = F / h·V_spot)'} tone="cobalt" right={<StatusBadge status="SIM" />} />
           <div className="p-4">
-            <svg viewBox="0 0 320 130" className="w-full" role="img" aria-label="BI-Rate 5.75% to 6.00%">
-              <line x1="36" x2="296" y1="95" y2="95" stroke="#2A3445" strokeDasharray="3 4" />
-              <line x1="36" x2="296" y1="38" y2="38" stroke="#2A3445" strokeDasharray="3 4" />
-              <path d="M 75 95 L 185 95 L 185 38 L 265 38" fill="none" stroke="#FF2A5F" strokeWidth="2.4" />
-              <circle cx="75" cy="95" r="4.5" fill="#07090D" stroke="#2979FF" strokeWidth="2" />
-              <circle cx="265" cy="38" r="5" fill="#FF2A5F" />
-              <text x="75" y="116" textAnchor="middle" fill="#8A96A8" fontFamily="JetBrains Mono" fontSize="10">{isEn ? '21 Oct 2026' : '21 Okt 2026'}</text>
-              <text x="75" y="83" textAnchor="middle" fill="#E8ECF2" fontFamily="JetBrains Mono" fontSize="11" fontWeight="700">{isEn ? '5.75%' : '5,75%'}</text>
-              <text x="255" y="116" textAnchor="middle" fill="#8A96A8" fontFamily="JetBrains Mono" fontSize="10">18 Nov 2026</text>
-              <text x="255" y="25" textAnchor="middle" fill="#FF2A5F" fontFamily="JetBrains Mono" fontSize="11" fontWeight="700">{isEn ? '6.00% (+25 bps)' : '6,00% (+25 bps)'}</text>
-            </svg>
-            <p className="mt-2 font-mono text-[10px] leading-relaxed text-dim">
+            <div className="flex items-baseline justify-between">
+              <div>
+                <div className="label">{isEn ? `Active horizon: ${params.horizonSessions} sessions` : `Horizon aktif: ${params.horizonSessions} sesi`}</div>
+                <div className="mt-1 font-mono text-2xl font-extrabold tnum text-ink">
+                  <Scramble text={num(out.iplPct, 2, lang)} />%
+                </div>
+              </div>
+              <div className="text-right font-mono text-[10.5px] text-cobalt">
+                <div>US${num(out.fPerSessionUsdMn, 0, lang)} {isEn ? 'M/sess.' : 'jt/sesi'}</div>
+                <div className="text-dim">V_spot = $6,669M/hr</div>
+              </div>
+            </div>
+            <table className="mt-3 w-full text-left font-mono text-[10.5px] tnum">
+              <thead>
+                <tr className="border-b hairline text-dim">
+                  <th className="py-1">{isEn ? 'Horizon' : 'Horizon'}</th>
+                  <th className="py-1 text-right">{isEn ? 'F/session' : 'F/sesi'}</th>
+                  <th className="py-1 text-right">IPL</th>
+                  <th className="py-1 text-right">{isEn ? 'vs 20s' : 'vs 20s'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {iplRows.map((r) => (
+                  <tr
+                    key={r.horizonSessions}
+                    onClick={() => patch({ horizonSessions: r.horizonSessions }, `HORIZON := ${r.horizonSessions} sesi`)}
+                    className={`cursor-pointer border-b border-hair/50 ${params.horizonSessions === r.horizonSessions ? 'bg-cobalt/15 text-ink font-semibold' : 'text-mute hover:text-ink'}`}
+                  >
+                    <td className="py-1">{r.horizonSessions} {isEn ? 'sess.' : 'sesi'}</td>
+                    <td className="py-1 text-right">${num(r.fPerSessionUsdMn, 0, lang)}M</td>
+                    <td className={`py-1 text-right ${r.iplPct > 100 ? 'text-vermilion font-bold' : 'text-amber'}`}>{num(r.iplPct, 2, lang)}%</td>
+                    <td className="py-1 text-right text-emerald">{r.multipleVs20}×</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-2 font-mono text-[9.5px] leading-relaxed text-dim">
               {isEn
-                ? 'Source: Bank Indonesia (2026a, 2026b). Two policy observations—not causal proof that MSCI alone triggered the hike.'
-                : 'Sumber: Bank Indonesia (2026a, 2026b). Grafik dua observasi kebijakan — bukan bukti sebab-akibat MSCI terhadap suku bunga.'}
+                ? 'Ratio vs est. aggregate spot volume (BI PTBI 2026). 20→5 sessions = 4×; 20→1 session = 20×. IPL > 100% means conversion exceeds reference spot volume—not >100% crisis probability.'
+                : 'Rasio terhadap perkiraan volume spot agregat (BI PTBI 2026). 20→5 sesi naik 4×; 20→1 sesi naik 20×. IPL > 100% berarti transaksi hipotetis melampaui volume acuan — bukan probabilitas krisis >100%.'}
             </p>
           </div>
         </Panel>
 
         <Panel className="lg:col-span-3">
-          <PanelHead code="HUD-D" title={isEn ? 'Unit equivalence' : 'Konversi satuan'} tone="cobalt" right={<StatusBadge status="SIM" />} />
+          <PanelHead code="HUD-D" title={isEn ? 'Unit equivalence & ∂F/∂q' : 'Konversi satuan & ∂F/∂q'} tone="cobalt" right={<StatusBadge status="SIM" />} />
           <div className="p-4">
             <div className="label">{isEn ? 'IDR equivalent of F at reference FX' : 'Nilai ekuivalen F pada kurs rujukan'}</div>
-            <div className="mt-2 font-mono text-3xl font-extrabold tnum text-ink">
+            <div className="mt-2 font-mono text-2xl font-extrabold tnum text-ink">
               {isEn ? 'IDR ' : 'Rp'}<Scramble text={num(out.equivalentIdrTn, 2, lang)} />{isEn ? 'T' : ' T'}
             </div>
-            <div className="mt-2 font-mono text-[10.5px] text-cobalt">
+            <div className="mt-1.5 font-mono text-[10px] text-cobalt">
               = {num(out.conversionUsdBn, 2, lang)}{isEn ? 'B × ' : ' M × Rp'}{num(params.fxIdrPerUsd, 0, lang)} / 1,000
             </div>
-            <p className="mt-3 border-t hairline pt-2.5 font-mono text-[10px] leading-relaxed text-dim">
+            <div className="mt-3 border-t hairline pt-2.5 font-mono text-[10px] text-emerald">
+              ∂F/∂q = US${num(out.dFdQUsdBn, 2, lang)} M/unit fraksi
+              <div className="text-dim">ΔF per +1 pp q = +US${num(out.deltaFPer1ppUsdMn, 1, lang)} jt</div>
+            </div>
+            <p className="mt-2 font-mono text-[9.5px] leading-relaxed text-dim">
               {isEn
-                ? 'Pure currency-unit conversion at BI’s 17 Nov 2026 reported rate. Not economic loss or FX intervention size.'
-                : 'Hanya penyetaraan satuan menggunakan kurs laporan BI 17 Nov 2026. Bukan nilai kerugian ekonomi atau kebutuhan intervensi.'}
+                ? 'Pure unit conversion at BI 17 Nov 2026 FX. Not economic loss or intervention size.'
+                : 'Penyetaraan satuan kurs laporan BI 17 Nov 2026. Bukan kerugian ekonomi atau nilai intervensi.'}
             </p>
           </div>
         </Panel>

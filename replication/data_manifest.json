@@ -1,6 +1,6 @@
 {
-  "manifest_version": "V7",
-  "generated_at_utc": "2026-12-07T20:03:44Z",
+  "manifest_version": "V8-final",
+  "generated_at_utc": "2026-12-08T12:13:12Z",
   "source_series": {
     "^JKSE": "Jakarta Composite Index (Yahoo Finance, downloaded 2026-12-07)",
     "IDR=X": "USD/IDR Composite Spot (Yahoo Finance, downloaded 2026-12-07)",
@@ -14,19 +14,18 @@
   },
   "files_sha256": {
     "aligned_market_data_v3.csv": "7c649fb4d80577448a7cf934300ab59b665d652ff9a267be5ea045e8f97dcb17",
-    "computational_validation.json": "77abeb6cda5327cd728434219c64746d95905ec5e302670d7c5c0d8fdc303cd4",
-    "diagnostic_tests.csv": "8ae441d746b9ad1fdf642d349f9ed5f4dfb0e19c543f22c2cd5e437dc6db69cb",
-    "event_calendar.csv": "ea25bfd0049d39252cf25c0afff079cd138992ce7e9779c4276b05cf2d3f458e",
-    "event_study_results.json": "81e323e2c0572024dc1cc008989aa2697625f6033758e652a370e8f42a8de464",
-    "gambar1_transmisi_v7.png": "8f0b47ca1c8582ed02c208fd04fa58d133b6442e39c9d9b25c927f54536e22d1",
-    "gambar2_event_study_v7.png": "2ca2041d6d45e5ae834d22598254159bfdd1014b83c628e7de853ffc34ce9282",
-    "gambar3_arsitektur_v7.png": "c287a6d4bc3785a324e8e9a2038ab5c1b9c95b9fe7a95af0514ac3aced19fece",
-    "gambar4_sensitivitas_v6.png": "5c4274bc3e79a1b37eb73e0602358380920873e3400c03cf90987c63cd14a100",
-    "gambar4_sensitivitas_v7.png": "352745acf4dce72837cfd358f9175ab39d027372ceb3a338ba0ad9352e612c35",
-    "gambar5_ipl_likuiditas_v7.png": "8f106d09ac7287563a98596f4821f03ef529ce7a46151a2304b75467ef7da369",
-    "README.md": "2c5c76bdffbc4c61619792c08399dc90c531b8e111033b1772d411106e268a79",
+    "computational_validation.json": "6a619695095a3ab85b0b2d31ef0475fdc023698a7ca15c5d786cf416f608473a",
+    "diagnostic_tests.csv": "a8d9d125b62b069a597f2f11c8562a1b7ddba49701ea4b7a93ad65ece5a5795d",
+    "event_calendar.csv": "169ce1f2cd09d79eb7d9f20adabd91ef4f50a89ba281f3895433a448b78bd9bc",
+    "event_study_results.json": "c3a3d20ced2c09f18182a27935c3edf7b6677cec3f095ae3ce7243366765c985",
+    "gambar1_transmisi_v7.png": "8675d183d72db317ccab28ce093532941dfd06e865fb791e355e22f70cb0898f",
+    "gambar2_event_study_v7.png": "72b141543ba1df97795503290a1d47fc31442747faf4ddac33b3fa73612a6f82",
+    "gambar3_arsitektur_v7.png": "d298a4d1b78972a60f374515734bfca29508c781f10a14a3c70fbbc6ede20813",
+    "gambar4_sensitivitas_v7.png": "828d67fa9bdf32ec752ba8ddf8bba099e4e80d8837c31e7475b864b07a8868ef",
+    "gambar5_ipl_likuiditas_v7.png": "ec269d3b9aa337e0b038b97d9d54e1473b2a4c3d3398abbcbd562a90bebe4bc0",
+    "README.md": "153e5f0b92b8e13d30140bc06e14d0c95ddf727e8167b9a18b49a0a38dd8a93b",
     "regression_coefficients.csv": "4f3cd10f34d7b93d4c035e33ff1dd8c7e93c3418a5cce77d7ef0f5c2b4b7d1db",
     "requirements.txt": "67baa7b91363a013c525014793663e34e00dbdc6204fa4b874bdc218ad35e5dd",
-    "run_pipeline.py": "d65ba48fdc65100d44f12a9c63268080965be9751e572bc3f28eb715b081586f"
+    "run_pipeline.py": "033db5aa899240a21042d0f9f127cfd784ecd87a46be62b1a334c74132490bab"
   }
 }
